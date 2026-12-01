@@ -435,7 +435,8 @@
       <video id="outVideo" controls playsinline loop muted></video>
     </div>
     <button type="button" class="btn-dl" id="downloadBtn">⬇️ 릴스 영상 바로 저장하기</button>
-    <button type="button" class="btn-sub" id="autoUploadBtn" style="width:100%;margin-bottom:10px;border-color:#C8A173;background:#FFFBF5;color:#8E6538;">⚡ 인스타 릴스 원클릭 자동 업로드 · 예약 발행 (프로 월 14,900원)</button>
+    <button type="button" class="btn-sub" id="downloadBAImgBtn" style="width:100%;margin-bottom:8px;border-color:#B88B58;background:#FFFDF9;color:#8C6335;font-weight:900;">🖼️ 비포/애프터 비교 이미지(.jpg) 바로 저장</button>
+    <button type="button" class="btn-sub" id="autoUploadBtn" style="width:100%;margin-bottom:10px;border-color:#C8A173;background:#FFFBF5;color:#8E6538;">⚡ 인스타 릴스 원클릭 자동 업로드 · 예약 발행 (준비 중)</button>
     <div class="copy-tabs">
       <button type="button" class="btn-sub" id="copyInstaBtn">📋 인스타 캡션+태그 복사</button>
       <button type="button" class="btn-sub" id="copyBlogBtn">📝 네이버 블로그 글 복사</button>
@@ -647,6 +648,7 @@ let currentFont = "'Noto Sans KR', sans-serif";
 let currentFrame = "trendy";
 let images = { s1: null, s2: null, s3: null, s4: null, s5: null, s6: null };
 let latestBlobUrl = null;
+let latestBAImgUrl = null;
 let latestExt = "webm";
 let latestInstaText = "";
 let latestYoutubeText = "";
@@ -988,6 +990,43 @@ function retouchChungdamSkin(img, targetStats, smoothPct = 55, brightPct = 3) {
   return origC;
 }
 
+function buildBAImage(img1, img2, tag1, tag2, region, shop) {
+  const c = document.createElement("canvas");
+  c.width = 1080; c.height = 1350;
+  const ctx = c.getContext("2d");
+  const halfH = 675;
+  // Top half: BEFORE
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, 1080, halfH); ctx.clip();
+  drawCinematicCover(ctx, img1, 1080, halfH, 1.08, 0, 0);
+  ctx.restore();
+  // Bottom half: AFTER (translated down)
+  ctx.save(); ctx.translate(0, halfH); ctx.beginPath(); ctx.rect(0, 0, 1080, halfH); ctx.clip();
+  drawCinematicCover(ctx, img2, 1080, halfH, 1.08, 0, 0);
+  ctx.restore();
+  // Champagne gold luxury divider
+  ctx.fillStyle = "#E8C59B";
+  ctx.fillRect(0, halfH - 3, 1080, 6);
+  // Crisp top & bottom stage pills
+  const drawPill = (txt, y) => {
+    ctx.font = "700 28px 'Noto Sans KR', sans-serif";
+    const tw = ctx.measureText(txt).width;
+    drawRoundedRect(ctx, 36, y, tw + 48, 56, 28);
+    ctx.fillStyle = "rgba(25,22,20,0.78)"; ctx.fill();
+    ctx.strokeStyle = "#E8C59B"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = "#F8E3C6"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.fillText(txt, 60, y + 29);
+  };
+  drawPill(tag1, 32);
+  drawPill(tag2, halfH + 32);
+  // Bottom-right shop watermark
+  ctx.font = "700 28px 'Noto Sans KR', sans-serif";
+  ctx.fillStyle = "rgba(255,255,255,0.92)";
+  ctx.textAlign = "right";
+  ctx.shadowColor = "rgba(0,0,0,0.5)"; ctx.shadowBlur = 10;
+  ctx.fillText(`${region} · ${shop}`, 1044, 1304);
+  return c.toDataURL("image/jpeg", 0.94);
+}
+
 function drawCinematicCover(ctx, img, w, h, zoom = 1.0, panX = 0, panY = 0) {
   const ir = img.width / img.height;
   const cr = w / h;
@@ -1166,6 +1205,9 @@ async function renderReels() {
     imgList = rawImgs.map(im => retouchChungdamSkin(im, targetStats, sm, br));
   }
   const tagList = slots.map(s => s.tag);
+  if (imgList.length >= 2) {
+    latestBAImgUrl = buildBAImage(imgList[0], imgList[imgList.length - 1], tagList[0], tagList[tagList.length - 1], region, shop);
+  }
 
   for (let f = 0; f < totalFrames; f++) {
     const t = f / fps;
@@ -1466,9 +1508,17 @@ document.getElementById("downloadBtn").addEventListener("click", () => {
   if (!latestBlobUrl) return;
   const a = document.createElement("a");
   a.href = latestBlobUrl;
-  a.download = `beauty_reels_${currentService}_${currentMode}.${latestExt}`;
+  a.download = `gpnai_reels_${currentService}_${currentMode}.${latestExt}`;
   a.click();
   showToast("릴스 영상 파일 저장 완료!");
+});
+document.getElementById("downloadBAImgBtn").addEventListener("click", () => {
+  if (!latestBAImgUrl) { showToast("먼저 사진 2장 이상으로 만들기를 눌러주세요!"); return; }
+  const a = document.createElement("a");
+  a.href = latestBAImgUrl;
+  a.download = `gpnai_before_after_${currentService}.jpg`;
+  a.click();
+  showToast("고화질 비포/애프터 비교 이미지(.jpg) 저장 완료!");
 });
 document.getElementById("copyInstaBtn").addEventListener("click", () => {
   document.getElementById("textOut").value = latestInstaText;
