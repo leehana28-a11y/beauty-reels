@@ -12,6 +12,9 @@
 <link rel="manifest" href="manifest.json" />
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Batang:wght@700&family=Jua&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@700;900&display=swap" rel="stylesheet" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="지피나이 (GPNAI) — 인스타·유튜브·블로그 10초 자동화" />
 <meta property="og:description" content="GPT·제미나이 유료 결제 없이 사진 2~3장만 올리면 10초 만에 청담 릴스·쇼츠·블로그 자동 완성 (무료 1,500P)" />
@@ -369,6 +372,24 @@
       <input class="inp" id="shopRegion" placeholder="지역 (예: 강남 / 송도)" value="청담" />
       <input class="inp" id="shopName" placeholder="샵 이름 (예: 라벨르브로우)" value="라벨르 브로우" />
     </div>
+    <input class="inp" id="customText" placeholder="✍️ 영상에 넣을 글씨 직접 입력 (비워두면 자동 추천 문구)" style="margin-top:8px;" />
+
+    <div style="margin-top:10px;">
+      <div style="font-size:11.5px;font-weight:800;color:#7A7269;margin-bottom:6px;">🔤 폰트 선택 (무료 상업용 인기 폰트 5종)</div>
+      <div class="pill-row" id="fontPills" style="margin-bottom:8px;">
+        <button type="button" class="pill active" data-font="'Noto Sans KR', sans-serif" style="font-family:'Noto Sans KR',sans-serif;">모던고딕</button>
+        <button type="button" class="pill" data-font="'Gowun Batang', serif" style="font-family:'Gowun Batang',serif;">청담명조</button>
+        <button type="button" class="pill" data-font="'Black Han Sans', sans-serif" style="font-family:'Black Han Sans',sans-serif;">예능임팩트</button>
+        <button type="button" class="pill" data-font="'Jua', sans-serif" style="font-family:'Jua',sans-serif;">둥근예능</button>
+        <button type="button" class="pill" data-font="'Nanum Pen Script', cursive" style="font-family:'Nanum Pen Script',cursive;font-size:15px;">감성손글씨</button>
+      </div>
+      <div style="font-size:11.5px;font-weight:800;color:#7A7269;margin-bottom:6px;">🖼️ 배경 프레임</div>
+      <div class="mode-grid" id="frameGrid" style="margin-bottom:4px;">
+        <button type="button" class="mode-btn active" data-frame="full"><span class="m-top">풀스크린</span><span class="m-sub">사진 꽉채움</span></button>
+        <button type="button" class="mode-btn" data-frame="cinema"><span class="m-top">시네마 바</span><span class="m-sub">상하 블랙배경</span></button>
+        <button type="button" class="mode-btn" data-frame="ivory"><span class="m-top">청담 액자</span><span class="m-sub">고급 아이보리</span></button>
+      </div>
+    </div>
     <div style="margin-top:11px;padding:11px 12px;background:var(--soft);border-radius:12px;">
       <label style="display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:12.5px;font-weight:800;color:var(--ink);">
         <span>✨ 청담 피부 보정 <small style="color:#9B7142;font-weight:700;">(눈썹·아이라인·입술 결 보호)</small></span>
@@ -558,6 +579,8 @@ let currentPlatform = "insta";
 let currentMode = "before_after";
 let currentMood = "champagne";
 let currentService = "눈썹";
+let currentFont = "'Noto Sans KR', sans-serif";
+let currentFrame = "full";
 let images = { s1: null, s2: null, s3: null };
 let latestBlobUrl = null;
 let latestExt = "webm";
@@ -770,6 +793,20 @@ document.querySelectorAll("#servicePills .pill").forEach(p => {
     currentService = p.dataset.svc;
   });
 });
+document.querySelectorAll("#fontPills .pill").forEach(p => {
+  p.addEventListener("click", () => {
+    document.querySelectorAll("#fontPills .pill").forEach(b => b.classList.remove("active"));
+    p.classList.add("active");
+    currentFont = p.dataset.font;
+  });
+});
+document.querySelectorAll("#frameGrid .mode-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#frameGrid .mode-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentFrame = btn.dataset.frame;
+  });
+});
 
 // Edge-preserving Chungdam Skin Retouching + Auto Before/After Tone Matching (0-cost client CV)
 function measureSkinLuma(img) {
@@ -977,7 +1014,8 @@ async function renderReels() {
   const shop = (document.getElementById("shopName").value || "뷰티샵").trim();
   const info = COPY_DB[currentService];
   const mood = MOODS[currentMood];
-  const hookLine = info.hook[currentMode];
+  const customTxt = (document.getElementById("customText")?.value || "").trim();
+  const hookLine = customTxt || info.hook[currentMode];
 
   const stream = canvas.captureStream(fps);
   let mime = "video/webm";
@@ -1122,6 +1160,22 @@ async function renderReels() {
     botGrad.addColorStop(0, "rgba(0,0,0,0)"); botGrad.addColorStop(1, mood.vigBot);
     ctx.fillStyle = botGrad; ctx.fillRect(0, H - 620, W, 620);
 
+    // Optional background frame styles (Cinema black letterbox / Chungdam Ivory luxury mat)
+    if (currentFrame === "cinema") {
+      ctx.fillStyle = "#12100E";
+      ctx.fillRect(0, 0, W, 200);
+      ctx.fillRect(0, H - 220, W, 220);
+    } else if (currentFrame === "ivory") {
+      ctx.save();
+      ctx.strokeStyle = "#F5EFE6";
+      ctx.lineWidth = 72;
+      ctx.strokeRect(0, 0, W, H);
+      ctx.strokeStyle = mood.accent;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(38, 38, W - 76, H - 76);
+      ctx.restore();
+    }
+
     // Ultra-thin Vogue editorial inner hairline frame
     ctx.save();
     ctx.strokeStyle = mood.frame; ctx.lineWidth = 1.6;
@@ -1186,7 +1240,8 @@ async function renderReels() {
         ctx.fillStyle = d === activeIdx ? mood.accent : "rgba(255,255,255,0.38)";
         ctx.fill();
       }
-      ctx.font = "700 48px 'Pretendard', 'Apple SD Gothic Neo', sans-serif";
+      const fSize = currentFont.includes("Nanum Pen") ? 72 : (currentFont.includes("Black Han") ? 56 : 48);
+      ctx.font = `700 ${fSize}px ${currentFont}`;
       ctx.fillStyle = "#FFFFFF";
       const words = hookLine.split(" ");
       let line1 = "", line2 = "";
