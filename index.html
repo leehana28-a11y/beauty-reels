@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>뷰티릴스 프로 — 사진 2~3장으로 10초 청담 시네마틱 릴스</title>
+<meta name="description" content="시술 전·직후·탈각 후 사진만 올리면 10초 만에 청담 1등 샵급 릴스 + 인스타 캡션 + 네이버 블로그 글 자동 완성! 무료 3회 체험" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="✨ 사진 2~3장으로 10초 청담 릴스 완성 — 뷰티릴스 프로" />
+<meta property="og:description" content="복잡한 편집 앱 끝! 시술 전·직후·탈각 후 사진만 올리면 10초 만에 릴스·캡션·블로그 동시 완성 (무료 3회 체험)" />
+<style>
+  :root {
+    --bg: #FAF7F2;
+    --card: #FFFFFF;
+    --ink: #191614;
+    --muted: #7A7269;
+    --gold: #C8A173;
+    --gold-dark: #9B7142;
+    --line: #EBE4DA;
+    --soft: #F3ECE2;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 18px 15px 70px; }
+  .header { text-align: center; padding: 6px 0 18px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--soft); color: var(--gold-dark);
+    font-size: 12px; font-weight: 800; padding: 6px 13px; border-radius: 999px;
+  }
+  h1 { font-size: 24px; font-weight: 900; letter-spacing: -0.03em; margin: 11px 0 5px; }
+  .sub { font-size: 13.5px; color: var(--muted); margin: 0; }
+
+  .trial-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(135deg, #1B1714 0%, #312821 100%);
+    color: #FAF7F2; padding: 11px 15px; border-radius: 15px; margin: 14px 0 16px; font-size: 13px;
+  }
+  .trial-pill {
+    background: rgba(232,197,155,0.2); color: #F2D2A9;
+    font-weight: 800; padding: 4px 11px; border-radius: 999px; font-size: 12px;
+  }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+    padding: 17px; margin-bottom: 13px; box-shadow: 0 6px 24px rgba(25,22,20,0.035);
+  }
+  .step-title {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 14.5px; font-weight: 800; margin: 0 0 12px; letter-spacing: -0.02em;
+  }
+  .step-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 50%; background: var(--ink);
+    color: #F6DFC2; font-size: 12px; margin-right: 7px;
+  }
+  .sample-btn {
+    border: 1.5px solid var(--gold); background: #FFFDF9; color: var(--gold-dark);
+    font-size: 12px; font-weight: 800; padding: 5px 11px; border-radius: 999px; cursor: pointer;
+  }
+
+  .mode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 13px; }
+  .mode-btn {
+    border: 1.5px solid var(--line); background: #fff; border-radius: 14px;
+    padding: 10px 5px; text-align: center; cursor: pointer; transition: all 0.15s;
+  }
+  .mode-btn .m-top { font-size: 12.5px; font-weight: 800; color: var(--ink); display: block; letter-spacing: -0.03em; }
+  .mode-btn .m-sub { font-size: 10.8px; color: var(--muted); display: block; margin-top: 2px; }
+  .mode-btn.active { border-color: var(--ink); background: var(--ink); }
+  .mode-btn.active .m-top { color: #fff; }
+  .mode-btn.active .m-sub { color: #EED0A8; }
+
+  .upload-grid { display: grid; gap: 9px; }
+  .upload-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+  .upload-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+  .drop-slot {
+    position: relative; aspect-ratio: 3 / 4; border: 1.5px dashed #D5CBBF;
+    border-radius: 16px; background: var(--bg); overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    cursor: pointer; text-align: center; padding: 8px;
+  }
+  .drop-slot:hover { border-color: var(--gold-dark); }
+  .drop-slot input { display: none; }
+  .drop-slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .slot-tag {
+    position: absolute; top: 8px; left: 8px; z-index: 2;
+    background: rgba(25,22,20,0.8); color: #F5DEC0; font-size: 11px; font-weight: 800;
+    padding: 3px 8px; border-radius: 999px; backdrop-filter: blur(4px);
+  }
+  .slot-plus {
+    width: 34px; height: 34px; border-radius: 50%; background: #fff;
+    border: 1px solid var(--line); display: flex; align-items: center; justify-content: center;
+    font-size: 20px; color: var(--gold-dark); margin-bottom: 6px;
+  }
+  .slot-hint { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+
+  .mood-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 12px; }
+  .mood-btn {
+    border: 1.5px solid var(--line); border-radius: 11px; padding: 8px 3px;
+    background: #fff; text-align: center; cursor: pointer; font-size: 11px; font-weight: 800; color: var(--ink); letter-spacing: -0.04em;
+  }
+  .mood-btn .dot {
+    display: block; width: 12px; height: 12px; border-radius: 50%; margin: 0 auto 4px;
+  }
+  .mood-btn.active { border-color: var(--gold-dark); background: var(--soft); color: var(--gold-dark); }
+
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 11px; }
+  .pill {
+    border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+    font-size: 12.5px; font-weight: 700; padding: 7px 12px; border-radius: 999px; cursor: pointer;
+  }
+  .pill.active { background: var(--ink); border-color: var(--ink); color: #F5DEC0; }
+
+  .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .inp {
+    width: 100%; border: 1.5px solid var(--line); border-radius: 12px;
+    padding: 11px 12px; font-size: 13.5px; outline: none; background: var(--bg); color: var(--ink);
+  }
+  .inp:focus { border-color: var(--ink); background: #fff; }
+
+  .cta-btn {
+    width: 100%; border: none; border-radius: 16px; padding: 16px;
+    font-size: 16px; font-weight: 900; letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #191614 0%, #3C3026 100%);
+    color: #F6DFC2; cursor: pointer; box-shadow: 0 12px 28px rgba(25,22,20,0.2);
+  }
+  .cta-btn:active { transform: scale(0.985); }
+  .cta-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  .progress-wrap { display: none; margin-top: 12px; text-align: center; }
+  .progress-bar { width: 100%; height: 8px; background: var(--soft); border-radius: 999px; overflow: hidden; margin-bottom: 6px; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--gold-dark)); transition: width 0.08s linear; }
+  .progress-txt { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+
+  .result-card { display: none; }
+  .video-box {
+    width: 100%; max-width: 300px; margin: 0 auto 14px; border-radius: 22px;
+    overflow: hidden; background: #111; box-shadow: 0 16px 40px rgba(0,0,0,0.22);
+  }
+  video { width: 100%; display: block; }
+  .btn-dl {
+    width: 100%; border: none; border-radius: 14px; padding: 14px;
+    background: linear-gradient(135deg, #A97B48 0%, #C8A173 100%);
+    color: #fff; font-size: 15px; font-weight: 900; cursor: pointer; margin-bottom: 10px;
+  }
+  .copy-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .btn-sub {
+    border: 1.5px solid var(--line); background: var(--bg); color: var(--ink);
+    border-radius: 12px; padding: 11px 8px; font-size: 13px; font-weight: 800; cursor: pointer;
+  }
+  .text-out {
+    width: 100%; min-height: 150px; border: 1px solid var(--line); border-radius: 14px;
+    padding: 12px; font-size: 13px; line-height: 1.55; background: var(--bg); color: var(--ink);
+    resize: vertical; font-family: inherit;
+  }
+
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: #191614; color: #F6DFC2; padding: 10px 18px; border-radius: 999px;
+    font-size: 13px; font-weight: 800; opacity: 0; pointer-events: none; transition: all 0.2s; z-index: 99;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.62); display: none;
+    align-items: center; justify-content: center; padding: 20px; z-index: 100;
+  }
+  .modal-bg.show { display: flex; }
+  .modal { background: #fff; border-radius: 22px; max-width: 380px; width: 100%; padding: 24px 20px; text-align: center; }
+  .modal h2 { margin: 0 0 8px; font-size: 20px; font-weight: 900; }
+  .modal p { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); }
+  .price-box { background: var(--soft); border-radius: 14px; padding: 14px; margin-bottom: 16px; }
+  .price-old { text-decoration: line-through; color: var(--muted); font-size: 13px; }
+  .price-new { font-size: 24px; font-weight: 900; color: var(--ink); }
+  .close-link { background: none; border: none; color: var(--muted); font-size: 13px; cursor: pointer; padding: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <span class="badge">✨ 청담 시네마틱 카메라·조명 자동 연출 · AI 비용 0원</span>
+    <h1>사진 2~3장으로 10초 청담 릴스</h1>
+    <p class="sub">이미지만 올리면 카메라 무빙·조명·와이프·자막·블로그까지 자동 완성</p>
+  </div>
+
+  <div class="trial-bar">
+    <span>🎁 무료 체험 잔여 횟수</span>
+    <span class="trial-pill" id="trialPill">3 / 3회 남음</span>
+  </div>
+
+  <details class="card" style="padding:13px 16px;margin-bottom:13px;">
+    <summary style="font-size:13.5px;font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;">
+      <span>📖 10초 초간단 사용 가이드 보기</span>
+      <span style="font-size:12px;color:#9B7142;">클릭 ▾</span>
+    </summary>
+    <div style="font-size:13px;color:#57534E;margin-top:10px;line-height:1.65;">
+      <b>① 모드 선택</b>: 시술전→시술후(2장) · 직후→탈각후(2장) · 전→직후→탈각(3장)<br/>
+      <b>② 사진 &amp; 분위기 선택</b>: 갤러리에서 사진만 올리고 청담 TOP 5 무드 선택<br/>
+      <b>③ 만들기 버튼 1클릭</b>: 10초 만에 릴스 영상 저장 + 인스타 캡션·블로그 글 복사 끝!<br/>
+      <a href="gallery.html" style="display:inline-block;margin-top:8px;color:#9B7142;font-weight:800;text-decoration:underline;">✨ 5대 청담·파리·스위스 분위기 한눈에 비교하기 →</a>
+    </div>
+  </details>
+
+  <!-- STEP 1 -->
+  <div class="card">
+    <div class="step-title">
+      <span><span class="step-num">1</span>2장 · 3장 모드 선택 & 사진 올리기</span>
+      <button type="button" class="sample-btn" id="sampleBtn">샘플로 1초 테스트</button>
+    </div>
+
+    <div class="mode-grid" id="modeGrid">
+      <button type="button" class="mode-btn active" data-mode="before_after">
+        <span class="m-top">시술전 → 시술후</span>
+        <span class="m-sub">2장 와이프</span>
+      </button>
+      <button type="button" class="mode-btn" data-mode="immed_healed">
+        <span class="m-top">직후 → 탈각후</span>
+        <span class="m-sub">2장 자연착색</span>
+      </button>
+      <button type="button" class="mode-btn" data-mode="full_3step">
+        <span class="m-top">전 → 직후 → 탈각</span>
+        <span class="m-sub">3장 풀코스</span>
+      </button>
+    </div>
+
+    <div class="upload-grid cols-2" id="uploadGrid"></div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="card">
+    <div class="step-title">
+      <span><span class="step-num">2</span>분위기 · 시술 · 샵 이름</span>
+    </div>
+
+    <div class="mood-grid" id="moodGrid">
+      <button type="button" class="mood-btn active" data-mood="champagne">
+        <span class="dot" style="background:#C8A173;"></span>청담햇살
+      </button>
+      <button type="button" class="mood-btn" data-mood="noir">
+        <span class="dot" style="background:#1A1715;"></span>파리느와르
+      </button>
+      <button type="button" class="mood-btn" data-mood="clinic">
+        <span class="dot" style="background:#EAE6E0;border:1px solid #999;"></span>스위스화이트
+      </button>
+      <button type="button" class="mood-btn" data-mood="film">
+        <span class="dot" style="background:#D8B899;"></span>코닥필름
+      </button>
+      <button type="button" class="mood-btn" data-mood="bw_color">
+        <span class="dot" style="background:linear-gradient(90deg,#444 50%,#D4A373 50%);"></span>흑백→컬러
+      </button>
+    </div>
+
+    <div class="pill-row" id="servicePills">
+      <button type="button" class="pill active" data-svc="눈썹">자연눈썹</button>
+      <button type="button" class="pill" data-svc="잔흔">붉은잔흔 커버</button>
+      <button type="button" class="pill" data-svc="입술">입술반영구</button>
+      <button type="button" class="pill" data-svc="속눈썹">속눈썹펌</button>
+      <button type="button" class="pill" data-svc="왁싱">왁싱</button>
+    </div>
+
+    <div class="input-row">
+      <input class="inp" id="shopRegion" placeholder="지역 (예: 강남 / 송도)" value="청담" />
+      <input class="inp" id="shopName" placeholder="샵 이름 (예: 라벨르브로우)" value="라벨르 브로우" />
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <button type="button" class="cta-btn" id="renderBtn">🎬 10초 청담 시네마틱 릴스 만들기</button>
+  <div class="progress-wrap" id="progressWrap">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-txt" id="progressTxt">시네마틱 카메라·조명 렌더링 중... 0%</div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="card result-card" id="resultCard" style="margin-top:14px;">
+    <div class="step-title"><span>✅ 완성! 바로 저장해서 올리세요</span></div>
+    <div class="video-box">
+      <video id="outVideo" controls playsinline loop muted></video>
+    </div>
+    <button type="button" class="btn-dl" id="downloadBtn">⬇️ 릴스 영상 바로 저장하기</button>
+    <button type="button" class="btn-sub" id="autoUploadBtn" style="width:100%;margin-bottom:10px;border-color:#C8A173;background:#FFFBF5;color:#8E6538;">⚡ 인스타 릴스 원클릭 자동 업로드 · 예약 발행 (프로 월 14,900원)</button>
+    <div class="copy-tabs">
+      <button type="button" class="btn-sub" id="copyInstaBtn">📋 인스타 캡션+태그 복사</button>
+      <button type="button" class="btn-sub" id="copyBlogBtn">📝 네이버 블로그 글 복사</button>
+    </div>
+    <textarea class="text-out" id="textOut" readonly></textarea>
+  </div>
+</div>
+
+<canvas id="renderCanvas" width="1080" height="1920" style="display:none;"></canvas>
+<div class="toast" id="toast">완료!</div>
+
+<div class="modal-bg" id="payModal">
+  <div class="modal">
+    <h2>✨ 무료 체험 3회를 모두 쓰셨어요!</h2>
+    <p>매일 10초 만에 청담 시네마틱 릴스, 인스타 캡션, 네이버 블로그까지 무제한으로 자동 제작하세요.</p>
+    <div class="price-box">
+      <div class="price-old">정가 월 49,000원</div>
+      <div class="price-new">☕ 베이직 월 7,900원</div>
+      <div style="font-size:13px;font-weight:800;color:#9B7142;margin-top:6px;">🚀 프로 (인스타 자동 업로드 포함) 월 14,900원</div>
+    </div>
+    <button type="button" class="cta-btn" id="subscribeBtn">🔥 얼리버드 구독 신청 (DM 바로가기)</button>
+    <button type="button" class="close-link" id="closeModalBtn">닫기</button>
+    <button type="button" class="close-link" id="resetTrialBtn" style="display:none;">(관리자용) 무료 체험 3회 초기화</button>
+  </div>
+</div>
+
+<script>
+const MODES = {
+  before_after: [
+    { key: "s1", tag: "BEFORE · 시술 전", short: "시술 전", hint: "시술 전 사진" },
+    { key: "s2", tag: "AFTER · 시술 후", short: "시술 후", hint: "시술 후 사진" }
+  ],
+  immed_healed: [
+    { key: "s1", tag: "DAY 0 · 시술 직후", short: "시술 직후", hint: "시술 직후 사진" },
+    { key: "s2", tag: "HEALED · 탈각 후", short: "탈각 후", hint: "탈각 후 자연착색" }
+  ],
+  full_3step: [
+    { key: "s1", tag: "STEP 1 · 시술 전", short: "시술 전", hint: "① 시술 전" },
+    { key: "s2", tag: "STEP 2 · 시술 직후", short: "시술 직후", hint: "② 시술 직후" },
+    { key: "s3", tag: "STEP 3 · 탈각 후", short: "탈각 후", hint: "③ 탈각 후" }
+  ]
+};
+
+const MOODS = {
+  champagne: {
+    name: "#01 청담 오전 햇살",
+    filter: "contrast(1.05) saturate(1.06) brightness(1.03) sepia(0.08)",
+    beforeFilter: null,
+    beam: "#F5D9B3", accent: "#EBC79A", pillBg: "rgba(25,20,16,0.78)", pillText: "#F8E3C6",
+    vigTop: "rgba(24,18,13,0.60)", vigBot: "rgba(24,18,13,0.82)", glow: "rgba(255,222,180,0.16)", frame: "rgba(243,210,166,0.45)"
+  },
+  noir: {
+    name: "#11 파리 느와르 & 펄",
+    filter: "contrast(1.13) saturate(0.92) brightness(0.97)",
+    beforeFilter: null,
+    beam: "#F0D6B0", accent: "#EFE3D0", pillBg: "rgba(10,9,8,0.88)", pillText: "#FFFFFF",
+    vigTop: "rgba(8,7,6,0.78)", vigBot: "rgba(8,7,6,0.90)", glow: "rgba(240,214,176,0.11)", frame: "rgba(239,227,208,0.38)"
+  },
+  clinic: {
+    name: "#21 스위스 더마 화이트",
+    filter: "contrast(1.03) saturate(0.98) brightness(1.08)",
+    beforeFilter: null,
+    beam: "#FFFFFF", accent: "#FFFFFF", pillBg: "rgba(255,255,255,0.90)", pillText: "#1C1917",
+    vigTop: "rgba(22,25,30,0.40)", vigBot: "rgba(22,25,30,0.68)", glow: "rgba(255,255,255,0.14)", frame: "rgba(255,255,255,0.60)"
+  },
+  film: {
+    name: "#41 코닥 포트라 필름",
+    filter: "contrast(0.98) saturate(1.08) brightness(1.04) sepia(0.14)",
+    beforeFilter: null,
+    beam: "#F6DFC0", accent: "#F2D5B0", pillBg: "rgba(42,33,26,0.78)", pillText: "#FAF0E2",
+    vigTop: "rgba(38,28,20,0.55)", vigBot: "rgba(38,28,20,0.78)", glow: "rgba(255,220,175,0.18)", frame: "rgba(242,213,176,0.42)"
+  },
+  bw_color: {
+    name: "#91 비포 흑백 → 애프터 컬러",
+    filter: "contrast(1.08) saturate(1.12) brightness(1.04)",
+    beforeFilter: "grayscale(1) contrast(1.12) brightness(0.96)",
+    beam: "#F7DCBA", accent: "#F2D0A4", pillBg: "rgba(20,18,16,0.84)", pillText: "#F9E6CC",
+    vigTop: "rgba(16,14,12,0.68)", vigBot: "rgba(16,14,12,0.84)", glow: "rgba(255,226,186,0.15)", frame: "rgba(242,208,164,0.48)"
+  }
+};
+
+const COPY_DB = {
+  "눈썹": {
+    hook: {
+      before_after: "눈썹 하나 바꿨을 뿐인데 인상이 이렇게 달라집니다",
+      immed_healed: "직후엔 진해 보여도? 탈각 후 진짜 내 눈썹처럼 자연스럽게",
+      full_3step: "시술 전 → 직후 → 탈각 후, 3단계 리얼 변화 공개"
+    },
+    sub: "과하지 않게, 본인 골격과 모질에 맞춘 1:1 맞춤 결 디자인",
+    tags: "#자연눈썹 #콤보눈썹 #눈썹반영구 #눈썹문신추천 #반영구후기 #탈각후눈썹 #자연스러운눈썹 #눈썹디자인 #뷰티릴스 #시술전후"
+  },
+  "잔흔": {
+    hook: {
+      before_after: "거울 볼 때마다 스트레스였던 붉은 잔흔, 깔끔하게 중화 커버",
+      immed_healed: "직후 커버부터 탈각 후 맑은 톤 안착까지 리얼 기록",
+      full_3step: "붉은 잔흔 → 직후 중화 → 탈각 후 완성 3단계 변화"
+    },
+    sub: "무조건 덮지 않고 보색 중화로 맑고 고급스러운 톤 복원",
+    tags: "#붉은잔흔 #잔흔커버 #눈썹잔흔 #잔흔중화 #눈썹복구 #반영구재시술 #자연눈썹커버 #눈썹문신잘하는곳 #뷰티릴스 #시술전후"
+  },
+  "입술": {
+    hook: {
+      before_after: "민낯에도 생기 폭발! 칙칙한 입술 톤이 맑은 립틴트처럼",
+      immed_healed: "직후 쨍한 컬러? 탈각 후엔 원래 내 입술처럼 여리여리하게",
+      full_3step: "시술 전 → 직후 → 탈각 후 입술 착색 3단계 리얼 변화"
+    },
+    sub: "0.3~0.5mm 초저압 레이어링으로 붓기 최소화 · 맑은 발색 유지",
+    tags: "#입술반영구 #입술문신 #립타투 #입술톤업 #탈각후입술 #생기입술 #민낯자신감 #반영구입술 #뷰티릴스 #시술전후"
+  },
+  "속눈썹": {
+    hook: {
+      before_after: "뷰러 없이도 24시간 바짝 올라간 인형 속눈썹 컬링",
+      immed_healed: "시술 직후부터 유지력까지, 손상 없이 탄탄한 결 고정",
+      full_3step: "처진 속눈썹 → 직후 업컬 → 유지력까지 완벽 변화"
+    },
+    sub: "눈매 곡률에 맞춘 1:1 롯드 설계로 뿌리부터 깔끔한 C컬",
+    tags: "#속눈썹펌 #속눈썹연장 #자연속눈썹 #속눈썹잘하는곳 #눈매교정 #민낯뷰티 #속눈썹케어 #뷰티릴스 #시술전후 #뷰티샵"
+  },
+  "왁싱": {
+    hook: {
+      before_after: "지저분한 잔털 정리만으로 피부 톤이 1톤 환해지는 순간",
+      immed_healed: "직후 진정 케어부터 매끈한 피부 결 유지까지 깔끔하게",
+      full_3step: "시술 전 → 직후 진정 → 매끈 피부 결 3단계 리얼 변화"
+    },
+    sub: "저자극 슈가링·하드왁스 + 쿨링 진정 케어로 스킨리프팅 0%",
+    tags: "#페이스왁싱 #헤어라인왁싱 #인중왁싱 #눈썹왁싱 #피부톤업 #저자극왁싱 #왁싱후기 #뷰티릴스 #시술전후 #매끈피부"
+  }
+};
+
+let currentMode = "before_after";
+let currentMood = "champagne";
+let currentService = "눈썹";
+let images = { s1: null, s2: null, s3: null };
+let latestBlobUrl = null;
+let latestExt = "webm";
+let latestInstaText = "";
+let latestBlogText = "";
+
+const MAX_TRIAL = 3;
+function getTrialUsed() { return parseInt(localStorage.getItem("beauty_reels_used") || "0", 10); }
+function setTrialUsed(n) { localStorage.setItem("beauty_reels_used", String(n)); updateTrialUI(); }
+function updateTrialUI() {
+  const rem = Math.max(0, MAX_TRIAL - getTrialUsed());
+  document.getElementById("trialPill").textContent = `${rem} / ${MAX_TRIAL}회 남음`;
+}
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2000);
+}
+
+function buildUploadGrid() {
+  const slots = MODES[currentMode];
+  const grid = document.getElementById("uploadGrid");
+  grid.className = "upload-grid " + (slots.length === 3 ? "cols-3" : "cols-2");
+  grid.innerHTML = "";
+  slots.forEach(s => {
+    const label = document.createElement("label");
+    label.className = "drop-slot";
+    label.innerHTML = `
+      <span class="slot-tag">${s.short}</span>
+      <input type="file" accept="image/*" />
+      ${images[s.key] ? `<img src="${images[s.key].src}" />` : `<div class="slot-plus">+</div><div class="slot-hint">${s.hint}</div>`}
+    `;
+    label.querySelector("input").addEventListener("change", e => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        const img = new Image();
+        img.onload = () => { images[s.key] = img; buildUploadGrid(); };
+        img.src = ev.target.result;
+      };
+      r.readAsDataURL(f);
+    });
+    grid.appendChild(label);
+  });
+}
+
+function createDemoPhoto(stageTitle, bgA, bgB, browStyle) {
+  const c = document.createElement("canvas");
+  c.width = 1080; c.height = 1440;
+  const ctx = c.getContext("2d");
+  const g = ctx.createLinearGradient(0, 0, 1080, 1440);
+  g.addColorStop(0, bgA); g.addColorStop(1, bgB);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1440);
+
+  const rg = ctx.createRadialGradient(540, 680, 60, 540, 680, 520);
+  rg.addColorStop(0, "rgba(255,246,238,0.96)");
+  rg.addColorStop(1, "rgba(232,199,178,0.18)");
+  ctx.fillStyle = rg;
+  ctx.beginPath(); ctx.ellipse(540, 700, 390, 510, 0, 0, Math.PI * 2); ctx.fill();
+
+  ctx.save();
+  ctx.lineCap = "round";
+  if (browStyle === "before") {
+    ctx.strokeStyle = "rgba(165,98,88,0.48)"; ctx.lineWidth = 32;
+    ctx.beginPath(); ctx.moveTo(220, 650); ctx.quadraticCurveTo(540, 595, 845, 670); ctx.stroke();
+  } else if (browStyle === "immed") {
+    ctx.strokeStyle = "rgba(58,42,35,0.88)"; ctx.lineWidth = 38;
+    ctx.beginPath(); ctx.moveTo(210, 655); ctx.quadraticCurveTo(535, 570, 865, 642); ctx.stroke();
+    ctx.strokeStyle = "rgba(30,20,16,0.7)"; ctx.lineWidth = 3.5;
+    for (let x = 230; x < 835; x += 18) {
+      ctx.beginPath(); ctx.moveTo(x, 650 - Math.sin((x-210)/650*Math.PI)*58);
+      ctx.lineTo(x+22, 620 - Math.sin((x-210)/650*Math.PI)*58); ctx.stroke();
+    }
+  } else {
+    ctx.strokeStyle = "rgba(88,67,55,0.72)"; ctx.lineWidth = 35;
+    ctx.beginPath(); ctx.moveTo(210, 655); ctx.quadraticCurveTo(535, 572, 865, 642); ctx.stroke();
+    ctx.strokeStyle = "rgba(55,40,32,0.52)"; ctx.lineWidth = 3;
+    for (let x = 230; x < 835; x += 16) {
+      ctx.beginPath(); ctx.moveTo(x, 648 - Math.sin((x-210)/650*Math.PI)*56);
+      ctx.lineTo(x+22, 620 - Math.sin((x-210)/650*Math.PI)*56); ctx.stroke();
+    }
+  }
+  ctx.restore();
+
+  const img = new Image();
+  img.src = c.toDataURL("image/jpeg", 0.94);
+  return img;
+}
+
+document.getElementById("sampleBtn").addEventListener("click", () => {
+  if (currentMode === "before_after") {
+    images.s1 = createDemoPhoto("시술 전", "#EBDAD0", "#D9BFAE", "before");
+    images.s2 = createDemoPhoto("시술 후", "#F4E8DE", "#E2CEBC", "healed");
+  } else if (currentMode === "immed_healed") {
+    images.s1 = createDemoPhoto("시술 직후", "#EFE2D8", "#D9C3B2", "immed");
+    images.s2 = createDemoPhoto("탈각 후", "#F6ECE2", "#E6D3C1", "healed");
+  } else {
+    images.s1 = createDemoPhoto("시술 전", "#EBDAD0", "#D9BFAE", "before");
+    images.s2 = createDemoPhoto("시술 직후", "#EFE2D8", "#D9C3B2", "immed");
+    images.s3 = createDemoPhoto("탈각 후", "#F6ECE2", "#E6D3C1", "healed");
+  }
+  setTimeout(() => { buildUploadGrid(); showToast("샘플 사진 세팅 완료! 만들기 버튼 눌러보세요"); }, 120);
+});
+
+document.querySelectorAll("#modeGrid .mode-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#modeGrid .mode-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentMode = btn.dataset.mode;
+    buildUploadGrid();
+  });
+});
+document.querySelectorAll("#moodGrid .mood-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#moodGrid .mood-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentMood = btn.dataset.mood;
+  });
+});
+document.querySelectorAll("#servicePills .pill").forEach(p => {
+  p.addEventListener("click", () => {
+    document.querySelectorAll("#servicePills .pill").forEach(b => b.classList.remove("active"));
+    p.classList.add("active");
+    currentService = p.dataset.svc;
+  });
+});
+
+function drawCinematicCover(ctx, img, w, h, zoom = 1.0, panX = 0, panY = 0) {
+  const ir = img.width / img.height;
+  const cr = w / h;
+  let dw, dh;
+  if (ir > cr) { dh = h * zoom; dw = dh * ir; }
+  else { dw = w * zoom; dh = dw / ir; }
+  const dx = (w - dw) / 2 + panX;
+  const dy = (h - dh) / 2 + panY;
+  ctx.drawImage(img, dx, dy, dw, dh);
+}
+
+function easeInOutQuart(x) {
+  return x < 0.5 ? 8 * x * x * x * x : 1 - Math.pow(-2 * x + 2, 4) / 2;
+}
+function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }
+
+function drawRoundedRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function buildCopyTexts() {
+  const region = (document.getElementById("shopRegion").value || "청담").trim();
+  const shop = (document.getElementById("shopName").value || "뷰티샵").trim();
+  const info = COPY_DB[currentService];
+  const hook = info.hook[currentMode];
+  const modeLabel = currentMode === "before_after" ? "시술 전 → 시술 후"
+                  : currentMode === "immed_healed" ? "시술 직후 → 탈각 후"
+                  : "시술 전 → 시술 직후 → 탈각 후";
+
+  latestInstaText = `✨ ${hook}
+
+[${region} ${shop} · ${currentService} 리얼 ${modeLabel}]
+${info.sub}
+
+✔ 1:1 골격·피부 톤 정밀 분석
+✔ 탈각 후까지 계산한 자연스러운 발색 & 디자인
+✔ 일회용 멸균 니들·정품 인증 색소 100% 원칙
+
+📌 예약 및 1:1 상담은 프로필 상단 링크로 편하게 문의 주세요!
+
+#${region}${currentService} #${region}반영구 #${shop.replace(/\s+/g,"")} ${info.tags}`;
+
+  latestBlogText = `[제목] ${region} ${currentService} 리얼 후기 — ${modeLabel} 변화 한눈에 보기 (${shop})
+
+안녕하세요, ${region} ${shop}입니다 :)
+오늘은 많은 고객님들이 가장 궁금해하시는 '${currentService} ${modeLabel}' 실제 변화를 준비해 봤습니다.
+
+■ 1. 시술 전 가장 많이 걱정하시는 부분
+"시술 직후에 너무 진해 보이지 않을까요?"
+"탈각 후에 색이 다 빠지거나 얼룩지지 않을까요?"
+${shop}에서는 당일 예쁨만 보지 않고, 2~4주 뒤 탈각 후 피부에 가장 자연스럽게 안착되는 색감과 깊이까지 계산해 1:1 맞춤 디자인을 진행합니다.
+
+■ 2. ${region} ${shop}만의 핵심 디테일
+- ${info.sub}
+- 고객님 피부 타입(지성·건성·민감성)에 맞춘 니들 깊이·압력 조절
+- 시술 후 관리 가이드 1:1 안내
+
+■ 3. 예약 및 상담 안내
+100% 예약제로 프라이빗하게 진행됩니다.
+궁금하신 점은 네이버 톡톡 또는 예약 링크로 편하게 남겨주세요!
+
+#${region}${currentService} #${region}반영구 #${shop.replace(/\s+/g,"")} ${info.tags}`;
+}
+
+async function renderReels() {
+  if (getTrialUsed() >= MAX_TRIAL) {
+    document.getElementById("payModal").classList.add("show");
+    return;
+  }
+  const slots = MODES[currentMode];
+  for (const s of slots) {
+    if (!images[s.key]) {
+      showToast(`'${s.short}' 사진을 먼저 올려주세요! (또는 샘플 테스트 클릭)`);
+      return;
+    }
+  }
+
+  const btn = document.getElementById("renderBtn");
+  const pWrap = document.getElementById("progressWrap");
+  const pFill = document.getElementById("progressFill");
+  const pTxt = document.getElementById("progressTxt");
+  btn.disabled = true;
+  pWrap.style.display = "block";
+
+  const canvas = document.getElementById("renderCanvas");
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  const fps = 30;
+  const is3 = slots.length === 3;
+  const durationSec = is3 ? 10.5 : 8.2;
+  const totalFrames = Math.floor(durationSec * fps);
+
+  const region = (document.getElementById("shopRegion").value || "청담").trim();
+  const shop = (document.getElementById("shopName").value || "뷰티샵").trim();
+  const info = COPY_DB[currentService];
+  const mood = MOODS[currentMood];
+  const hookLine = info.hook[currentMode];
+
+  const stream = canvas.captureStream(fps);
+  let mime = "video/webm";
+  latestExt = "webm";
+  if (MediaRecorder.isTypeSupported("video/mp4;codecs=avc1.42E01E")) {
+    mime = "video/mp4;codecs=avc1.42E01E"; latestExt = "mp4";
+  } else if (MediaRecorder.isTypeSupported("video/webm;codecs=vp9")) {
+    mime = "video/webm;codecs=vp9"; latestExt = "webm";
+  }
+  const recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000 });
+  const chunks = [];
+  recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+  const donePromise = new Promise(resolve => {
+    recorder.onstop = () => resolve(new Blob(chunks, { type: mime }));
+  });
+  recorder.start();
+
+  const imgList = slots.map(s => images[s.key]);
+  const tagList = slots.map(s => s.tag);
+
+  for (let f = 0; f < totalFrames; f++) {
+    const t = f / fps;
+    const prog = f / totalFrames;
+    pFill.style.width = `${Math.round(prog * 100)}%`;
+    pTxt.textContent = `청담 시네마틱 카메라·조명 렌더링 중... ${Math.round(prog * 100)}%`;
+
+    ctx.clearRect(0, 0, W, H);
+
+    // Cinematic opening soft focus-in (0~0.75s) + gentle camera drift & breathing zoom
+    const openFocus = t < 0.75 ? (1 - easeOutCubic(t / 0.75)) * 7 : 0;
+    const baseZoom = 1.03 + Math.sin(prog * Math.PI) * 0.065;
+    const panX = Math.sin(prog * Math.PI * 1.4) * 22;
+    const panY = Math.cos(prog * Math.PI * 0.8) * 14;
+
+    const beforeF = (openFocus > 0.2 ? `blur(${openFocus.toFixed(1)}px) ` : "") + (mood.beforeFilter || mood.filter);
+    const afterF = (openFocus > 0.2 ? `blur(${openFocus.toFixed(1)}px) ` : "") + mood.filter;
+
+    let activeTag = tagList[0];
+    let wipeX = -1;
+    let punchZoom = 0;
+
+    if (!is3) {
+      // 0~2.0s: photo 1 | 2.0~4.3s: smooth golden wipe 1->2 | 4.3~8.2s: photo 2 + ending signature
+      if (t < 2.0) {
+        ctx.filter = beforeF;
+        drawCinematicCover(ctx, imgList[0], W, H, baseZoom, panX, panY);
+        activeTag = tagList[0];
+      } else if (t < 4.3) {
+        const wProg = easeInOutQuart((t - 2.0) / 2.3);
+        wipeX = W * wProg;
+        ctx.filter = beforeF;
+        drawCinematicCover(ctx, imgList[0], W, H, baseZoom, panX, panY);
+        ctx.save(); ctx.beginPath(); ctx.rect(0, 0, wipeX, H); ctx.clip();
+        ctx.filter = afterF;
+        drawCinematicCover(ctx, imgList[1], W, H, baseZoom + 0.015, panX * 0.8, panY);
+        ctx.restore();
+        activeTag = wProg > 0.48 ? tagList[1] : tagList[0];
+      } else {
+        punchZoom = easeOutCubic(Math.min(1, (t - 4.3) / 0.6)) * 0.03;
+        ctx.filter = afterF;
+        drawCinematicCover(ctx, imgList[1], W, H, baseZoom + 0.015 + punchZoom, panX * 0.6, panY);
+        activeTag = tagList[1];
+      }
+    } else {
+      // 3-step: 0~1.8s s1 | 1.8~3.7s wipe 1->2 | 3.7~5.2s s2 | 5.2~7.1s wipe 2->3 | 7.1~10.5s s3 + ending
+      if (t < 1.8) {
+        ctx.filter = beforeF;
+        drawCinematicCover(ctx, imgList[0], W, H, baseZoom, panX, panY);
+        activeTag = tagList[0];
+      } else if (t < 3.7) {
+        const wProg = easeInOutQuart((t - 1.8) / 1.9);
+        wipeX = W * wProg;
+        ctx.filter = beforeF;
+        drawCinematicCover(ctx, imgList[0], W, H, baseZoom, panX, panY);
+        ctx.save(); ctx.beginPath(); ctx.rect(0, 0, wipeX, H); ctx.clip();
+        ctx.filter = afterF;
+        drawCinematicCover(ctx, imgList[1], W, H, baseZoom + 0.01, panX * 0.85, panY);
+        ctx.restore();
+        activeTag = wProg > 0.48 ? tagList[1] : tagList[0];
+      } else if (t < 5.2) {
+        ctx.filter = afterF;
+        drawCinematicCover(ctx, imgList[1], W, H, baseZoom + 0.015, panX * 0.8, panY);
+        activeTag = tagList[1];
+      } else if (t < 7.1) {
+        const wProg = easeInOutQuart((t - 5.2) / 1.9);
+        wipeX = W * wProg;
+        ctx.filter = afterF;
+        drawCinematicCover(ctx, imgList[1], W, H, baseZoom + 0.015, panX * 0.8, panY);
+        ctx.save(); ctx.beginPath(); ctx.rect(0, 0, wipeX, H); ctx.clip();
+        ctx.filter = afterF;
+        drawCinematicCover(ctx, imgList[2], W, H, baseZoom + 0.025, panX * 0.6, panY);
+        ctx.restore();
+        activeTag = wProg > 0.48 ? tagList[2] : tagList[1];
+      } else {
+        punchZoom = easeOutCubic(Math.min(1, (t - 7.1) / 0.6)) * 0.03;
+        ctx.filter = afterF;
+        drawCinematicCover(ctx, imgList[2], W, H, baseZoom + 0.025 + punchZoom, panX * 0.5, panY);
+        activeTag = tagList[2];
+      }
+    }
+
+    ctx.filter = "none";
+
+    // Subtle luxury Chungdam window-sunlight bokeh + editorial micro-grain
+    const sunX = W * (0.78 + Math.sin(prog * Math.PI) * 0.08);
+    const sunY = H * (0.14 + Math.cos(prog * Math.PI) * 0.04);
+    const leak = ctx.createRadialGradient(sunX, sunY, 30, sunX, sunY, 760);
+    leak.addColorStop(0, mood.glow);
+    leak.addColorStop(0.55, "rgba(255,236,210,0.05)");
+    leak.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = leak; ctx.fillRect(0, 0, W, H);
+
+    // Soft ambient warm bokeh orbs drifting gently
+    ctx.save();
+    for (let b = 0; b < 4; b++) {
+      const bx = W * (0.18 + b * 0.22) + Math.sin(prog * Math.PI * 2 + b * 1.7) * 35;
+      const by = H * (0.28 + (b % 2) * 0.38) + Math.cos(prog * Math.PI * 1.6 + b) * 28;
+      const br = 90 + (b % 3) * 45;
+      const bg = ctx.createRadialGradient(bx, by, 5, bx, by, br);
+      bg.addColorStop(0, "rgba(255,245,228,0.11)");
+      bg.addColorStop(1, "rgba(255,245,228,0)");
+      ctx.fillStyle = bg;
+      ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+
+    // Top & bottom silky editorial vignette
+    const topGrad = ctx.createLinearGradient(0, 0, 0, 520);
+    topGrad.addColorStop(0, mood.vigTop); topGrad.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = topGrad; ctx.fillRect(0, 0, W, 520);
+
+    const botGrad = ctx.createLinearGradient(0, H - 620, 0, H);
+    botGrad.addColorStop(0, "rgba(0,0,0,0)"); botGrad.addColorStop(1, mood.vigBot);
+    ctx.fillStyle = botGrad; ctx.fillRect(0, H - 620, W, 620);
+
+    // Ultra-thin Vogue editorial inner hairline frame
+    ctx.save();
+    ctx.strokeStyle = mood.frame; ctx.lineWidth = 1.6;
+    drawRoundedRect(ctx, 42, 130, W - 84, H - 260, 28);
+    ctx.stroke();
+    ctx.restore();
+
+    // Silky champagne light curtain during wipe transition
+    if (wipeX >= 0 && wipeX <= W) {
+      ctx.save();
+      const beamGrad = ctx.createLinearGradient(wipeX - 110, 0, wipeX + 110, 0);
+      beamGrad.addColorStop(0, "rgba(255,242,220,0)");
+      beamGrad.addColorStop(0.45, "rgba(255,238,210,0.22)");
+      beamGrad.addColorStop(0.5, "rgba(255,248,236,0.58)");
+      beamGrad.addColorStop(0.55, "rgba(255,238,210,0.22)");
+      beamGrad.addColorStop(1, "rgba(255,242,220,0)");
+      ctx.fillStyle = beamGrad; ctx.fillRect(wipeX - 110, 0, 220, H);
+      ctx.fillStyle = mood.beam;
+      ctx.shadowColor = "rgba(255,235,200,0.7)"; ctx.shadowBlur = 22;
+      ctx.fillRect(wipeX - 1.5, 0, 3, H);
+      ctx.restore();
+    }
+
+    // Editorial Serif + Sans top bar (iPhone safezone y >= 225px)
+    const uiAlpha = Math.min(1, t / 0.65);
+    const activeIdx = tagList.indexOf(activeTag);
+    ctx.save();
+    ctx.globalAlpha = uiAlpha;
+    // Minimal glass pill
+    ctx.font = "600 30px Georgia, 'Times New Roman', serif";
+    const tw = ctx.measureText(activeTag).width;
+    drawRoundedRect(ctx, 76, 225, tw + 68, 68, 34);
+    ctx.fillStyle = mood.pillBg; ctx.fill();
+    ctx.strokeStyle = mood.accent; ctx.lineWidth = 1.8; ctx.stroke();
+    ctx.fillStyle = mood.pillText;
+    ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.fillText(activeTag, 110, 260);
+
+    // Top-right luxury studio wordmark
+    ctx.font = "500 24px Georgia, serif";
+    ctx.fillStyle = mood.accent;
+    ctx.textAlign = "right";
+    ctx.fillText("PRIVATE ATELIER", W - 76, 244);
+    ctx.font = "700 28px 'Pretendard', 'Apple SD Gothic Neo', sans-serif";
+    ctx.fillStyle = "rgba(255,255,255,0.94)";
+    ctx.fillText(`${region} · ${shop}`, W - 76, 278);
+    ctx.restore();
+
+    // Bottom luxury editorial caption + step indicator dots OR ending signature card (last 1.6s)
+    const endStart = durationSec - 1.6;
+    ctx.save();
+    ctx.textAlign = "center";
+    if (t < endStart) {
+      ctx.globalAlpha = uiAlpha;
+      // Minimal step dots (● ○ ○)
+      const dotCount = tagList.length;
+      const dotGap = 28;
+      const startX = W / 2 - ((dotCount - 1) * dotGap) / 2;
+      for (let d = 0; d < dotCount; d++) {
+        ctx.beginPath();
+        ctx.arc(startX + d * dotGap, H - 418, d === activeIdx ? 7 : 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = d === activeIdx ? mood.accent : "rgba(255,255,255,0.38)";
+        ctx.fill();
+      }
+      ctx.font = "700 48px 'Pretendard', 'Apple SD Gothic Neo', sans-serif";
+      ctx.fillStyle = "#FFFFFF";
+      const words = hookLine.split(" ");
+      let line1 = "", line2 = "";
+      for (const w of words) {
+        if ((line1 + " " + w).trim().length <= 16) line1 = (line1 + " " + w).trim();
+        else line2 = (line2 + " " + w).trim();
+      }
+      ctx.shadowColor = "rgba(0,0,0,0.5)"; ctx.shadowBlur = 16;
+      ctx.fillText(line1, W / 2, H - 336);
+      if (line2) ctx.fillText(line2, W / 2, H - 270);
+      ctx.font = "400 29px 'Pretendard', 'Apple SD Gothic Neo', sans-serif";
+      ctx.fillStyle = mood.accent;
+      ctx.fillText(info.sub, W / 2, H - 202);
+    } else {
+      const eProg = easeOutCubic((t - endStart) / 0.65);
+      ctx.globalAlpha = eProg;
+      ctx.fillStyle = "rgba(18,14,11,0.52)";
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = mood.accent; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(W/2 - 90, H/2 - 115); ctx.lineTo(W/2 + 90, H/2 - 115); ctx.stroke();
+      ctx.font = "500 28px Georgia, serif";
+      ctx.fillStyle = mood.accent;
+      ctx.fillText("1:1 PRIVATE BEAUTY ATELIER", W / 2, H / 2 - 72);
+      ctx.font = "800 68px 'Pretendard', 'Apple SD Gothic Neo', sans-serif";
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillText(`${region} ${shop}`, W / 2, H / 2 + 12);
+      ctx.font = "400 31px 'Pretendard', 'Apple SD Gothic Neo', sans-serif";
+      ctx.fillStyle = "rgba(255,255,255,0.88)";
+      ctx.fillText("예약 · 1:1 맞춤 상담은 프로필 링크에서", W / 2, H / 2 + 88);
+      ctx.beginPath(); ctx.moveTo(W/2 - 90, H/2 + 135); ctx.lineTo(W/2 + 90, H/2 + 135); ctx.stroke();
+    }
+    ctx.restore();
+
+    await new Promise(r => setTimeout(r, 1000 / fps));
+  }
+
+  recorder.stop();
+  const blob = await donePromise;
+  if (latestBlobUrl) URL.revokeObjectURL(latestBlobUrl);
+  latestBlobUrl = URL.createObjectURL(blob);
+
+  const vid = document.getElementById("outVideo");
+  vid.src = latestBlobUrl;
+  vid.play().catch(() => {});
+
+  buildCopyTexts();
+  document.getElementById("textOut").value = latestInstaText;
+  document.getElementById("resultCard").style.display = "block";
+  document.getElementById("resultCard").scrollIntoView({ behavior: "smooth" });
+
+  setTrialUsed(getTrialUsed() + 1);
+  btn.disabled = false;
+  pWrap.style.display = "none";
+  showToast(`청담 시네마틱 릴스(${latestExt.toUpperCase()}) 완성!`);
+}
+
+document.getElementById("renderBtn").addEventListener("click", renderReels);
+document.getElementById("downloadBtn").addEventListener("click", () => {
+  if (!latestBlobUrl) return;
+  const a = document.createElement("a");
+  a.href = latestBlobUrl;
+  a.download = `beauty_reels_${currentService}_${currentMode}.${latestExt}`;
+  a.click();
+  showToast("릴스 영상 파일 저장 완료!");
+});
+document.getElementById("copyInstaBtn").addEventListener("click", () => {
+  document.getElementById("textOut").value = latestInstaText;
+  navigator.clipboard.writeText(latestInstaText).then(() => showToast("인스타 캡션+해시태그 복사 완료!"));
+});
+document.getElementById("copyBlogBtn").addEventListener("click", () => {
+  document.getElementById("textOut").value = latestBlogText;
+  navigator.clipboard.writeText(latestBlogText).then(() => showToast("네이버 블로그 글 복사 완료!"));
+});
+document.getElementById("subscribeBtn").addEventListener("click", () => {
+  window.open("https://ig.me/m/mimomimo77777788888", "_blank");
+  showToast("인스타 DM으로 '구독' 남겨주시면 즉시 무제한 열어드려요!");
+});
+document.getElementById("closeModalBtn").addEventListener("click", () => {
+  document.getElementById("payModal").classList.remove("show");
+});
+if (new URLSearchParams(location.search).get("dev") === "1") {
+  document.getElementById("resetTrialBtn").style.display = "inline-block";
+}
+document.getElementById("autoUploadBtn").addEventListener("click", () => {
+  document.getElementById("payModal").classList.add("show");
+});
+document.getElementById("resetTrialBtn").addEventListener("click", () => {
+  setTrialUsed(0);
+  document.getElementById("payModal").classList.remove("show");
+  showToast("무료 체험 3회 초기화 완료!");
+});
+
+updateTrialUI();
+buildUploadGrid();
+</script>
+</body>
+</html>
