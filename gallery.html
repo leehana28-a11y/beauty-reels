@@ -7,7 +7,7 @@
 <style>
   * { box-sizing: border-box; }
   body {
-    margin: 0; background: #141210; color: #FAF6F0;
+    margin: 0; background: #FAF7F2; color: #191614;
     font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif;
     padding: 20px 18px 40px;
   }
@@ -15,14 +15,14 @@
     max-width: 1520px; margin: 0 auto 18px;
     display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
   }
-  .top h1 { margin: 0; font-size: 22px; font-weight: 900; letter-spacing: -0.02em; }
-  .top span { color: #E8C59B; font-size: 13.5px; }
+  .top h1 { margin: 0; font-size: 22px; font-weight: 900; letter-spacing: -0.02em; color: #191614; }
+  .top span { color: #9B7142; font-size: 13.5px; font-weight: 700; }
   .controls { display: flex; gap: 8px; flex-wrap: wrap; }
   .btn {
-    border: 1px solid #C8A173; background: rgba(200,161,115,0.14); color: #F5DEC0;
+    border: 1.5px solid #C8A173; background: #FFFFFF; color: #8C6335;
     padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 800; cursor: pointer;
   }
-  .btn:hover { background: #C8A173; color: #141210; }
+  .btn:hover { background: #B88B58; color: #FFFFFF; }
   .btn input { display: none; }
   .grid {
     max-width: 1520px; margin: 0 auto;
@@ -30,16 +30,17 @@
   }
   @media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, 1fr); } }
   .card {
-    background: #1E1A17; border: 1px solid rgba(232,197,155,0.22);
+    background: #FFFFFF; border: 1.5px solid #EBE4DA;
     border-radius: 18px; padding: 10px; text-align: center;
+    box-shadow: 0 6px 20px rgba(25,22,20,0.05);
   }
   .card canvas {
-    width: 100%; aspect-ratio: 9 / 16; border-radius: 14px; display: block; background: #000;
+    width: 100%; aspect-ratio: 9 / 16; border-radius: 14px; display: block; background: #FAF7F2;
   }
   .meta { padding: 10px 4px 4px; }
-  .meta .num { font-size: 11px; color: #E8C59B; font-weight: 800; letter-spacing: 0.06em; }
-  .meta .title { font-size: 15px; font-weight: 900; margin: 3px 0 2px; }
-  .meta .desc { font-size: 12px; color: #B4ABA2; }
+  .meta .num { font-size: 11px; color: #9B7142; font-weight: 800; letter-spacing: 0.06em; }
+  .meta .title { font-size: 15px; font-weight: 900; margin: 3px 0 2px; color: #191614; }
+  .meta .desc { font-size: 12px; color: #7A7269; }
 </style>
 </head>
 <body>

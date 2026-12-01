@@ -50,8 +50,9 @@
 
   .trial-bar {
     display: flex; align-items: center; justify-content: space-between;
-    background: linear-gradient(135deg, #1B1714 0%, #312821 100%);
-    color: #FAF7F2; padding: 11px 15px; border-radius: 15px; margin: 14px 0 16px; font-size: 13px;
+    background: #FFFFFF; border: 1.5px solid #E2D4C0;
+    color: var(--ink); padding: 11px 15px; border-radius: 15px; margin: 14px 0 16px; font-size: 13px;
+    box-shadow: 0 4px 16px rgba(155,113,66,0.08);
   }
   .trial-pill {
     background: rgba(232,197,155,0.2); color: #F2D2A9;
@@ -169,8 +170,8 @@
   .cta-btn {
     width: 100%; border: none; border-radius: 16px; padding: 16px;
     font-size: 16px; font-weight: 900; letter-spacing: -0.02em;
-    background: linear-gradient(135deg, #191614 0%, #3C3026 100%);
-    color: #F6DFC2; cursor: pointer; box-shadow: 0 12px 28px rgba(25,22,20,0.2);
+    background: linear-gradient(135deg, #B88B58 0%, #D4AF81 100%);
+    color: #FFFFFF; cursor: pointer; box-shadow: 0 10px 24px rgba(184,139,88,0.28);
   }
   .cta-btn:active { transform: scale(0.985); }
   .cta-btn:disabled { opacity: 0.55; cursor: not-allowed; }
@@ -240,8 +241,8 @@
   </div>
 
   <div class="trial-bar">
-    <span>💎 보유 포인트 <strong id="pointVal" style="color:#F6DFC2;font-size:15px;margin-left:4px;">1,500P</strong></span>
-    <button type="button" id="openChargeBtn" style="border:none;background:#C8A173;color:#161311;font-weight:900;padding:6px 12px;border-radius:999px;font-size:12px;cursor:pointer;">+ 포인트 충전</button>
+    <span>💎 보유 <strong id="pointVal" style="color:#9B7142;font-size:15px;margin-left:4px;">1,500P</strong></span>
+    <button type="button" id="openChargeBtn" style="border:none;background:linear-gradient(135deg,#B88B58,#CFA776);color:#fff;font-weight:900;padding:6px 13px;border-radius:999px;font-size:12px;cursor:pointer;">+ 충전 / 무제한</button>
   </div>
 
   <!-- HOME LAUNCHER VIEW (익숙한 2x2 대형 아이콘 진입 화면) -->
@@ -449,25 +450,35 @@
   <div class="modal" style="text-align:left;">
     <h2 style="text-align:center;">💎 지피나이 포인트 충전</h2>
     <p style="text-align:center;">자동결제 부담 0%! SNS헬퍼처럼 필요한 만큼만 충전해 쓰세요.</p>
-    <div class="price-box" style="margin-bottom:12px;">
-      <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #E5DDD2;font-size:13.5px;">
-        <span><b>☕ 10,000원</b> (20회)</span><b style="color:#9B7142;">10,000P</b>
-      </div>
-      <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #E5DDD2;font-size:13.5px;">
-        <span><b>🔥 30,000원</b> (70회 · 보너스!)</span><b style="color:#9B7142;">35,000P</b>
-      </div>
-      <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13.5px;">
-        <span><b>💎 50,000원</b> (130회 · 최대혜택)</span><b style="color:#9B7142;">65,000P</b>
+    <div style="background:linear-gradient(135deg,#FFF9F0 0%,#F7EBDA 100%);border:2px solid #C8A173;border-radius:15px;padding:12px 14px;margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <span style="display:inline-block;background:#B88B58;color:#fff;font-size:10.5px;font-weight:900;padding:2px 8px;border-radius:999px;margin-bottom:4px;">BEST · 가장 인기</span>
+          <div style="font-size:15px;font-weight:900;color:#191614;">👑 30일 무제한 패스</div>
+          <div style="font-size:11.5px;color:#7A6855;">릴스·쇼츠·블로그 횟수 제한 없이 무제한!</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:11px;color:#9A8C7D;text-decoration:line-through;">월 49,000원</div>
+          <div style="font-size:18px;font-weight:900;color:#9B7142;">월 19,900원</div>
+        </div>
       </div>
     </div>
-    <div style="background:#191614;color:#FAF7F2;border-radius:14px;padding:13px 14px;margin-bottom:12px;">
-      <div style="font-size:11.5px;color:#E8C59B;font-weight:700;margin-bottom:4px;">🏦 무통장 입금 계좌 (자동결제 0% · 수수료 0원)</div>
+    <div class="price-box" style="margin-bottom:10px;padding:10px 14px;">
+      <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #E5DDD2;font-size:13px;">
+        <span><b>☕ 10,000원</b> (20회)</span><b style="color:#9B7142;">10,000P</b>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:5px 0;font-size:13px;">
+        <span><b>🔥 30,000원</b> (70회 · 보너스)</span><b style="color:#9B7142;">35,000P</b>
+      </div>
+    </div>
+    <div style="background:#FAF7F2;color:#191614;border:1.5px solid #E2D4C0;border-radius:14px;padding:12px 14px;margin-bottom:12px;">
+      <div style="font-size:11.5px;color:#9B7142;font-weight:800;margin-bottom:4px;">🏦 무통장 입금 계좌 (자동결제 0% · 수수료 0원)</div>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
         <div>
-          <div style="font-size:15.5px;font-weight:900;letter-spacing:-0.01em;">신한은행 110-630-646065</div>
-          <div style="font-size:12px;color:#CFC6BC;">예금주: 이하나 · 입금 후 아래 DM으로 성함 남겨주세요</div>
+          <div style="font-size:15.5px;font-weight:900;letter-spacing:-0.01em;color:#191614;">신한은행 110-630-646065</div>
+          <div style="font-size:12px;color:#7A7269;">예금주: 이하나 · 입금 후 아래 DM으로 성함 남겨주세요</div>
         </div>
-        <button type="button" id="copyBankBtn" style="border:none;background:#C8A173;color:#191614;font-weight:900;padding:8px 11px;border-radius:10px;font-size:12px;cursor:pointer;white-space:nowrap;">📋 복사</button>
+        <button type="button" id="copyBankBtn" style="border:none;background:#B88B58;color:#FFFFFF;font-weight:900;padding:8px 11px;border-radius:10px;font-size:12px;cursor:pointer;white-space:nowrap;">📋 복사</button>
       </div>
     </div>
     <div style="display:flex;gap:6px;margin-bottom:12px;">
@@ -667,7 +678,8 @@ function fallbackCopy(text, okMsg) {
 }
 function updateTrialUI() {
   const el = document.getElementById("pointVal");
-  if (el) el.textContent = getPoints().toLocaleString() + "P";
+  const pts = getPoints();
+  if (el) el.textContent = pts >= 500000 ? "👑 무제한 패스" : pts.toLocaleString() + "P";
 }
 function showToast(msg) {
   const t = document.getElementById("toast");
@@ -803,7 +815,8 @@ document.getElementById("copyBankBtn").addEventListener("click", () => {
 const CHARGE_CODES = {
   "GP10-7K9M": 10000, "GP10-B3T8": 10000,
   "GP35-4X2R": 35000, "GP35-M6V2": 35000,
-  "GP65-9W8Q": 65000, "GP65-P9N4": 65000
+  "GP65-9W8Q": 65000, "GP65-P9N4": 65000,
+  "GPUN-99M1": 999999, "GPUN-88K2": 999999
 };
 function redeemCode(rawCode, fromUrl = false) {
   const code = (rawCode || "").trim().toUpperCase();
