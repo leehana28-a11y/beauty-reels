@@ -362,10 +362,13 @@
 
     <div class="pill-row" id="servicePills">
       <button type="button" class="pill active" data-svc="눈썹">자연눈썹</button>
-      <button type="button" class="pill" data-svc="잔흔">붉은잔흔 커버</button>
+      <button type="button" class="pill" data-svc="잔흔">붉은잔흔</button>
       <button type="button" class="pill" data-svc="입술">입술반영구</button>
       <button type="button" class="pill" data-svc="속눈썹">속눈썹펌</button>
       <button type="button" class="pill" data-svc="왁싱">왁싱</button>
+      <button type="button" class="pill" data-svc="네일">네일아트</button>
+      <button type="button" class="pill" data-svc="헤어">헤어·펌</button>
+      <button type="button" class="pill" data-svc="피부">피부관리</button>
     </div>
 
     <div class="input-row">
@@ -384,10 +387,11 @@
         <button type="button" class="pill" data-font="'Nanum Pen Script', cursive" style="font-family:'Nanum Pen Script',cursive;font-size:15px;">감성손글씨</button>
       </div>
       <div style="font-size:11.5px;font-weight:800;color:#7A7269;margin-bottom:6px;">🖼️ 배경 프레임</div>
-      <div class="mode-grid" id="frameGrid" style="margin-bottom:4px;">
-        <button type="button" class="mode-btn active" data-frame="full"><span class="m-top">풀스크린</span><span class="m-sub">사진 꽉채움</span></button>
-        <button type="button" class="mode-btn" data-frame="cinema"><span class="m-top">시네마 바</span><span class="m-sub">상하 블랙배경</span></button>
-        <button type="button" class="mode-btn" data-frame="ivory"><span class="m-top">청담 액자</span><span class="m-sub">고급 아이보리</span></button>
+      <div class="mode-grid" id="frameGrid" style="grid-template-columns:repeat(4,1fr);margin-bottom:4px;">
+        <button type="button" class="mode-btn active" data-frame="full"><span class="m-top">풀스크린</span><span class="m-sub">꽉채움</span></button>
+        <button type="button" class="mode-btn" data-frame="cinema"><span class="m-top">시네마</span><span class="m-sub">블랙바</span></button>
+        <button type="button" class="mode-btn" data-frame="ivory"><span class="m-top">청담액자</span><span class="m-sub">아이보리</span></button>
+        <button type="button" class="mode-btn" data-frame="glass"><span class="m-top">글래스</span><span class="m-sub">트렌디</span></button>
       </div>
     </div>
     <div style="margin-top:11px;padding:11px 12px;background:var(--soft);border-radius:12px;">
@@ -572,6 +576,33 @@ const COPY_DB = {
     },
     sub: "저자극 슈가링·하드왁스 + 쿨링 진정 케어로 스킨리프팅 0%",
     tags: "#페이스왁싱 #헤어라인왁싱 #인중왁싱 #눈썹왁싱 #피부톤업 #저자극왁싱 #왁싱후기 #뷰티릴스 #시술전후 #매끈피부"
+  },
+  "네일": {
+    hook: {
+      before_after: "물어뜯던 짧은 손톱이 청담 하이엔드 젤네일로 완벽 변신",
+      immed_healed: "시술 직후 광택부터 3주 유지력까지 꼼꼼한 빌드업 케어",
+      full_3step: "손톱 케어 전 → 쉐입 교정 → 하이엔드 아트 3단계 변화"
+    },
+    sub: "손상 최소화 드릴 케어 + 볼륨감 살아있는 1:1 맞춤 젤네일",
+    tags: "#젤네일 #이달의아트 #물어뜯는손톱교정 #네일아트 #네일잘하는곳 #청담네일 #웨딩네일 #네일릴스 #시술전후 #손톱교정"
+  },
+  "헤어": {
+    hook: {
+      before_after: "커트와 펌 하나로 얼굴형이 이렇게 작아 보입니다",
+      immed_healed: "시술 직후부터 집에서 말리기만 해도 살아나는 여신 볼륨",
+      full_3step: "시술 전 → 커트 디자인 → 손질 끝판왕 완성 3단계 변화"
+    },
+    sub: "두상·모질·얼굴형 1:1 정밀 분석으로 손질 쉬운 맞춤 헤어",
+    tags: "#레이어드컷 #빌드펌 #엘리자벳펌 #미용실추천 #헤어스타일 #얼굴소멸컷 #헤어비포애프터 #헤어릴스 #시술전후 #청담헤어"
+  },
+  "피부": {
+    hook: {
+      before_after: "단 1회 관리만으로 칙칙했던 피부 결이 유리알 물광으로",
+      immed_healed: "관리 직후 진정부터 다음 날 화장 착붙 광채까지 리얼 기록",
+      full_3step: "관리 전 → 딥클렌징 진정 → 물광 피부 완성 3단계 변화"
+    },
+    sub: "피부 장벽 손상 없이 모공·탄력·속광을 동시에 채우는 맞춤 관리",
+    tags: "#피부관리 #물광피부 #에스테틱 #모공관리 #여드름관리 #웨딩케어 #피부샵추천 #뷰티릴스 #시술전후 #피부과관리"
   }
 };
 
@@ -1173,6 +1204,16 @@ async function renderReels() {
       ctx.strokeStyle = mood.accent;
       ctx.lineWidth = 2;
       ctx.strokeRect(38, 38, W - 76, H - 76);
+      ctx.restore();
+    } else if (currentFrame === "glass") {
+      ctx.save();
+      // Trendy frosted glass top/bottom editorial header & footer bars
+      ctx.fillStyle = "rgba(255,255,255,0.14)";
+      drawRoundedRect(ctx, 48, 195, W - 96, 128, 32); ctx.fill();
+      drawRoundedRect(ctx, 48, H - 445, W - 96, 275, 34); ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.38)"; ctx.lineWidth = 1.8;
+      drawRoundedRect(ctx, 48, 195, W - 96, 128, 32); ctx.stroke();
+      drawRoundedRect(ctx, 48, H - 445, W - 96, 275, 34); ctx.stroke();
       ctx.restore();
     }
 
