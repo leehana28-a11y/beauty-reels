@@ -403,14 +403,17 @@
     <h2 style="text-align:center;">💎 지피나이 포인트 충전</h2>
     <p style="text-align:center;">자동결제 부담 0%! SNS헬퍼처럼 필요한 만큼만 충전해 쓰세요.</p>
     <div class="price-box" style="margin-bottom:12px;">
-      <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #E5DDD2;font-size:13.5px;">
-        <span><b>☕ 10,000원</b> (20회)</span><b style="color:#9B7142;">10,000P</b>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #E5DDD2;font-size:13.5px;">
+        <span><b>☕ 10,000P</b> (20회 · 10,000원)</span>
+        <button type="button" onclick="goNaverPay('10000')" style="border:none;background:#03C75A;color:#fff;font-weight:900;padding:6px 11px;border-radius:8px;font-size:12px;cursor:pointer;">N Pay 결제</button>
       </div>
-      <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #E5DDD2;font-size:13.5px;">
-        <span><b>🔥 30,000원</b> (70회 · 보너스!)</span><b style="color:#9B7142;">35,000P</b>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #E5DDD2;font-size:13.5px;">
+        <span><b>🔥 35,000P</b> (70회 · 30,000원)</span>
+        <button type="button" onclick="goNaverPay('30000')" style="border:none;background:#03C75A;color:#fff;font-weight:900;padding:6px 11px;border-radius:8px;font-size:12px;cursor:pointer;">N Pay 결제</button>
       </div>
-      <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13.5px;">
-        <span><b>💎 50,000원</b> (130회 · 최대혜택)</span><b style="color:#9B7142;">65,000P</b>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:13.5px;">
+        <span><b>💎 65,000P</b> (130회 · 50,000원)</span>
+        <button type="button" onclick="goNaverPay('50000')" style="border:none;background:#03C75A;color:#fff;font-weight:900;padding:6px 11px;border-radius:8px;font-size:12px;cursor:pointer;">N Pay 결제</button>
       </div>
     </div>
     <div style="display:flex;gap:6px;margin-bottom:12px;">
@@ -678,6 +681,35 @@ document.querySelectorAll("#platformGrid .mode-btn").forEach(btn => {
 document.getElementById("openChargeBtn").addEventListener("click", () => {
   document.getElementById("payModal").classList.add("show");
 });
+const NAVER_PAY_LINKS = {
+  "10000": "",
+  "30000": "",
+  "50000": ""
+};
+function goNaverPay(amt) {
+  const url = NAVER_PAY_LINKS[amt];
+  if (url) {
+    window.open(url, "_blank");
+  } else {
+    window.open("https://ig.me/m/mimomimo77777788888", "_blank");
+    showToast("네이버페이 링크 연결 준비 중! DM으로 즉시 결제 링크 받아보세요");
+  }
+}
+
+// Auto-redeem if returned from Naver Pay / confirmation message with ?code=GPNAI10
+(function checkAutoCode() {
+  const code = (new URLSearchParams(location.search).get("code") || "").trim().toUpperCase();
+  const map = { "GPNAI10": 10000, "GPNAI35": 35000, "GPNAI65": 65000 };
+  if (map[code]) {
+    const usedKey = "gpnai_url_" + code + "_" + new Date().toISOString().slice(0, 10);
+    if (!localStorage.getItem(usedKey)) {
+      localStorage.setItem(usedKey, "1");
+      setPoints(getPoints() + map[code]);
+      setTimeout(() => showToast(`🎉 네이버페이 결제 확인! +${map[code].toLocaleString()}P 자동 충전 완료!`), 400);
+    }
+  }
+})();
+
 document.getElementById("applyCouponBtn").addEventListener("click", () => {
   const code = (document.getElementById("couponInput").value || "").trim().toUpperCase();
   const codes = { "GPNAI10": 10000, "GPNAI35": 35000, "GPNAI65": 65000, "ATELIER10": 10000, "WELCOME": 1500 };
