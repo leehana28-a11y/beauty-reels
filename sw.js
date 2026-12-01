@@ -1,4 +1,4 @@
-const CACHE_NAME = "gpnai-v3";
+const CACHE_NAME = "gpnai-v20261202-wow1";
 const ASSETS = ["./", "./index.html", "./gallery.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (e) => {
