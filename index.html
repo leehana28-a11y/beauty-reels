@@ -647,18 +647,23 @@ function getPoints() {
 }
 function setPoints(n) {
   localStorage.setItem("atelier_points", String(Math.max(0, n)));
-  document.getElementById("smoothRange")?.addEventListener("input", e => {
-  document.getElementById("smoothVal").textContent = e.target.value + "%";
-});
-document.getElementById("brightRange")?.addEventListener("input", e => {
-  const v = parseInt(e.target.value, 10);
-  document.getElementById("brightVal").textContent = (v > 0 ? "+" : "") + v + "%";
-});
-document.getElementById("skinRetouchToggle")?.addEventListener("change", e => {
-  document.getElementById("retouchSliders").style.display = e.target.checked ? "grid" : "none";
-});
-
-updateTrialUI();
+  updateTrialUI();
+}
+function safeCopy(text, okMsg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
+  } else {
+    fallbackCopy(text, okMsg);
+  }
+}
+function fallbackCopy(text, okMsg) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  try { document.execCommand("copy"); showToast(okMsg); }
+  catch (e) { showToast("길게 눌러서 직접 복사해 주세요!"); }
+  document.body.removeChild(ta);
 }
 function updateTrialUI() {
   const el = document.getElementById("pointVal");
@@ -792,35 +797,53 @@ document.getElementById("openChargeBtn").addEventListener("click", () => {
   document.getElementById("payModal").classList.add("show");
 });
 document.getElementById("copyBankBtn").addEventListener("click", () => {
-  navigator.clipboard.writeText("110-630-646065").then(() => {
-    showToast("신한은행 110-630-646065 복사 완료! 송금 후 DM 주세요");
-  });
+  safeCopy("110-630-646065", "신한은행 110-630-646065 복사 완료! 송금 후 DM 주세요");
 });
 
-// Auto-redeem if returned with ?code=GPNAI10
+const CHARGE_CODES = {
+  "GP10-7K9M": 10000, "GP10-B3T8": 10000,
+  "GP35-4X2R": 35000, "GP35-M6V2": 35000,
+  "GP65-9W8Q": 65000, "GP65-P9N4": 65000
+};
+function redeemCode(rawCode, fromUrl = false) {
+  const code = (rawCode || "").trim().toUpperCase();
+  if (!CHARGE_CODES[code]) return false;
+  const used = JSON.parse(localStorage.getItem("gpnai_used_codes") || "[]");
+  if (used.includes(code)) {
+    if (!fromUrl) showToast("이미 사용된 충전 코드입니다! (새 코드는 DM 문의)");
+    return false;
+  }
+  used.push(code);
+  localStorage.setItem("gpnai_used_codes", JSON.stringify(used));
+  setPoints(getPoints() + CHARGE_CODES[code]);
+  showToast(`🎉 +${CHARGE_CODES[code].toLocaleString()}P 충전 완료!`);
+  return true;
+}
+
+// Auto-redeem if opened with ?code=GP10-7K9M
 (function checkAutoCode() {
-  const code = (new URLSearchParams(location.search).get("code") || "").trim().toUpperCase();
-  const map = { "GPNAI10": 10000, "GPNAI35": 35000, "GPNAI65": 65000 };
-  if (map[code]) {
-    const usedKey = "gpnai_url_" + code + "_" + new Date().toISOString().slice(0, 10);
-    if (!localStorage.getItem(usedKey)) {
-      localStorage.setItem(usedKey, "1");
-      setPoints(getPoints() + map[code]);
-      setTimeout(() => showToast(`🎉 네이버페이 결제 확인! +${map[code].toLocaleString()}P 자동 충전 완료!`), 400);
-    }
+  const code = new URLSearchParams(location.search).get("code");
+  if (code) setTimeout(() => redeemCode(code, true), 400);
+})();
+
+// Detect KakaoTalk / Instagram in-app browser and show gentle banner for reliable video save
+(function checkInAppBrowser() {
+  const ua = navigator.userAgent || "";
+  if (/KAKAOTALK|Instagram|FBAN|FBAV/i.test(ua)) {
+    const bar = document.createElement("div");
+    bar.style.cssText = "background:#FFF3CD;color:#664D03;font-size:12px;font-weight:800;padding:9px 12px;text-align:center;border-bottom:1px solid #FFE69C;";
+    bar.innerHTML = "💡 영상 저장이 원활하도록 우측 하단(⋮) → <b>[다른 브라우저(크롬/사파리)로 열기]</b>를 권장합니다!";
+    document.body.prepend(bar);
   }
 })();
 
 document.getElementById("applyCouponBtn").addEventListener("click", () => {
-  const code = (document.getElementById("couponInput").value || "").trim().toUpperCase();
-  const codes = { "GPNAI10": 10000, "GPNAI35": 35000, "GPNAI65": 65000, "ATELIER10": 10000, "WELCOME": 1500 };
-  if (codes[code]) {
-    setPoints(getPoints() + codes[code]);
-    document.getElementById("couponInput").value = "";
+  const inp = document.getElementById("couponInput");
+  if (redeemCode(inp.value, false)) {
+    inp.value = "";
     document.getElementById("payModal").classList.remove("show");
-    showToast(`🎉 +${codes[code].toLocaleString()}P 충전 완료!`);
-  } else {
-    showToast("충전 코드를 확인해 주세요 (DM으로 발급 가능)");
+  } else if (!CHARGE_CODES[(inp.value || "").trim().toUpperCase()]) {
+    showToast("충전 코드를 확인해 주세요 (입금 후 DM 발급)");
   }
 });
 
@@ -1088,6 +1111,13 @@ async function renderReels() {
   const customTxt = (document.getElementById("customText")?.value || "").trim();
   const hookLine = customTxt || info.hook[currentMode];
 
+  if (typeof MediaRecorder === "undefined" || !canvas.captureStream) {
+    showToast("크롬 또는 사파리 브라우저에서 열어주시면 영상이 바로 저장됩니다!");
+    btn.disabled = false;
+    pWrap.style.display = "none";
+    return;
+  }
+  try {
   const stream = canvas.captureStream(fps);
   let mime = "video/webm";
   latestExt = "webm";
@@ -1380,9 +1410,14 @@ async function renderReels() {
   document.getElementById("resultCard").scrollIntoView({ behavior: "smooth" });
 
   setPoints(getPoints() - cost);
-  btn.disabled = false;
-  pWrap.style.display = "none";
   showToast(`${currentPlatform === "youtube" ? "유튜브 쇼츠" : "인스타 청담 릴스"} 완성! (-${cost}P)`);
+  } catch (err) {
+    console.error(err);
+    showToast("사진 처리 중 일시 오류가 발생했습니다. 크롬/사파리에서 다시 시도해 주세요!");
+  } finally {
+    btn.disabled = false;
+    pWrap.style.display = "none";
+  }
 }
 
 document.getElementById("renderBtn").addEventListener("click", renderReels);
@@ -1396,11 +1431,11 @@ document.getElementById("downloadBtn").addEventListener("click", () => {
 });
 document.getElementById("copyInstaBtn").addEventListener("click", () => {
   document.getElementById("textOut").value = latestInstaText;
-  navigator.clipboard.writeText(latestInstaText).then(() => showToast("인스타 캡션+해시태그 복사 완료!"));
+  safeCopy(latestInstaText, "인스타 캡션+해시태그 복사 완료!");
 });
 document.getElementById("copyBlogBtn").addEventListener("click", () => {
   document.getElementById("textOut").value = latestBlogText;
-  navigator.clipboard.writeText(latestBlogText).then(() => showToast("네이버 블로그 글 복사 완료!"));
+  safeCopy(latestBlogText, "네이버 블로그 글 복사 완료!");
 });
 document.getElementById("subscribeBtn").addEventListener("click", () => {
   window.open("https://ig.me/m/mimomimo77777788888", "_blank");
