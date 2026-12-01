@@ -1184,6 +1184,31 @@ async function renderReels() {
     const beforeF = (openFocus > 0.2 ? `blur(${openFocus.toFixed(1)}px) ` : "") + (mood.beforeFilter || mood.filter);
     const afterF = (openFocus > 0.2 ? `blur(${openFocus.toFixed(1)}px) ` : "") + mood.filter;
 
+    // For "trendy" frame: draw TRUE 2-layer Real-Photo Blurred Backdrop behind the crisp floating card!
+    const isTrendy = (currentFrame === "trendy");
+    const cardX = 76, cardY = 330, cardW = W - 152, cardH = 1100, cardR = 46;
+    if (isTrendy) {
+      const bgImg = imgList[imgList.length - 1];
+      ctx.save();
+      ctx.filter = "blur(26px) brightness(0.84) saturate(1.12)";
+      drawCinematicCover(ctx, bgImg, W, H, 1.22, -panX * 0.5, -panY * 0.5);
+      ctx.filter = "none";
+      ctx.fillStyle = "rgba(250,246,240,0.14)";
+      ctx.fillRect(0, 0, W, H);
+      // Soft drop shadow behind floating photo card
+      ctx.shadowColor = "rgba(18,14,11,0.42)";
+      ctx.shadowBlur = 46;
+      ctx.shadowOffsetY = 18;
+      ctx.fillStyle = "#FFFFFF";
+      drawRoundedRect(ctx, cardX, cardY, cardW, cardH, cardR);
+      ctx.fill();
+      ctx.restore();
+      // Clip main photo rendering cleanly inside the floating rounded card
+      ctx.save();
+      drawRoundedRect(ctx, cardX, cardY, cardW, cardH, cardR);
+      ctx.clip();
+    }
+
     let activeTag = tagList[0];
     let wipeX = -1;
     let punchZoom = 0;
@@ -1249,6 +1274,15 @@ async function renderReels() {
     }
 
     ctx.filter = "none";
+    if (isTrendy) {
+      ctx.restore(); // Release floating card clip
+      ctx.save();
+      ctx.strokeStyle = "rgba(255,250,242,0.82)";
+      ctx.lineWidth = 3;
+      drawRoundedRect(ctx, cardX, cardY, cardW, cardH, cardR);
+      ctx.stroke();
+      ctx.restore();
+    }
 
     // Subtle luxury Chungdam window-sunlight bokeh + editorial micro-grain
     const sunX = W * (0.78 + Math.sin(prog * Math.PI) * 0.08);
@@ -1297,21 +1331,7 @@ async function renderReels() {
       ctx.strokeRect(38, 38, W - 76, H - 76);
       ctx.restore();
     } else if (currentFrame === "trendy") {
-      // Trendy Instagram Floating Blurred-Background Card (modern Reels #1 aesthetic!)
-      ctx.save();
-      const cardX = 82, cardY = 340, cardW = W - 164, cardH = 1090, cardR = 46;
-      // Darken outer blurred rim slightly so floating card pops with 3D depth
-      ctx.fillStyle = "rgba(16,13,11,0.44)";
-      ctx.beginPath();
-      ctx.rect(0, 0, W, H);
-      drawRoundedRect(ctx, cardX, cardY, cardW, cardH, cardR);
-      ctx.fill("evenodd");
-      // Crisp luminous champagne glass border around floating card
-      ctx.strokeStyle = "rgba(255,244,228,0.68)";
-      ctx.lineWidth = 3;
-      drawRoundedRect(ctx, cardX, cardY, cardW, cardH, cardR);
-      ctx.stroke();
-      ctx.restore();
+      // Handled via true 2-layer blurred real-photo backdrop + floating rounded card above!
     }
 
     // Ultra-thin Vogue editorial inner hairline frame
