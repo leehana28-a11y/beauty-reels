@@ -495,6 +495,17 @@
         </div>
       </div>
     </div>
+
+    <div style="margin-top:11px;padding:11px 12px;background:var(--soft);border-radius:12px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;">
+        <span style="font-size:12.5px;font-weight:800;color:var(--ink);">🎵 살롱 감성 BGM <small style="color:#9B7142;font-weight:700;">(저작권 0원 · 영상 자동 포함)</small></span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;" id="bgmGrid">
+        <button type="button" class="bgm-btn active" data-bgm="lofi" style="border:1.5px solid #B88B58;background:#B88B58;color:#fff;font-size:11.5px;font-weight:800;padding:8px 4px;border-radius:10px;cursor:pointer;white-space:nowrap;">☕ 로파이</button>
+        <button type="button" class="bgm-btn" data-bgm="spa" style="border:1.5px solid #DFD5C7;background:#fff;color:#57534E;font-size:11.5px;font-weight:800;padding:8px 4px;border-radius:10px;cursor:pointer;white-space:nowrap;">✨ 스파힐링</button>
+        <button type="button" class="bgm-btn" data-bgm="none" style="border:1.5px solid #DFD5C7;background:#fff;color:#57534E;font-size:11.5px;font-weight:800;padding:8px 4px;border-radius:10px;cursor:pointer;white-space:nowrap;">🔇 무음</button>
+      </div>
+    </div>
   </div>
 
   <!-- STEP 3 -->
@@ -506,16 +517,23 @@
 
   <!-- RESULT -->
   <div class="card result-card" id="resultCard" style="margin-top:14px;">
-    <div class="step-title"><span>✅ 완성! 바로 저장해서 올리세요</span></div>
+    <div class="step-title"><span>✅ 완성! 릴스·피드·스토리·DM 4종 세트</span></div>
     <div class="video-box">
-      <video id="outVideo" controls playsinline loop muted></video>
+      <video id="outVideo" controls playsinline loop></video>
     </div>
-    <button type="button" class="btn-dl" id="downloadBtn">⬇️ 릴스 영상 바로 저장하기</button>
-    <button type="button" class="btn-sub" id="downloadBAImgBtn" style="width:100%;margin-bottom:8px;border-color:#B88B58;background:#FFFDF9;color:#8C6335;font-weight:900;">🖼️ 비포/애프터 비교 이미지(.jpg) 바로 저장</button>
+    <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin-bottom:8px;">
+      <button type="button" class="btn-dl" id="downloadBtn" style="margin-bottom:0;white-space:nowrap;">⬇️ 릴스 저장하기</button>
+      <button type="button" class="btn-sub" id="shareNativeBtn" style="border-color:#191614;background:#191614;color:#F6DFC2;font-weight:900;padding:12px 6px;white-space:nowrap;">📤 폰 바로공유</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+      <button type="button" class="btn-sub" id="downloadBAImgBtn" style="border-color:#B88B58;background:#FFFDF9;color:#8C6335;font-weight:900;">🖼️ 피드 전후컷(.jpg)</button>
+      <button type="button" class="btn-sub" id="downloadStoryImgBtn" style="border-color:#9B7142;background:linear-gradient(135deg,#FFF9F0,#F7EBDA);color:#6B4A23;font-weight:900;">📲 스토리 9:16(.jpg)</button>
+    </div>
     <button type="button" class="btn-sub" id="autoUploadBtn" style="width:100%;margin-bottom:10px;border-color:#C8A173;background:#FFFBF5;color:#8E6538;">⚡ 인스타 릴스 원클릭 자동 업로드 · 예약 발행 (준비 중)</button>
-    <div class="copy-tabs">
-      <button type="button" class="btn-sub" id="copyInstaBtn">📋 인스타 캡션+태그 복사</button>
-      <button type="button" class="btn-sub" id="copyBlogBtn">📝 네이버 블로그 글 복사</button>
+    <div class="copy-tabs" style="grid-template-columns:repeat(3,1fr);">
+      <button type="button" class="btn-sub" id="copyInstaBtn" style="font-size:11.5px;padding:9px 4px;">📋 인스타 캡션</button>
+      <button type="button" class="btn-sub" id="copyDmBtn" style="font-size:11.5px;padding:9px 4px;border-color:#C8A173;color:#8C6335;">💬 예약 DM멘트</button>
+      <button type="button" class="btn-sub" id="copyBlogBtn" style="font-size:11.5px;padding:9px 4px;">📝 블로그 SEO</button>
     </div>
     <textarea class="text-out" id="textOut" readonly></textarea>
     <!-- DOPAMINE PEAK CONVERSION CTA (결과물 완성 직후 노출) -->
@@ -703,7 +721,7 @@ const COPY_DB = {
       full_3step: "손톱 케어 전 → 쉐입 교정 → 하이엔드 아트 3단계 변화"
     },
     sub: "손상 최소화 드릴 케어 + 볼륨감 살아있는 1:1 맞춤 젤네일",
-    tags: "#젤네일 #이달의아트 #물어뜯는손톱교정 #네일아트 #네일잘하는곳 #살롱 화보네일 #웨딩네일 #네일릴스 #시술전후 #손톱교정"
+    tags: "#젤네일 #이달의아트 #물어뜯는손톱교정 #네일아트 #네일잘하는곳 #살롱화보네일 #웨딩네일 #네일릴스 #시술전후 #손톱교정"
   },
   "헤어": {
     hook: {
@@ -712,7 +730,7 @@ const COPY_DB = {
       full_3step: "시술 전 → 커트 디자인 → 손질 끝판왕 완성 3단계 변화"
     },
     sub: "두상·모질·얼굴형 1:1 정밀 분석으로 손질 쉬운 맞춤 헤어",
-    tags: "#레이어드컷 #빌드펌 #엘리자벳펌 #미용실추천 #헤어스타일 #얼굴소멸컷 #헤어비포애프터 #헤어릴스 #시술전후 #살롱 화보헤어"
+    tags: "#레이어드컷 #빌드펌 #엘리자벳펌 #미용실추천 #헤어스타일 #얼굴소멸컷 #헤어비포애프터 #헤어릴스 #시술전후 #살롱화보헤어"
   },
   "피부": {
     hook: {
@@ -732,16 +750,20 @@ let currentService = "눈썹";
 let currentFont = "'Noto Sans KR', sans-serif";
 let fontSizeScale = 1.0;
 let currentFrame = "trendy";
+let currentBgm = "lofi"; // lofi | spa | none
 let brandLogoImg = null;
 let wmEnabled = true;
 let wmPosition = "tr"; // tr | br | bl | center
 let wmOpacity = 0.80;
 let wmScale = 1.0;
 let images = { s1: null, s2: null, s3: null, s4: null, s5: null, s6: null };
+let latestBlob = null;
 let latestBlobUrl = null;
 let latestBAImgUrl = null;
+let latestStoryImgUrl = null;
 let latestExt = "webm";
 let latestInstaText = "";
+let latestDmText = "";
 let latestYoutubeText = "";
 let latestBlogText = "";
 
@@ -860,19 +882,38 @@ function createDemoPhoto(stageTitle, bgA, bgB, browStyle) {
   return img;
 }
 
-document.getElementById("sampleBtn").addEventListener("click", () => {
+function loadRealDemoImg(url, fallbackFn) {
+  return new Promise(resolve => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(fallbackFn());
+    img.src = url;
+  });
+}
+
+document.getElementById("sampleBtn").addEventListener("click", async () => {
+  showToast("실제 스튜디오 화보 샘플 불러오는 중...");
+  const [realBefore, realAfter] = await Promise.all([
+    loadRealDemoImg("./demo_before.jpg", () => createDemoPhoto("시술 전", "#EBDAD0", "#D9BFAE", "before")),
+    loadRealDemoImg("./demo_after.jpg", () => createDemoPhoto("시술 후", "#F4E8DE", "#E2CEBC", "healed")),
+  ]);
   if (currentMode === "before_after") {
-    images.s1 = createDemoPhoto("시술 전", "#EBDAD0", "#D9BFAE", "before");
-    images.s2 = createDemoPhoto("시술 후", "#F4E8DE", "#E2CEBC", "healed");
+    images.s1 = realBefore;
+    images.s2 = realAfter;
   } else if (currentMode === "immed_healed") {
-    images.s1 = createDemoPhoto("시술 직후", "#EFE2D8", "#D9C3B2", "immed");
-    images.s2 = createDemoPhoto("탈각 후", "#F6ECE2", "#E6D3C1", "healed");
+    images.s1 = realBefore;
+    images.s2 = realAfter;
+  } else if (currentMode === "blog_seo5") {
+    images.s1 = realAfter; images.s2 = realBefore; images.s3 = realAfter;
+    images.s4 = realAfter; images.s5 = realAfter; images.s6 = realAfter;
   } else {
-    images.s1 = createDemoPhoto("시술 전", "#EBDAD0", "#D9BFAE", "before");
-    images.s2 = createDemoPhoto("시술 직후", "#EFE2D8", "#D9C3B2", "immed");
-    images.s3 = createDemoPhoto("탈각 후", "#F6ECE2", "#E6D3C1", "healed");
+    images.s1 = realBefore;
+    images.s2 = realAfter;
+    images.s3 = realAfter;
   }
-  setTimeout(() => { buildUploadGrid(); showToast("샘플 사진 세팅 완료! 만들기 버튼 눌러보세요"); }, 120);
+  buildUploadGrid();
+  showToast("실사 화보 샘플 세팅 완료! 아래 만들기 버튼을 눌러보세요 ✨");
 });
 
 const PLAT_LABELS = { insta: "📸 인스타 릴스 제작", youtube: "▶️ 유튜브 쇼츠 제작", blog: "📝 네이버 블로그 자동화" };
@@ -1090,31 +1131,35 @@ function retouchChungdamSkin(img, targetStats, smoothPct = 55, brightPct = 3) {
   const wbB = Math.max(0.94, Math.min(1.12, (avgRGB * 0.93) / Math.max(40, cur.b)));
   const maxBlend = (smoothPct / 100) * 0.72;
 
+  const smoothStep = (edge0, edge1, x) => {
+    const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+    return t * t * (3 - 2 * t);
+  };
+
   for (let i = 0; i < od.length; i += 4) {
+    // Apply uniform studio white-balance & luminance lift across entire frame (ZERO blocky seams!)
     const r = od[i] * wbR, g = od[i+1] * wbG, b = od[i+2] * wbB;
+    const sr = sd[i] * wbR, sg = sd[i+1] * wbG, sb = sd[i+2] * wbB;
     const y = 0.299*r + 0.587*g + 0.114*b;
     const cb = 128 - 0.168736*r - 0.331264*g + 0.5*b;
     const cr = 128 + 0.5*r - 0.418688*g - 0.081312*b;
 
-    // Protect dark eyebrows/eyeliner (y < 82) & saturated lips (cr > 164) & sharp hair-stroke edges!
-    const edgeDiff = Math.abs(r - sd[i]*wbR) + Math.abs(g - sd[i+1]*wbG) + Math.abs(b - sd[i+2]*wbB);
-    const isSkin = (y >= 82 && y <= 238 && cb >= 78 && cb <= 126 && cr >= 133 && cr <= 164);
+    // Continuous feathered skin weight [0..1]: protects dark eyebrows/eyeliner/lips & crisp hair strokes with ZERO hard cutoff!
+    const wY  = smoothStep(68, 108, y) * (1 - smoothStep(230, 250, y));
+    const wCb = smoothStep(72, 90, cb) * (1 - smoothStep(120, 134, cb));
+    const wCr = smoothStep(124, 136, cr) * (1 - smoothStep(160, 174, cr));
+    const edgeDiff = Math.abs(r - sr) + Math.abs(g - sg) + Math.abs(b - sb);
+    const wEdge = 1 - smoothStep(14, 52, edgeDiff);
+    const blend = maxBlend * wY * wCb * wCr * wEdge;
 
-    if (isSkin && edgeDiff < 55) {
-      const blend = maxBlend * (1 - edgeDiff / 60);
-      let nr = (r * (1 - blend) + sd[i] * wbR * blend) * lumaGain;
-      let ng = (g * (1 - blend) + sd[i+1] * wbG * blend) * lumaGain * 1.012;
-      let nb = (b * (1 - blend) + sd[i+2] * wbB * blend) * lumaGain * 1.01;
-      od[i] = Math.min(255, Math.max(0, nr));
-      od[i+1] = Math.min(255, Math.max(0, ng));
-      od[i+2] = Math.min(255, Math.max(0, nb));
-    } else {
-      // Eyebrows / Eyeliner / Lips: preserve crisp procedure detail + gentle micro-polish
-      const micro = 1.0 + (lumaGain - 1.0) * 0.45;
-      od[i] = Math.min(255, Math.max(0, r * micro));
-      od[i+1] = Math.min(255, Math.max(0, g * micro));
-      od[i+2] = Math.min(255, Math.max(0, b * micro));
-    }
+    // Smooth global luminance gain (slightly gentler on dark hair/eyebrows to keep rich contrast)
+    const gain = 1.0 + (lumaGain - 1.0) * (0.55 + 0.45 * smoothStep(60, 120, y));
+    const nr = (r * (1 - blend) + sr * blend) * gain;
+    const ng = (g * (1 - blend) + sg * blend) * gain;
+    const nb = (b * (1 - blend) + sb * blend) * gain;
+    od[i] = Math.min(255, Math.max(0, nr));
+    od[i+1] = Math.min(255, Math.max(0, ng));
+    od[i+2] = Math.min(255, Math.max(0, nb));
   }
   oCtx.putImageData(origData, 0, 0);
   return origC;
@@ -1215,6 +1260,141 @@ function buildBAImage(img1, img2, tag1, tag2, region, shop) {
   return c.toDataURL("image/jpeg", 0.94);
 }
 
+function buildStoryCard(img1, img2, tag1, tag2, region, shop, hookLine, mood) {
+  const c = document.createElement("canvas");
+  c.width = 1080; c.height = 1920;
+  const ctx = c.getContext("2d");
+  const W = 1080, H = 1920;
+
+  // Silky dark blurred backdrop
+  ctx.save();
+  ctx.filter = "blur(28px) brightness(0.55) saturate(1.1)";
+  drawCinematicCover(ctx, img2, W, H, 1.15, 0, 0);
+  ctx.restore();
+  ctx.fillStyle = "rgba(18,14,11,0.38)";
+  ctx.fillRect(0, 0, W, H);
+
+  // Top studio header (clean 2-line wrap, zero truncation or overlap!)
+  ctx.textAlign = "center";
+  ctx.fillStyle = mood ? mood.accent : "#EBC79A";
+  ctx.font = "600 26px Georgia, serif";
+  ctx.fillText("1:1 PRIVATE BEAUTY STUDIO", W / 2, 118);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = "800 44px 'Noto Sans KR', sans-serif";
+  const hWords = (hookLine || "").split(" ");
+  let hl1 = "", hl2 = "";
+  for (const w of hWords) {
+    if ((hl1 + " " + w).trim().length <= 16) hl1 = (hl1 + " " + w).trim();
+    else hl2 = (hl2 + " " + w).trim();
+  }
+  ctx.fillText(hl1, W / 2, hl2 ? 174 : 196);
+  if (hl2) ctx.fillText(hl2, W / 2, 228);
+
+  // Floating rounded B/A split card
+  const cx = 68, cy = 278, cw = W - 136, ch = 1220, r = 40;
+  const half = Math.round(ch / 2);
+  ctx.save();
+  ctx.shadowColor = "rgba(0,0,0,0.45)"; ctx.shadowBlur = 40; ctx.shadowOffsetY = 16;
+  ctx.fillStyle = "#191614";
+  drawRoundedRect(ctx, cx, cy, cw, ch, r); ctx.fill();
+  ctx.restore();
+
+  ctx.save();
+  drawRoundedRect(ctx, cx, cy, cw, ch, r); ctx.clip();
+  // Top: Before
+  ctx.save(); ctx.beginPath(); ctx.rect(cx, cy, cw, half); ctx.clip();
+  drawCinematicCover(ctx, img1, W, cy + half + 120, 1.02, 0, cy / 2);
+  ctx.restore();
+  // Bottom: After
+  ctx.save(); ctx.translate(cx, cy + half); ctx.beginPath(); ctx.rect(0, 0, cw, ch - half); ctx.clip();
+  drawCinematicCover(ctx, img2, cw, ch - half, 1.08, 0, 0);
+  ctx.restore();
+  // Gold center bar
+  ctx.fillStyle = mood ? mood.accent : "#E8C59B";
+  ctx.fillRect(cx, cy + half - 3, cw, 6);
+  // Pills
+  const drawPill = (txt, py) => {
+    ctx.font = "700 26px 'Noto Sans KR', sans-serif";
+    const tw = ctx.measureText(txt).width;
+    drawRoundedRect(ctx, cx + 28, py, tw + 44, 52, 26);
+    ctx.fillStyle = "rgba(25,22,20,0.82)"; ctx.fill();
+    ctx.strokeStyle = "#E8C59B"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = "#F8E3C6"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.fillText(txt, cx + 50, py + 27);
+  };
+  drawPill(tag1, cy + 28);
+  drawPill(tag2, cy + half + 28);
+  ctx.restore();
+
+  // Outer hairline border
+  ctx.strokeStyle = "rgba(235,199,154,0.65)"; ctx.lineWidth = 2.5;
+  drawRoundedRect(ctx, cx, cy, cw, ch, r); ctx.stroke();
+
+  // Bottom Instagram Story Reservation CTA Pill
+  drawRoundedRect(ctx, 110, 1568, W - 220, 128, 64);
+  ctx.fillStyle = "rgba(255,253,249,0.96)"; ctx.fill();
+  ctx.strokeStyle = "#C8A173"; ctx.lineWidth = 3; ctx.stroke();
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillStyle = "#191614";
+  ctx.font = "900 36px 'Noto Sans KR', sans-serif";
+  ctx.fillText(`📅 ${region} ${shop} · 1:1 예약 문의`, W / 2, 1614);
+  ctx.fillStyle = "#9B7142";
+  ctx.font = "700 26px 'Noto Sans KR', sans-serif";
+  ctx.fillText("프로필 링크 또는 DM으로 '예약' 남겨주세요 ↗", W / 2, 1662);
+
+  if (wmEnabled && brandLogoImg && brandLogoImg.width > 0) {
+    drawBrandWatermark(ctx, W, H, region, shop, 0.92, mood, false);
+  }
+  return c.toDataURL("image/jpeg", 0.94);
+}
+
+function startSalonBgmStream(style, durationSec) {
+  if (style === "none") return null;
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return null;
+  try {
+    const actx = new AudioCtx();
+    const dest = actx.createMediaStreamDestination();
+    const master = actx.createGain();
+    master.gain.setValueAtTime(0.001, actx.currentTime);
+    master.gain.exponentialRampToValueAtTime(0.22, actx.currentTime + 0.7);
+    master.gain.setValueAtTime(0.22, actx.currentTime + Math.max(1, durationSec - 1.2));
+    master.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + durationSec + 0.2);
+
+    const filter = actx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.value = style === "lofi" ? 1350 : 980;
+    master.connect(filter);
+    filter.connect(dest);
+
+    // Warm luxury chord progressions (Maj7 / Min9 — copyright-free procedural audio)
+    const chords = style === "lofi"
+      ? [[261.63, 329.63, 392.00, 493.88], [220.00, 261.63, 329.63, 392.00], [174.61, 220.00, 261.63, 329.63], [196.00, 246.94, 293.66, 392.00]]
+      : [[293.66, 369.99, 440.00, 554.37], [246.94, 293.66, 369.99, 440.00], [196.00, 246.94, 293.66, 369.99], [220.00, 277.18, 329.63, 440.00]];
+    const step = style === "lofi" ? 2.1 : 2.6;
+    const now = actx.currentTime + 0.05;
+    for (let t = 0, ci = 0; t < durationSec + 0.5; t += step, ci++) {
+      const ch = chords[ci % chords.length];
+      ch.forEach((freq, ni) => {
+        const osc = actx.createOscillator();
+        const g = actx.createGain();
+        osc.type = style === "lofi" ? (ni === 0 ? "triangle" : "sine") : "sine";
+        osc.frequency.setValueAtTime(freq, now + t + ni * 0.14);
+        const startT = now + t + ni * 0.14;
+        g.gain.setValueAtTime(0.0001, startT);
+        g.gain.linearRampToValueAtTime(style === "lofi" ? 0.16 : 0.12, startT + 0.08);
+        g.gain.exponentialRampToValueAtTime(0.0008, startT + step * 1.15);
+        osc.connect(g); g.connect(master);
+        osc.start(startT);
+        osc.stop(startT + step * 1.2);
+      });
+    }
+    return { actx, stream: dest.stream };
+  } catch (_) {
+    return null;
+  }
+}
+
 function drawCinematicCover(ctx, img, w, h, zoom = 1.0, panX = 0, panY = 0) {
   const ir = img.width / img.height;
   const cr = w / h;
@@ -1307,6 +1487,20 @@ ${info.sub}
 
 [유튜브 태그]
 ${region}${currentService},${region}반영구,${shop.replace(/\s+/g,"")},${currentService}후기,${modeLabel.replace(/\s+/g,"")},자연눈썹,탈각후,반영구쇼츠,뷰티쇼츠`;
+
+  latestDmText = `[고정 댓글 / DM 자동응답 복붙용]
+안녕하세요! ${region} ${shop}입니다 😊
+방금 보신 '${currentService} ${modeLabel}' 시술 문의 감사드려요!
+
+✔ 1:1 골격·피부 톤 맞춤 디자인 (${info.sub})
+✔ 현재 이번 주 잔여 타임 소수 오픈 중입니다
+
+아래 양식만 편하게 남겨주시면 바로 가능 시간 안내드릴게요!
+1) 원하시는 날짜·시간대 :
+2) 기존 시술 잔흔 유무 (유/무) :
+3) 성함 / 연락처 :
+
+👉 빠른 예약은 프로필 상단 링크에서도 10초 만에 가능합니다!`;
 }
 
 async function renderReels() {
@@ -1366,11 +1560,22 @@ async function renderReels() {
     return;
   }
   try {
-  const stream = canvas.captureStream(fps);
+  const videoStream = canvas.captureStream(fps);
+  const bgmPack = startSalonBgmStream(currentBgm, durationSec);
+  const combinedTracks = [...videoStream.getVideoTracks()];
+  if (bgmPack && bgmPack.stream) {
+    combinedTracks.push(...bgmPack.stream.getAudioTracks());
+  }
+  const stream = new MediaStream(combinedTracks);
   let mime = "video/webm";
   latestExt = "webm";
-  if (MediaRecorder.isTypeSupported("video/mp4;codecs=avc1.42E01E")) {
+  const hasAudio = combinedTracks.length > 1;
+  if (!hasAudio && MediaRecorder.isTypeSupported("video/mp4;codecs=avc1.42E01E")) {
     mime = "video/mp4;codecs=avc1.42E01E"; latestExt = "mp4";
+  } else if (hasAudio && MediaRecorder.isTypeSupported("video/mp4;codecs=avc1.42E01E,mp4a.40.2")) {
+    mime = "video/mp4;codecs=avc1.42E01E,mp4a.40.2"; latestExt = "mp4";
+  } else if (hasAudio && MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")) {
+    mime = "video/webm;codecs=vp9,opus"; latestExt = "webm";
   } else if (MediaRecorder.isTypeSupported("video/webm;codecs=vp9")) {
     mime = "video/webm;codecs=vp9"; latestExt = "webm";
   }
@@ -1378,7 +1583,10 @@ async function renderReels() {
   const chunks = [];
   recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
   const donePromise = new Promise(resolve => {
-    recorder.onstop = () => resolve(new Blob(chunks, { type: mime }));
+    recorder.onstop = () => {
+      if (bgmPack && bgmPack.actx) { try { bgmPack.actx.close(); } catch (_) {} }
+      resolve(new Blob(chunks, { type: mime }));
+    };
   });
   recorder.start();
 
@@ -1395,6 +1603,7 @@ async function renderReels() {
   const tagList = slots.map(s => s.tag);
   if (imgList.length >= 2) {
     latestBAImgUrl = buildBAImage(imgList[0], imgList[imgList.length - 1], tagList[0], tagList[tagList.length - 1], region, shop);
+    latestStoryImgUrl = buildStoryCard(imgList[0], imgList[imgList.length - 1], tagList[0], tagList[tagList.length - 1], region, shop, hookLine, mood);
   }
 
   for (let f = 0; f < totalFrames; f++) {
@@ -1672,12 +1881,14 @@ async function renderReels() {
 
   recorder.stop();
   const blob = await donePromise;
+  latestBlob = blob;
   if (latestBlobUrl) URL.revokeObjectURL(latestBlobUrl);
   latestBlobUrl = URL.createObjectURL(blob);
 
   const vid = document.getElementById("outVideo");
   vid.src = latestBlobUrl;
-  vid.play().catch(() => {});
+  vid.muted = (currentBgm === "none");
+  vid.play().catch(() => { vid.muted = true; vid.play().catch(() => {}); });
 
   buildCopyTexts();
   document.getElementById("textOut").value = currentPlatform === "youtube" ? latestYoutubeText : latestInstaText;
@@ -1685,7 +1896,7 @@ async function renderReels() {
   document.getElementById("resultCard").scrollIntoView({ behavior: "smooth" });
 
   setPoints(getPoints() - cost);
-  showToast(`${currentPlatform === "youtube" ? "유튜브 쇼츠" : "인스타 스튜디오 화보 릴스"} 완성! (-${cost}P)`);
+  showToast(`${currentPlatform === "youtube" ? "유튜브 쇼츠" : "스튜디오 화보 릴스"}${currentBgm !== "none" ? " + 감성 BGM" : ""} 완성! (-${cost}P)`);
   } catch (err) {
     console.error(err);
     showToast("사진 처리 중 일시 오류가 발생했습니다. 크롬/사파리에서 다시 시도해 주세요!");
@@ -1704,22 +1915,80 @@ document.getElementById("downloadBtn").addEventListener("click", () => {
   a.click();
   showToast("릴스 영상 파일 저장 완료!");
 });
+document.getElementById("shareNativeBtn")?.addEventListener("click", async () => {
+  if (!latestBlob) { showToast("먼저 릴스 만들기를 눌러주세요!"); return; }
+  const fname = `gpnai_reels_${currentService}.${latestExt}`;
+  const file = new File([latestBlob], fname, { type: latestBlob.type || "video/mp4" });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file], title: "지피나이 스튜디오 화보 릴스", text: latestInstaText });
+      showToast("공유 창 열기 완료!");
+      return;
+    } catch (_) {}
+  }
+  document.getElementById("downloadBtn").click();
+  showToast("모바일 공유 미지원 브라우저 → 파일로 바로 저장했어요!");
+});
 document.getElementById("downloadBAImgBtn").addEventListener("click", () => {
   if (!latestBAImgUrl) { showToast("먼저 사진 2장 이상으로 만들기를 눌러주세요!"); return; }
   const a = document.createElement("a");
   a.href = latestBAImgUrl;
   a.download = `gpnai_before_after_${currentService}.jpg`;
   a.click();
-  showToast("고화질 비포/애프터 비교 이미지(.jpg) 저장 완료!");
+  showToast("피드용 고화질 비포/애프터(.jpg) 저장 완료!");
+});
+document.getElementById("downloadStoryImgBtn")?.addEventListener("click", () => {
+  if (!latestStoryImgUrl) { showToast("먼저 사진 2장 이상으로 만들기를 눌러주세요!"); return; }
+  const a = document.createElement("a");
+  a.href = latestStoryImgUrl;
+  a.download = `gpnai_story_9x16_${currentService}.jpg`;
+  a.click();
+  showToast("인스타 스토리 9:16 예약 카드(.jpg) 저장 완료!");
 });
 document.getElementById("copyInstaBtn").addEventListener("click", () => {
   document.getElementById("textOut").value = latestInstaText;
   safeCopy(latestInstaText, "인스타 캡션+해시태그 복사 완료!");
 });
+document.getElementById("copyDmBtn")?.addEventListener("click", () => {
+  document.getElementById("textOut").value = latestDmText;
+  safeCopy(latestDmText, "예약 전환 고정댓글/DM 멘트 복사 완료!");
+});
 document.getElementById("copyBlogBtn").addEventListener("click", () => {
   document.getElementById("textOut").value = latestBlogText;
   safeCopy(latestBlogText, "네이버 블로그 글 복사 완료!");
 });
+
+// BGM selector + Shop Profile auto-save (localStorage)
+document.querySelectorAll("#bgmGrid .bgm-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    currentBgm = btn.dataset.bgm;
+    document.querySelectorAll("#bgmGrid .bgm-btn").forEach(b => {
+      const act = b === btn;
+      b.style.background = act ? "#B88B58" : "#fff";
+      b.style.color = act ? "#fff" : "#57534E";
+      b.style.borderColor = act ? "#B88B58" : "#DFD5C7";
+    });
+  });
+});
+(function initShopProfileSync() {
+  const regEl = document.getElementById("shopRegion");
+  const shpEl = document.getElementById("shopName");
+  try {
+    const saved = JSON.parse(localStorage.getItem("gpnai_shop_profile_v1") || "{}");
+    if (saved.region && regEl) regEl.value = saved.region;
+    if (saved.shop && shpEl) shpEl.value = saved.shop;
+  } catch (_) {}
+  const save = () => {
+    try {
+      localStorage.setItem("gpnai_shop_profile_v1", JSON.stringify({
+        region: (regEl?.value || "").trim(),
+        shop: (shpEl?.value || "").trim(),
+      }));
+    } catch (_) {}
+  };
+  regEl?.addEventListener("input", save);
+  shpEl?.addEventListener("input", save);
+})();
 document.getElementById("subscribeBtn").addEventListener("click", () => {
   window.open("https://ig.me/m/mimomimo77777788888", "_blank");
   showToast("인스타 DM으로 '구독' 남겨주시면 즉시 무제한 열어드려요!");
