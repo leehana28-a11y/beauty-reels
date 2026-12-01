@@ -3,11 +3,19 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>뷰티릴스 프로 — 사진 2~3장으로 10초 청담 시네마틱 릴스</title>
+<title>아틀리에 릴스 — 사진 2~3장으로 10초 청담 시네마틱 릴스</title>
 <meta name="description" content="시술 전·직후·탈각 후 사진만 올리면 10초 만에 청담 1등 샵급 릴스 + 인스타 캡션 + 네이버 블로그 글 자동 완성! 무료 3회 체험" />
+<meta name="theme-color" content="#161311" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="아틀리에" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="✨ 사진 2~3장으로 10초 청담 릴스 완성 — 뷰티릴스 프로" />
+<meta property="og:title" content="아틀리에 릴스 — 사진 2~3장으로 10초 청담 릴스 완성" />
 <meta property="og:description" content="복잡한 편집 앱 끝! 시술 전·직후·탈각 후 사진만 올리면 10초 만에 릴스·캡션·블로그 동시 완성 (무료 3회 체험)" />
+<meta property="og:image" content="https://leehana28-a11y.github.io/beauty-reels/og-cover.png" />
 <style>
   :root {
     --bg: #FAF7F2;
@@ -185,9 +193,17 @@
 <body>
 <div class="wrap">
   <div class="header">
-    <span class="badge">✨ 청담 시네마틱 카메라·조명 자동 연출 · AI 비용 0원</span>
-    <h1>사진 2~3장으로 10초 청담 릴스</h1>
-    <p class="sub">이미지만 올리면 카메라 무빙·조명·와이프·자막·블로그까지 자동 완성</p>
+    <div style="display:flex;align-items:center;justify-content:center;gap:11px;margin-bottom:8px;">
+      <img src="icon-192.png" alt="아틀리에 릴스" style="width:46px;height:46px;border-radius:12px;box-shadow:0 6px 16px rgba(22,19,17,0.2);" />
+      <div style="text-align:left;">
+        <div style="font-family:Georgia,serif;font-size:11px;letter-spacing:0.14em;color:#9B7142;font-weight:700;">ATELIER REELS</div>
+        <div style="font-size:20px;font-weight:900;letter-spacing:-0.03em;line-height:1.15;">아틀리에 릴스</div>
+      </div>
+    </div>
+    <p class="sub">사진 2~3장만 올리면 10초 만에 청담 릴스·캡션·블로그 완성</p>
+    <button type="button" id="installAppBtn" style="margin-top:11px;border:1.5px solid #C8A173;background:#FFFDF9;color:#8C6335;font-size:12.5px;font-weight:800;padding:7px 14px;border-radius:999px;cursor:pointer;">
+      📲 카톡처럼 내 폰 바탕화면에 앱으로 깔기
+    </button>
   </div>
 
   <div class="trial-bar">
@@ -932,6 +948,31 @@ document.getElementById("closeModalBtn").addEventListener("click", () => {
 });
 if (new URLSearchParams(location.search).get("dev") === "1") {
   document.getElementById("resetTrialBtn").style.display = "inline-block";
+}
+
+// PWA Service Worker & 1-Tap Home Screen Install
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
+}
+let deferredPrompt = null;
+const installBtn = document.getElementById("installAppBtn");
+if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone) {
+  if (installBtn) installBtn.style.display = "none";
+}
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+});
+if (installBtn) {
+  installBtn.addEventListener("click", async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+    } else {
+      alert("📱 앱처럼 바탕화면에 설치하는 법 (2초 완성!)\n\n• 아이폰(Safari): 하단 공유 버튼(⬆) → [홈 화면에 추가]\n• 안드로이드(Chrome): 우상단 메뉴(⋮) → [홈 화면에 추가 / 앱 설치]\n\n설치하면 카톡처럼 '아틀리에' 아이콘이 바탕화면에 생깁니다!");
+    }
+  });
 }
 document.getElementById("autoUploadBtn").addEventListener("click", () => {
   document.getElementById("payModal").classList.add("show");

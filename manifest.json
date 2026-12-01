@@ -1,0 +1,25 @@
+{
+  "name": "아틀리에 릴스 — 청담 뷰티 릴스 10초 완성",
+  "short_name": "아틀리에",
+  "description": "사진 2~3장으로 10초 만에 청담 1등 샵급 릴스·캡션·블로그 자동 완성",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF7F2",
+  "theme_color": "#161311",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
