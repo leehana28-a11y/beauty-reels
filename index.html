@@ -245,29 +245,37 @@
     <button type="button" id="openChargeBtn" style="border:none;background:linear-gradient(135deg,#B88B58,#CFA776);color:#fff;font-weight:900;padding:6px 13px;border-radius:999px;font-size:12px;cursor:pointer;">+ 충전 / 무제한</button>
   </div>
 
-  <!-- HOME LAUNCHER VIEW (익숙한 2x2 대형 아이콘 진입 화면) -->
+  <!-- HOME LAUNCHER VIEW (익숙한 2x2 공식 브랜드 컬러 아이콘 진입 화면) -->
   <div id="homeView">
     <div class="home-grid">
       <div class="home-tile" onclick="openTool('insta')">
-        <div class="tile-ico">📸</div>
+        <div class="tile-ico" style="background:linear-gradient(135deg,#F58529 0%,#DD2A7B 52%,#8134AF 100%);border:none;box-shadow:0 8px 18px rgba(221,42,123,0.28);">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1.2" fill="#FFFFFF" stroke="none"/></svg>
+        </div>
         <div class="tile-title">인스타 릴스</div>
         <div class="tile-sub">사진 2~3장 → 10초 릴스</div>
         <span class="tile-pt">500P · 캡션 포함</span>
       </div>
       <div class="home-tile" onclick="openTool('youtube')">
-        <div class="tile-ico">▶️</div>
+        <div class="tile-ico" style="background:#FF0000;border:none;box-shadow:0 8px 18px rgba(255,0,0,0.26);">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M9.5 7.5v9l7.5-4.5-7.5-4.5z"/></svg>
+        </div>
         <div class="tile-title">유튜브 쇼츠</div>
         <div class="tile-sub">쇼츠 + 제목·태그 자동</div>
         <span class="tile-pt">500P · 풀세트</span>
       </div>
       <div class="home-tile" onclick="openTool('blog')">
-        <div class="tile-ico">📝</div>
-        <div class="tile-title">블로그 자동화</div>
-        <div class="tile-sub">네이버 상위노출 글 완성</div>
+        <div class="tile-ico" style="background:#03C75A;border:none;box-shadow:0 8px 18px rgba(3,199,90,0.26);">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M5 5h4.2l5.6 8.1V5H19v14h-4.2L9.2 10.9V19H5V5z"/></svg>
+        </div>
+        <div class="tile-title">네이버 블로그</div>
+        <div class="tile-sub">상위노출 SEO 글·6장 배치</div>
         <span class="tile-pt">300P · SEO 완성</span>
       </div>
       <div class="home-tile" onclick="location.href='gallery.html'">
-        <div class="tile-ico">✨</div>
+        <div class="tile-ico" style="background:linear-gradient(135deg,#FAF2E6 0%,#E8CFAF 100%);border:1.5px solid #C8A173;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="#9B7142"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>
+        </div>
         <div class="tile-title">5대 무드 비교</div>
         <div class="tile-sub">청담·파리·스위스 미리보기</div>
         <span class="tile-pt">무료 미리보기</span>
