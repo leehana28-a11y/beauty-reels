@@ -490,6 +490,14 @@ const MODES = {
     { key: "s1", tag: "STEP 1 · 시술 전", short: "시술 전", hint: "① 시술 전" },
     { key: "s2", tag: "STEP 2 · 시술 직후", short: "시술 직후", hint: "② 시술 직후" },
     { key: "s3", tag: "STEP 3 · 탈각 후", short: "탈각 후", hint: "③ 탈각 후" }
+  ],
+  blog_seo5: [
+    { key: "s1", tag: "대표컷", short: "① 대표컷", hint: "① 대표 사진" },
+    { key: "s2", tag: "시술 전", short: "② 시술전", hint: "② 시술 전" },
+    { key: "s3", tag: "시술 직후", short: "③ 직후", hint: "③ 시술 직후" },
+    { key: "s4", tag: "탈각 후", short: "④ 탈각후", hint: "④ 탈각 후" },
+    { key: "s5", tag: "디테일", short: "⑤ 디테일", hint: "⑤ 디테일/샵" },
+    { key: "s6", tag: "전후비교", short: "⑥ 비교컷", hint: "⑥ 전후 비교" }
   ]
 };
 
@@ -612,7 +620,7 @@ let currentMood = "champagne";
 let currentService = "눈썹";
 let currentFont = "'Noto Sans KR', sans-serif";
 let currentFrame = "full";
-let images = { s1: null, s2: null, s3: null };
+let images = { s1: null, s2: null, s3: null, s4: null, s5: null, s6: null };
 let latestBlobUrl = null;
 let latestExt = "webm";
 let latestInstaText = "";
@@ -660,7 +668,7 @@ function showToast(msg) {
 function buildUploadGrid() {
   const slots = MODES[currentMode];
   const grid = document.getElementById("uploadGrid");
-  grid.className = "upload-grid " + (slots.length === 3 ? "cols-3" : "cols-2");
+  grid.className = "upload-grid " + (slots.length >= 3 ? "cols-3" : "cols-2");
   grid.innerHTML = "";
   slots.forEach(s => {
     const label = document.createElement("label");
@@ -753,6 +761,14 @@ function openTool(plat) {
     b.classList.toggle("active", b.dataset.plat === plat);
   });
   document.getElementById("renderBtn").textContent = PLAT_BTN[plat];
+  if (plat === "blog") {
+    currentMode = "blog_seo5";
+    document.getElementById("modeGrid").style.display = "none";
+  } else {
+    if (currentMode === "blog_seo5") currentMode = "before_after";
+    document.getElementById("modeGrid").style.display = "grid";
+  }
+  buildUploadGrid();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 function goHome() {
@@ -963,26 +979,37 @@ ${info.sub}
 
 #${region}${currentService} #${region}반영구 #${shop.replace(/\s+/g,"")} ${info.tags}`;
 
+  const uploadedCount = Object.values(images).filter(Boolean).length;
   latestBlogText = `[제목] ${region} ${currentService} 리얼 후기 — ${modeLabel} 변화 한눈에 보기 (${shop})
+
+[📸 사진 1 삽입: 대표 완성 썸네일]
 
 안녕하세요, ${region} ${shop}입니다 :)
 오늘은 많은 고객님들이 가장 궁금해하시는 '${currentService} ${modeLabel}' 실제 변화를 준비해 봤습니다.
 
 ■ 1. 시술 전 가장 많이 걱정하시는 부분
+[📸 사진 2 삽입: 시술 전 원본]
 "시술 직후에 너무 진해 보이지 않을까요?"
 "탈각 후에 색이 다 빠지거나 얼룩지지 않을까요?"
-${shop}에서는 당일 예쁨만 보지 않고, 2~4주 뒤 탈각 후 피부에 가장 자연스럽게 안착되는 색감과 깊이까지 계산해 1:1 맞춤 디자인을 진행합니다.
+${shop}에서는 당일 예쁨만 보지 않고, 2~4주 뒤 가장 자연스럽게 안착되는 색감과 깊이까지 계산해 1:1 맞춤 디자인을 진행합니다.
 
-■ 2. ${region} ${shop}만의 핵심 디테일
+■ 2. 시술 직후 & 1:1 맞춤 디테일
+[📸 사진 3 삽입: 시술 직후]
+[📸 사진 4 삽입: 디테일 / 클로즈업]
 - ${info.sub}
-- 고객님 피부 타입(지성·건성·민감성)에 맞춘 니들 깊이·압력 조절
-- 시술 후 관리 가이드 1:1 안내
+- 고객님 피부 타입·골격에 맞춘 1:1 정밀 설계
+- 일회용 멸균 니들 · 정품 인증 재료 100% 원칙
 
-■ 3. 예약 및 상담 안내
+■ 3. 탈각 후 자연 착색 & 전·후 비교
+[📸 사진 5 삽입: 탈각 후 자연 착색]
+[📸 사진 6 삽입: 시술 전 vs 시술 후 비교]
+실제 고객님들도 탈각 후 훨씬 자연스럽다며 만족도가 가장 높은 시술입니다. (현재 업로드된 사진: ${uploadedCount || 6}장 기준 네이버 상위노출 최적 배치!)
+
+■ 4. 예약 및 1:1 상담 안내
 100% 예약제로 프라이빗하게 진행됩니다.
 궁금하신 점은 네이버 톡톡 또는 예약 링크로 편하게 남겨주세요!
 
-#${region}${currentService} #${region}반영구 #${shop.replace(/\s+/g,"")} ${info.tags}`;
+#${region}${currentService} #${region}뷰티샵 #${shop.replace(/\s+/g,"")} ${info.tags}`;
   latestYoutubeText = `[유튜브 쇼츠 제목]
 ${hook} #${region}${currentService} #${currentService}전후
 
