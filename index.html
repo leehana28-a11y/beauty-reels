@@ -369,10 +369,22 @@
       <input class="inp" id="shopRegion" placeholder="지역 (예: 강남 / 송도)" value="청담" />
       <input class="inp" id="shopName" placeholder="샵 이름 (예: 라벨르브로우)" value="라벨르 브로우" />
     </div>
-    <label style="display:flex;align-items:center;justify-content:space-between;margin-top:11px;padding:10px 12px;background:var(--soft);border-radius:12px;cursor:pointer;font-size:12.5px;font-weight:800;color:var(--ink);">
-      <span>✨ 청담 피부 보정 + 전·후 톤 통일 <small style="color:#9B7142;font-weight:700;">(눈썹·아이라인·입술 결 보호)</small></span>
-      <input type="checkbox" id="skinRetouchToggle" checked style="width:18px;height:18px;accent-color:#9B7142;" />
-    </label>
+    <div style="margin-top:11px;padding:11px 12px;background:var(--soft);border-radius:12px;">
+      <label style="display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:12.5px;font-weight:800;color:var(--ink);">
+        <span>✨ 청담 피부 보정 <small style="color:#9B7142;font-weight:700;">(눈썹·아이라인·입술 결 보호)</small></span>
+        <input type="checkbox" id="skinRetouchToggle" checked style="width:18px;height:18px;accent-color:#9B7142;" />
+      </label>
+      <div id="retouchSliders" style="margin-top:9px;display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:11.5px;font-weight:700;color:#57534E;">
+        <div>
+          <div style="display:flex;justify-content:space-between;"><span>피부 부드러움</span><span id="smoothVal" style="color:#9B7142;">55%</span></div>
+          <input type="range" id="smoothRange" min="0" max="100" value="55" style="width:100%;accent-color:#9B7142;" />
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;"><span>밝기 톤업</span><span id="brightVal" style="color:#9B7142;">+3%</span></div>
+          <input type="range" id="brightRange" min="-10" max="15" value="3" style="width:100%;accent-color:#9B7142;" />
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- STEP 3 -->
@@ -567,7 +579,18 @@ function getPoints() {
 }
 function setPoints(n) {
   localStorage.setItem("atelier_points", String(Math.max(0, n)));
-  updateTrialUI();
+  document.getElementById("smoothRange")?.addEventListener("input", e => {
+  document.getElementById("smoothVal").textContent = e.target.value + "%";
+});
+document.getElementById("brightRange")?.addEventListener("input", e => {
+  const v = parseInt(e.target.value, 10);
+  document.getElementById("brightVal").textContent = (v > 0 ? "+" : "") + v + "%";
+});
+document.getElementById("skinRetouchToggle")?.addEventListener("change", e => {
+  document.getElementById("retouchSliders").style.display = e.target.checked ? "grid" : "none";
+});
+
+updateTrialUI();
 }
 function updateTrialUI() {
   const el = document.getElementById("pointVal");
@@ -768,7 +791,7 @@ function measureSkinLuma(img) {
   return cnt > 30 ? { y: sumY/cnt, r: sumR/cnt, g: sumG/cnt, b: sumB/cnt } : { y: 155, r: 175, g: 145, b: 130 };
 }
 
-function retouchChungdamSkin(img, targetStats) {
+function retouchChungdamSkin(img, targetStats, smoothPct = 55, brightPct = 3) {
   const W = Math.min(1080, img.width || 1080);
   const H = Math.round(W * ((img.height || 1440) / (img.width || 1080)));
   const origC = document.createElement("canvas");
@@ -780,7 +803,8 @@ function retouchChungdamSkin(img, targetStats) {
   const softC = document.createElement("canvas");
   softC.width = W; softC.height = H;
   const sCtx = softC.getContext("2d");
-  sCtx.filter = "blur(6px) brightness(1.03) saturate(0.95)";
+  const blurPx = 3 + (smoothPct / 100) * 6;
+  sCtx.filter = `blur(${blurPx.toFixed(1)}px) brightness(1.03) saturate(0.95)`;
   sCtx.drawImage(origC, 0, 0);
   sCtx.filter = "none";
 
@@ -789,7 +813,9 @@ function retouchChungdamSkin(img, targetStats) {
   const od = origData.data, sd = softData.data;
 
   const cur = measureSkinLuma(img);
-  const lumaGain = targetStats ? Math.max(0.90, Math.min(1.12, targetStats.y / Math.max(60, cur.y))) : 1.02;
+  const userBright = 1.0 + (brightPct / 100);
+  const lumaGain = (targetStats ? Math.max(0.90, Math.min(1.12, targetStats.y / Math.max(60, cur.y))) : 1.0) * userBright;
+  const maxBlend = (smoothPct / 100) * 0.72;
 
   for (let i = 0; i < od.length; i += 4) {
     const r = od[i], g = od[i+1], b = od[i+2];
@@ -802,8 +828,7 @@ function retouchChungdamSkin(img, targetStats) {
     const isSkin = (y >= 82 && y <= 238 && cb >= 78 && cb <= 126 && cr >= 133 && cr <= 164);
 
     if (isSkin && edgeDiff < 55) {
-      // Smooth skin pores & mild post-procedure redness reduction while preserving natural texture
-      const blend = 0.44 * (1 - edgeDiff / 60);
+      const blend = maxBlend * (1 - edgeDiff / 60);
       let nr = (r * (1 - blend) + sd[i] * blend) * lumaGain;
       let ng = (g * (1 - blend) + sd[i+1] * blend) * lumaGain * 1.012; // gently neutralize redness
       let nb = (b * (1 - blend) + sd[i+2] * blend) * lumaGain * 1.01;
@@ -975,8 +1000,10 @@ async function renderReels() {
   let imgList = rawImgs;
   if (useSkinRetouch) {
     pTxt.textContent = "✨ 청담 피부 보정 & 눈썹·입술·아이라인 원본 결 보호 처리 중...";
+    const sm = parseInt(document.getElementById("smoothRange")?.value || "55", 10);
+    const br = parseInt(document.getElementById("brightRange")?.value || "3", 10);
     const targetStats = measureSkinLuma(rawImgs[rawImgs.length - 1]);
-    imgList = rawImgs.map(im => retouchChungdamSkin(im, targetStats));
+    imgList = rawImgs.map(im => retouchChungdamSkin(im, targetStats, sm, br));
   }
   const tagList = slots.map(s => s.tag);
 
@@ -1275,6 +1302,17 @@ document.getElementById("resetTrialBtn").addEventListener("click", () => {
   setPoints(getPoints() + 10000);
   document.getElementById("payModal").classList.remove("show");
   showToast("관리자 테스트 +10,000P 적립 완료!");
+});
+
+document.getElementById("smoothRange")?.addEventListener("input", e => {
+  document.getElementById("smoothVal").textContent = e.target.value + "%";
+});
+document.getElementById("brightRange")?.addEventListener("input", e => {
+  const v = parseInt(e.target.value, 10);
+  document.getElementById("brightVal").textContent = (v > 0 ? "+" : "") + v + "%";
+});
+document.getElementById("skinRetouchToggle")?.addEventListener("change", e => {
+  document.getElementById("retouchSliders").style.display = e.target.checked ? "grid" : "none";
 });
 
 updateTrialUI();
