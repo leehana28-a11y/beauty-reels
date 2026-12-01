@@ -388,10 +388,10 @@
       </div>
       <div style="font-size:11.5px;font-weight:800;color:#7A7269;margin-bottom:6px;">🖼️ 배경 프레임</div>
       <div class="mode-grid" id="frameGrid" style="grid-template-columns:repeat(4,1fr);margin-bottom:4px;">
-        <button type="button" class="mode-btn active" data-frame="full"><span class="m-top">풀스크린</span><span class="m-sub">꽉채움</span></button>
+        <button type="button" class="mode-btn active" data-frame="trendy"><span class="m-top">트렌드블러</span><span class="m-sub">요즘릴스</span></button>
+        <button type="button" class="mode-btn" data-frame="full"><span class="m-top">풀스크린</span><span class="m-sub">꽉채움</span></button>
         <button type="button" class="mode-btn" data-frame="cinema"><span class="m-top">시네마</span><span class="m-sub">블랙바</span></button>
         <button type="button" class="mode-btn" data-frame="ivory"><span class="m-top">청담액자</span><span class="m-sub">아이보리</span></button>
-        <button type="button" class="mode-btn" data-frame="glass"><span class="m-top">글래스</span><span class="m-sub">트렌디</span></button>
       </div>
     </div>
     <div style="margin-top:11px;padding:11px 12px;background:var(--soft);border-radius:12px;">
@@ -619,7 +619,7 @@ let currentMode = "before_after";
 let currentMood = "champagne";
 let currentService = "눈썹";
 let currentFont = "'Noto Sans KR', sans-serif";
-let currentFrame = "full";
+let currentFrame = "trendy";
 let images = { s1: null, s2: null, s3: null, s4: null, s5: null, s6: null };
 let latestBlobUrl = null;
 let latestExt = "webm";
@@ -1232,15 +1232,21 @@ async function renderReels() {
       ctx.lineWidth = 2;
       ctx.strokeRect(38, 38, W - 76, H - 76);
       ctx.restore();
-    } else if (currentFrame === "glass") {
+    } else if (currentFrame === "trendy") {
+      // Trendy Instagram Floating Blurred-Background Card (modern Reels #1 aesthetic!)
       ctx.save();
-      // Trendy frosted glass top/bottom editorial header & footer bars
-      ctx.fillStyle = "rgba(255,255,255,0.14)";
-      drawRoundedRect(ctx, 48, 195, W - 96, 128, 32); ctx.fill();
-      drawRoundedRect(ctx, 48, H - 445, W - 96, 275, 34); ctx.fill();
-      ctx.strokeStyle = "rgba(255,255,255,0.38)"; ctx.lineWidth = 1.8;
-      drawRoundedRect(ctx, 48, 195, W - 96, 128, 32); ctx.stroke();
-      drawRoundedRect(ctx, 48, H - 445, W - 96, 275, 34); ctx.stroke();
+      const cardX = 82, cardY = 340, cardW = W - 164, cardH = 1090, cardR = 46;
+      // Darken outer blurred rim slightly so floating card pops with 3D depth
+      ctx.fillStyle = "rgba(16,13,11,0.44)";
+      ctx.beginPath();
+      ctx.rect(0, 0, W, H);
+      drawRoundedRect(ctx, cardX, cardY, cardW, cardH, cardR);
+      ctx.fill("evenodd");
+      // Crisp luminous champagne glass border around floating card
+      ctx.strokeStyle = "rgba(255,244,228,0.68)";
+      ctx.lineWidth = 3;
+      drawRoundedRect(ctx, cardX, cardY, cardW, cardH, cardR);
+      ctx.stroke();
       ctx.restore();
     }
 
