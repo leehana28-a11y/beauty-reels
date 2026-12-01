@@ -436,6 +436,42 @@
         </div>
       </div>
     </div>
+
+    <div style="margin-top:11px;padding:11px 12px;background:var(--soft);border-radius:12px;">
+      <label style="display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:12.5px;font-weight:800;color:var(--ink);">
+        <span>🏷️ 내 브랜드 로고 · 워터마크 <small style="color:#9B7142;font-weight:700;">(릴스·전후사진 동시 적용)</small></span>
+        <input type="checkbox" id="wmToggle" checked style="width:18px;height:18px;accent-color:#9B7142;" />
+      </label>
+      <div id="wmPanel" style="margin-top:9px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <label for="logoFileInput" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 10px;border:1.5px dashed #C8A173;border-radius:10px;background:#FFFDF9;color:#8C6335;font-size:12px;font-weight:800;cursor:pointer;">
+            <span>🖼️ 우리 샵 로고 올리기 (PNG 추천)</span>
+          </label>
+          <input type="file" id="logoFileInput" accept="image/*" style="display:none;" />
+          <div id="logoPreviewWrap" style="display:none;align-items:center;gap:6px;background:#1F1B18;padding:4px 8px;border-radius:10px;">
+            <img id="logoPreviewImg" alt="샵 로고" style="height:28px;max-width:74px;object-fit:contain;display:block;" />
+            <button type="button" id="clearLogoBtn" title="로고 삭제" style="border:none;background:rgba(255,255,255,0.18);color:#fff;width:20px;height:20px;border-radius:50%;font-size:12px;font-weight:900;cursor:pointer;line-height:1;">×</button>
+          </div>
+        </div>
+        <div style="font-size:11px;color:#7A7269;margin-bottom:7px;" id="wmHintTxt">💡 로고 미등록 시 '지역 · 샵 이름' 고급 텍스트 워터마크가 자동 적용됩니다. (등록 시 자동 저장)</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:8px;" id="wmPosGrid">
+          <button type="button" class="wm-pos-btn active" data-pos="tr" style="border:1.5px solid #B88B58;background:#B88B58;color:#fff;font-size:11px;font-weight:800;padding:6px 4px;border-radius:9px;cursor:pointer;">우상단</button>
+          <button type="button" class="wm-pos-btn" data-pos="br" style="border:1.5px solid #DFD5C7;background:#fff;color:#57534E;font-size:11px;font-weight:800;padding:6px 4px;border-radius:9px;cursor:pointer;">우하단</button>
+          <button type="button" class="wm-pos-btn" data-pos="bl" style="border:1.5px solid #DFD5C7;background:#fff;color:#57534E;font-size:11px;font-weight:800;padding:6px 4px;border-radius:9px;cursor:pointer;">좌하단</button>
+          <button type="button" class="wm-pos-btn" data-pos="center" style="border:1.5px solid #DFD5C7;background:#fff;color:#57534E;font-size:11px;font-weight:800;padding:6px 4px;border-radius:9px;cursor:pointer;">중앙투명</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:11.5px;font-weight:700;color:#57534E;">
+          <div>
+            <div style="display:flex;justify-content:space-between;"><span>투명도</span><span id="wmOpacityVal" style="color:#9B7142;">80%</span></div>
+            <input type="range" id="wmOpacityRange" min="20" max="100" step="5" value="80" style="width:100%;accent-color:#9B7142;" />
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;"><span>로고 크기</span><span id="wmScaleVal" style="color:#9B7142;">100%</span></div>
+            <input type="range" id="wmScaleRange" min="60" max="150" step="5" value="100" style="width:100%;accent-color:#9B7142;" />
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- STEP 3 -->
@@ -664,6 +700,11 @@ let currentService = "눈썹";
 let currentFont = "'Noto Sans KR', sans-serif";
 let fontSizeScale = 1.0;
 let currentFrame = "trendy";
+let brandLogoImg = null;
+let wmEnabled = true;
+let wmPosition = "tr"; // tr | br | bl | center
+let wmOpacity = 0.80;
+let wmScale = 1.0;
 let images = { s1: null, s2: null, s3: null, s4: null, s5: null, s6: null };
 let latestBlobUrl = null;
 let latestBAImgUrl = null;
@@ -1047,6 +1088,68 @@ function retouchChungdamSkin(img, targetStats, smoothPct = 55, brightPct = 3) {
   return origC;
 }
 
+function drawBrandWatermark(ctx, W, H, region, shop, baseAlpha, mood, isBA = false) {
+  if (!wmEnabled) return;
+  const effAlpha = Math.max(0.12, Math.min(1, baseAlpha * (wmPosition === "center" ? Math.min(wmOpacity, 0.45) : wmOpacity)));
+  ctx.save();
+  ctx.globalAlpha = effAlpha;
+  ctx.shadowColor = "rgba(0,0,0,0.45)";
+  ctx.shadowBlur = 12;
+
+  if (brandLogoImg && brandLogoImg.width > 0 && brandLogoImg.height > 0) {
+    const maxW = (wmPosition === "center" ? 360 : (isBA ? 220 : 250)) * wmScale;
+    const maxH = (wmPosition === "center" ? 220 : (isBA ? 96 : 110)) * wmScale;
+    const ratio = Math.min(maxW / brandLogoImg.width, maxH / brandLogoImg.height);
+    const dw = brandLogoImg.width * ratio;
+    const dh = brandLogoImg.height * ratio;
+
+    let x, y;
+    if (wmPosition === "tr") {
+      x = W - (isBA ? 40 : 76) - dw;
+      y = isBA ? 32 : 222;
+    } else if (wmPosition === "br") {
+      x = W - (isBA ? 40 : 76) - dw;
+      y = isBA ? (H - 36 - dh) : (H - 468 - dh);
+    } else if (wmPosition === "bl") {
+      x = isBA ? 40 : 76;
+      y = isBA ? (H - 36 - dh) : (H - 468 - dh);
+    } else {
+      x = (W - dw) / 2;
+      y = (H - dh) / 2;
+    }
+    ctx.drawImage(brandLogoImg, x, y, dw, dh);
+  } else {
+    const accent = mood ? mood.accent : "#E8C59B";
+    const subSize = Math.round((isBA ? 20 : 24) * wmScale);
+    const mainSize = Math.round((isBA ? 28 : 28) * wmScale);
+    if (wmPosition === "tr") {
+      ctx.textAlign = "right"; ctx.textBaseline = "alphabetic";
+      ctx.font = `500 ${subSize}px Georgia, serif`;
+      ctx.fillStyle = accent;
+      ctx.fillText("PRIVATE ATELIER", W - (isBA ? 36 : 76), isBA ? 56 : 244);
+      ctx.font = `700 ${mainSize}px 'Pretendard', 'Noto Sans KR', sans-serif`;
+      ctx.fillStyle = "rgba(255,255,255,0.95)";
+      ctx.fillText(`${region} · ${shop}`, W - (isBA ? 36 : 76), isBA ? 88 : 278);
+    } else if (wmPosition === "br") {
+      ctx.textAlign = "right"; ctx.textBaseline = "alphabetic";
+      ctx.font = `700 ${mainSize}px 'Pretendard', 'Noto Sans KR', sans-serif`;
+      ctx.fillStyle = "rgba(255,255,255,0.94)";
+      ctx.fillText(`${region} · ${shop}`, W - (isBA ? 36 : 76), isBA ? (H - 46) : (H - 470));
+    } else if (wmPosition === "bl") {
+      ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+      ctx.font = `700 ${mainSize}px 'Pretendard', 'Noto Sans KR', sans-serif`;
+      ctx.fillStyle = "rgba(255,255,255,0.94)";
+      ctx.fillText(`${region} · ${shop}`, isBA ? 36 : 76, isBA ? (H - 46) : (H - 470));
+    } else {
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.font = `700 ${Math.round(44 * wmScale)}px 'Pretendard', 'Noto Sans KR', sans-serif`;
+      ctx.fillStyle = "rgba(255,255,255,0.90)";
+      ctx.fillText(`${region} · ${shop}`, W / 2, H / 2);
+    }
+  }
+  ctx.restore();
+}
+
 function buildBAImage(img1, img2, tag1, tag2, region, shop) {
   const c = document.createElement("canvas");
   c.width = 1080; c.height = 1350;
@@ -1075,12 +1178,8 @@ function buildBAImage(img1, img2, tag1, tag2, region, shop) {
   };
   drawPill(tag1, 32);
   drawPill(tag2, halfH + 32);
-  // Bottom-right shop watermark
-  ctx.font = "700 28px 'Noto Sans KR', sans-serif";
-  ctx.fillStyle = "rgba(255,255,255,0.92)";
-  ctx.textAlign = "right";
-  ctx.shadowColor = "rgba(0,0,0,0.5)"; ctx.shadowBlur = 10;
-  ctx.fillText(`${region} · ${shop}`, 1044, 1304);
+  // Custom Brand Logo / Shop Watermark
+  drawBrandWatermark(ctx, 1080, 1350, region, shop, 1.0, MOODS[currentMood], true);
   return c.toDataURL("image/jpeg", 0.94);
 }
 
@@ -1471,15 +1570,9 @@ async function renderReels() {
     ctx.textAlign = "left"; ctx.textBaseline = "middle";
     ctx.fillText(activeTag, 110, 260);
 
-    // Top-right luxury studio wordmark
-    ctx.font = "500 24px Georgia, serif";
-    ctx.fillStyle = mood.accent;
-    ctx.textAlign = "right";
-    ctx.fillText("PRIVATE ATELIER", W - 76, 244);
-    ctx.font = "700 28px 'Pretendard', 'Apple SD Gothic Neo', sans-serif";
-    ctx.fillStyle = "rgba(255,255,255,0.94)";
-    ctx.fillText(`${region} · ${shop}`, W - 76, 278);
+    // Custom Brand Logo / Studio Watermark (user-selected position, opacity, scale)
     ctx.restore();
+    drawBrandWatermark(ctx, W, H, region, shop, uiAlpha, mood, false);
 
     // Bottom luxury editorial caption + step indicator dots OR ending signature card (last 1.6s)
     const endStart = durationSec - 1.6;
@@ -1521,6 +1614,12 @@ async function renderReels() {
       ctx.globalAlpha = eProg;
       ctx.fillStyle = "rgba(18,14,11,0.52)";
       ctx.fillRect(0, 0, W, H);
+      if (wmEnabled && brandLogoImg && brandLogoImg.width > 0) {
+        const lRatio = Math.min(280 / brandLogoImg.width, 130 / brandLogoImg.height);
+        const lW = brandLogoImg.width * lRatio;
+        const lH = brandLogoImg.height * lRatio;
+        ctx.drawImage(brandLogoImg, (W - lW) / 2, H / 2 - 155 - lH, lW, lH);
+      }
       ctx.strokeStyle = mood.accent; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.moveTo(W/2 - 90, H/2 - 115); ctx.lineTo(W/2 + 90, H/2 - 115); ctx.stroke();
       ctx.font = "500 28px Georgia, serif";
@@ -1643,6 +1742,89 @@ document.getElementById("brightRange")?.addEventListener("input", e => {
 document.getElementById("skinRetouchToggle")?.addEventListener("change", e => {
   document.getElementById("retouchSliders").style.display = e.target.checked ? "grid" : "none";
 });
+
+// Brand Logo / Watermark Controls + LocalStorage Persistence
+function setBrandLogoFromDataUrl(dataUrl, save = true) {
+  const img = new Image();
+  img.onload = () => {
+    brandLogoImg = img;
+    const prevWrap = document.getElementById("logoPreviewWrap");
+    const prevImg = document.getElementById("logoPreviewImg");
+    const hint = document.getElementById("wmHintTxt");
+    if (prevImg) prevImg.src = dataUrl;
+    if (prevWrap) prevWrap.style.display = "flex";
+    if (hint) hint.textContent = "✅ 우리 샵 로고 적용 완료! 릴스 영상·엔딩 카드·전후 비교 사진에 자동 삽입됩니다.";
+    if (save) {
+      try { localStorage.setItem("gpnai_brand_logo_v1", dataUrl); } catch (_) {}
+      showToast("우리 샵 브랜드 로고 등록 완료!");
+    }
+  };
+  img.src = dataUrl;
+}
+function clearBrandLogo() {
+  brandLogoImg = null;
+  const prevWrap = document.getElementById("logoPreviewWrap");
+  const prevImg = document.getElementById("logoPreviewImg");
+  const inp = document.getElementById("logoFileInput");
+  const hint = document.getElementById("wmHintTxt");
+  if (prevWrap) prevWrap.style.display = "none";
+  if (prevImg) prevImg.src = "";
+  if (inp) inp.value = "";
+  if (hint) hint.textContent = "💡 로고 미등록 시 '지역 · 샵 이름' 고급 텍스트 워터마크가 자동 적용됩니다. (등록 시 자동 저장)";
+  try { localStorage.removeItem("gpnai_brand_logo_v1"); } catch (_) {}
+  showToast("로고 삭제됨 (텍스트 워터마크로 전환)");
+}
+document.getElementById("logoFileInput")?.addEventListener("change", e => {
+  const f = e.target.files?.[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const tmp = new Image();
+    tmp.onload = () => {
+      // Resize logo cleanly up to 520px max side so localStorage stays lightweight & crisp
+      const maxSide = 520;
+      const sc = Math.min(1, maxSide / Math.max(tmp.width, tmp.height));
+      const c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(tmp.width * sc));
+      c.height = Math.max(1, Math.round(tmp.height * sc));
+      c.getContext("2d").drawImage(tmp, 0, 0, c.width, c.height);
+      setBrandLogoFromDataUrl(c.toDataURL("image/png"), true);
+    };
+    tmp.src = ev.target.result;
+  };
+  reader.readAsDataURL(f);
+});
+document.getElementById("clearLogoBtn")?.addEventListener("click", clearBrandLogo);
+document.getElementById("wmToggle")?.addEventListener("change", e => {
+  wmEnabled = e.target.checked;
+  const panel = document.getElementById("wmPanel");
+  if (panel) panel.style.display = wmEnabled ? "block" : "none";
+});
+document.querySelectorAll(".wm-pos-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    wmPosition = btn.dataset.pos;
+    document.querySelectorAll(".wm-pos-btn").forEach(b => {
+      const active = b === btn;
+      b.style.background = active ? "#B88B58" : "#fff";
+      b.style.color = active ? "#fff" : "#57534E";
+      b.style.borderColor = active ? "#B88B58" : "#DFD5C7";
+    });
+  });
+});
+document.getElementById("wmOpacityRange")?.addEventListener("input", e => {
+  wmOpacity = Number(e.target.value) / 100;
+  document.getElementById("wmOpacityVal").textContent = e.target.value + "%";
+});
+document.getElementById("wmScaleRange")?.addEventListener("input", e => {
+  wmScale = Number(e.target.value) / 100;
+  document.getElementById("wmScaleVal").textContent = e.target.value + "%";
+});
+(function restoreSavedLogo() {
+  try {
+    const saved = localStorage.getItem("gpnai_brand_logo_v1");
+    if (saved) setBrandLogoFromDataUrl(saved, false);
+  } catch (_) {}
+})();
 
 updateTrialUI();
 buildUploadGrid();
