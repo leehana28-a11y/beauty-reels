@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>아틀리에 릴스 — 사진 2~3장으로 10초 청담 시네마틱 릴스</title>
-<meta name="description" content="시술 전·직후·탈각 후 사진만 올리면 10초 만에 청담 1등 샵급 릴스 + 인스타 캡션 + 네이버 블로그 글 자동 완성! 무료 3회 체험" />
+<title>지피나이 (GPNAI) — 사진 2~3장으로 10초 릴스·쇼츠·블로그 자동화</title>
+<meta name="description" content="GPT·제미나이 유료 결제 없이 사진 2~3장만 올리면 10초 만에 인스타 릴스·유튜브 쇼츠·네이버 블로그 자동 완성! 무료 1,500P 지급" />
 <meta name="theme-color" content="#161311" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="아틀리에" />
+<meta name="apple-mobile-web-app-title" content="지피나이" />
 <link rel="manifest" href="manifest.json" />
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="아틀리에 릴스 — 사진 2~3장으로 10초 청담 릴스 완성" />
-<meta property="og:description" content="복잡한 편집 앱 끝! 시술 전·직후·탈각 후 사진만 올리면 10초 만에 릴스·캡션·블로그 동시 완성 (무료 3회 체험)" />
+<meta property="og:title" content="지피나이 (GPNAI) — 인스타·유튜브·블로그 10초 자동화" />
+<meta property="og:description" content="GPT·제미나이 유료 결제 없이 사진 2~3장만 올리면 10초 만에 청담 릴스·쇼츠·블로그 자동 완성 (무료 1,500P)" />
 <meta property="og:image" content="https://leehana28-a11y.github.io/beauty-reels/og-cover.png" />
 <style>
   :root {
@@ -224,15 +224,15 @@
 <div class="wrap">
   <div class="header">
     <div style="display:flex;align-items:center;justify-content:center;gap:11px;margin-bottom:8px;">
-      <img src="icon-192.png" alt="아틀리에 릴스" style="width:46px;height:46px;border-radius:12px;box-shadow:0 6px 16px rgba(22,19,17,0.2);" />
+      <img src="icon-192.png" alt="지피나이 GPNAI" style="width:46px;height:46px;border-radius:12px;box-shadow:0 6px 16px rgba(22,19,17,0.2);" />
       <div style="text-align:left;">
-        <div style="font-family:Georgia,serif;font-size:11px;letter-spacing:0.14em;color:#9B7142;font-weight:700;">ATELIER REELS</div>
-        <div style="font-size:20px;font-weight:900;letter-spacing:-0.03em;line-height:1.15;">아틀리에 릴스</div>
+        <div style="font-family:Georgia,serif;font-size:11px;letter-spacing:0.16em;color:#9B7142;font-weight:700;">GPNAI · ALL-IN-ONE</div>
+        <div style="font-size:21px;font-weight:900;letter-spacing:-0.03em;line-height:1.15;">지피나이</div>
       </div>
     </div>
-    <p class="sub">사진 2~3장만 올리면 10초 만에 청담 릴스·캡션·블로그 완성</p>
+    <p class="sub">GPT·제미나이 유료 결제 없이 10초 만에 릴스·쇼츠·블로그 완성</p>
     <button type="button" id="installAppBtn" style="margin-top:11px;border:1.5px solid #C8A173;background:#FFFDF9;color:#8C6335;font-size:12.5px;font-weight:800;padding:7px 14px;border-radius:999px;cursor:pointer;">
-      📲 카톡처럼 내 폰 바탕화면에 앱으로 깔기
+      📲 카톡처럼 내 폰 바탕화면에 '지피나이' 앱 깔기
     </button>
   </div>
 
@@ -399,7 +399,7 @@
 
 <div class="modal-bg" id="payModal">
   <div class="modal" style="text-align:left;">
-    <h2 style="text-align:center;">💎 아틀리에 포인트 충전</h2>
+    <h2 style="text-align:center;">💎 지피나이 포인트 충전</h2>
     <p style="text-align:center;">자동결제 부담 0%! SNS헬퍼처럼 필요한 만큼만 충전해 쓰세요.</p>
     <div class="price-box" style="margin-bottom:12px;">
       <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #E5DDD2;font-size:13.5px;">
@@ -679,7 +679,7 @@ document.getElementById("openChargeBtn").addEventListener("click", () => {
 });
 document.getElementById("applyCouponBtn").addEventListener("click", () => {
   const code = (document.getElementById("couponInput").value || "").trim().toUpperCase();
-  const codes = { "ATELIER10": 10000, "ATELIER35": 35000, "ATELIER65": 65000, "WELCOME": 1500 };
+  const codes = { "GPNAI10": 10000, "GPNAI35": 35000, "GPNAI65": 65000, "ATELIER10": 10000, "WELCOME": 1500 };
   if (codes[code]) {
     setPoints(getPoints() + codes[code]);
     document.getElementById("couponInput").value = "";
