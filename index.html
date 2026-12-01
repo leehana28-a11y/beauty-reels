@@ -207,8 +207,24 @@
   </div>
 
   <div class="trial-bar">
-    <span>🎁 무료 체험 잔여 횟수</span>
-    <span class="trial-pill" id="trialPill">3 / 3회 남음</span>
+    <span>💎 보유 포인트 <strong id="pointVal" style="color:#F6DFC2;font-size:15px;margin-left:4px;">1,500P</strong></span>
+    <button type="button" id="openChargeBtn" style="border:none;background:#C8A173;color:#161311;font-weight:900;padding:6px 12px;border-radius:999px;font-size:12px;cursor:pointer;">+ 포인트 충전</button>
+  </div>
+
+  <!-- PLATFORM TABS (SNS헬퍼 스타일 3대 플랫폼 선택) -->
+  <div class="mode-grid" id="platformGrid" style="margin-bottom:13px;">
+    <button type="button" class="mode-btn active" data-plat="insta">
+      <span class="m-top">📸 인스타</span>
+      <span class="m-sub">릴스+캡션 · 500P</span>
+    </button>
+    <button type="button" class="mode-btn" data-plat="youtube">
+      <span class="m-top">▶️ 유튜브</span>
+      <span class="m-sub">쇼츠+태그 · 500P</span>
+    </button>
+    <button type="button" class="mode-btn" data-plat="blog">
+      <span class="m-top">📝 블로그</span>
+      <span class="m-sub">SEO글+사진 · 300P</span>
+    </button>
   </div>
 
   <details class="card" style="padding:13px 16px;margin-bottom:13px;">
@@ -288,7 +304,7 @@
   </div>
 
   <!-- STEP 3 -->
-  <button type="button" class="cta-btn" id="renderBtn">🎬 10초 청담 시네마틱 릴스 만들기</button>
+  <button type="button" class="cta-btn" id="renderBtn">🎬 인스타 청담 릴스 + 캡션 만들기 (500P)</button>
   <div class="progress-wrap" id="progressWrap">
     <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
     <div class="progress-txt" id="progressTxt">시네마틱 카메라·조명 렌더링 중... 0%</div>
@@ -314,17 +330,29 @@
 <div class="toast" id="toast">완료!</div>
 
 <div class="modal-bg" id="payModal">
-  <div class="modal">
-    <h2>✨ 무료 체험 3회를 모두 쓰셨어요!</h2>
-    <p>매일 10초 만에 청담 시네마틱 릴스, 인스타 캡션, 네이버 블로그까지 무제한으로 자동 제작하세요.</p>
-    <div class="price-box">
-      <div class="price-old">정가 월 49,000원</div>
-      <div class="price-new">☕ 베이직 월 7,900원</div>
-      <div style="font-size:13px;font-weight:800;color:#9B7142;margin-top:6px;">🚀 프로 (인스타 자동 업로드 포함) 월 14,900원</div>
+  <div class="modal" style="text-align:left;">
+    <h2 style="text-align:center;">💎 아틀리에 포인트 충전</h2>
+    <p style="text-align:center;">자동결제 부담 0%! SNS헬퍼처럼 필요한 만큼만 충전해 쓰세요.</p>
+    <div class="price-box" style="margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #E5DDD2;font-size:13.5px;">
+        <span><b>☕ 10,000원</b> (20회)</span><b style="color:#9B7142;">10,000P</b>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #E5DDD2;font-size:13.5px;">
+        <span><b>🔥 30,000원</b> (70회 · 보너스!)</span><b style="color:#9B7142;">35,000P</b>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13.5px;">
+        <span><b>💎 50,000원</b> (130회 · 최대혜택)</span><b style="color:#9B7142;">65,000P</b>
+      </div>
     </div>
-    <button type="button" class="cta-btn" id="subscribeBtn">🔥 얼리버드 구독 신청 (DM 바로가기)</button>
-    <button type="button" class="close-link" id="closeModalBtn">닫기</button>
-    <button type="button" class="close-link" id="resetTrialBtn" style="display:none;">(관리자용) 무료 체험 3회 초기화</button>
+    <div style="display:flex;gap:6px;margin-bottom:12px;">
+      <input class="inp" id="couponInput" placeholder="발급받은 충전 코드 입력" style="flex:1;padding:10px;" />
+      <button type="button" id="applyCouponBtn" style="border:none;background:#191614;color:#F6DFC2;font-weight:800;padding:0 14px;border-radius:12px;cursor:pointer;font-size:13px;">충전</button>
+    </div>
+    <button type="button" class="cta-btn" id="subscribeBtn" style="margin-bottom:6px;">💬 충전 코드 받기 (인스타 DM 바로가기)</button>
+    <div style="text-align:center;">
+      <button type="button" class="close-link" id="closeModalBtn">닫기</button>
+      <button type="button" class="close-link" id="resetTrialBtn" style="display:none;">(관리자) +10,000P 충전</button>
+    </div>
   </div>
 </div>
 
@@ -431,6 +459,7 @@ const COPY_DB = {
   }
 };
 
+let currentPlatform = "insta";
 let currentMode = "before_after";
 let currentMood = "champagne";
 let currentService = "눈썹";
@@ -438,14 +467,28 @@ let images = { s1: null, s2: null, s3: null };
 let latestBlobUrl = null;
 let latestExt = "webm";
 let latestInstaText = "";
+let latestYoutubeText = "";
 let latestBlogText = "";
 
-const MAX_TRIAL = 3;
-function getTrialUsed() { return parseInt(localStorage.getItem("beauty_reels_used") || "0", 10); }
-function setTrialUsed(n) { localStorage.setItem("beauty_reels_used", String(n)); updateTrialUI(); }
+const PLAT_COST = { insta: 500, youtube: 500, blog: 300 };
+const PLAT_BTN = {
+  insta: "🎬 인스타 청담 릴스 + 캡션 만들기 (500P)",
+  youtube: "▶️ 유튜브 쇼츠 + 제목·태그 만들기 (500P)",
+  blog: "📝 네이버 블로그 SEO 글 즉시 생성 (300P)"
+};
+
+function getPoints() {
+  const v = localStorage.getItem("atelier_points");
+  if (v === null) { localStorage.setItem("atelier_points", "1500"); return 1500; }
+  return parseInt(v, 10) || 0;
+}
+function setPoints(n) {
+  localStorage.setItem("atelier_points", String(Math.max(0, n)));
+  updateTrialUI();
+}
 function updateTrialUI() {
-  const rem = Math.max(0, MAX_TRIAL - getTrialUsed());
-  document.getElementById("trialPill").textContent = `${rem} / ${MAX_TRIAL}회 남음`;
+  const el = document.getElementById("pointVal");
+  if (el) el.textContent = getPoints().toLocaleString() + "P";
 }
 function showToast(msg) {
   const t = document.getElementById("toast");
@@ -540,6 +583,30 @@ document.getElementById("sampleBtn").addEventListener("click", () => {
   setTimeout(() => { buildUploadGrid(); showToast("샘플 사진 세팅 완료! 만들기 버튼 눌러보세요"); }, 120);
 });
 
+document.querySelectorAll("#platformGrid .mode-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#platformGrid .mode-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentPlatform = btn.dataset.plat;
+    document.getElementById("renderBtn").textContent = PLAT_BTN[currentPlatform];
+  });
+});
+document.getElementById("openChargeBtn").addEventListener("click", () => {
+  document.getElementById("payModal").classList.add("show");
+});
+document.getElementById("applyCouponBtn").addEventListener("click", () => {
+  const code = (document.getElementById("couponInput").value || "").trim().toUpperCase();
+  const codes = { "ATELIER10": 10000, "ATELIER35": 35000, "ATELIER65": 65000, "WELCOME": 1500 };
+  if (codes[code]) {
+    setPoints(getPoints() + codes[code]);
+    document.getElementById("couponInput").value = "";
+    document.getElementById("payModal").classList.remove("show");
+    showToast(`🎉 +${codes[code].toLocaleString()}P 충전 완료!`);
+  } else {
+    showToast("충전 코드를 확인해 주세요 (DM으로 발급 가능)");
+  }
+});
+
 document.querySelectorAll("#modeGrid .mode-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll("#modeGrid .mode-btn").forEach(b => b.classList.remove("active"));
@@ -631,13 +698,41 @@ ${shop}에서는 당일 예쁨만 보지 않고, 2~4주 뒤 탈각 후 피부에
 궁금하신 점은 네이버 톡톡 또는 예약 링크로 편하게 남겨주세요!
 
 #${region}${currentService} #${region}반영구 #${shop.replace(/\s+/g,"")} ${info.tags}`;
+  latestYoutubeText = `[유튜브 쇼츠 제목]
+${hook} #${region}${currentService} #${currentService}전후
+
+[설명]
+${region} ${shop}의 ${currentService} ${modeLabel} 실제 변화입니다.
+${info.sub}
+
+✔ 1:1 골격·피부 톤 맞춤 설계
+✔ 일회용 멸균 니들 · 정품 인증 색소 100% 원칙
+📌 예약·상담: 프로필/고정댓글 링크 확인
+
+[유튜브 태그]
+${region}${currentService},${region}반영구,${shop.replace(/\s+/g,"")},${currentService}후기,${modeLabel.replace(/\s+/g,"")},자연눈썹,탈각후,반영구쇼츠,뷰티쇼츠`;
 }
 
 async function renderReels() {
-  if (getTrialUsed() >= MAX_TRIAL) {
+  const cost = PLAT_COST[currentPlatform] || 500;
+  if (getPoints() < cost) {
     document.getElementById("payModal").classList.add("show");
+    showToast(`포인트가 부족해요! (필요: ${cost}P)`);
     return;
   }
+  if (currentPlatform === "blog") {
+    buildCopyTexts();
+    document.querySelector(".video-box").style.display = "none";
+    document.getElementById("downloadBtn").style.display = "none";
+    document.getElementById("textOut").value = latestBlogText;
+    document.getElementById("resultCard").style.display = "block";
+    document.getElementById("resultCard").scrollIntoView({ behavior: "smooth" });
+    setPoints(getPoints() - cost);
+    showToast(`네이버 블로그 SEO 글 완성! (-${cost}P)`);
+    return;
+  }
+  document.querySelector(".video-box").style.display = "block";
+  document.getElementById("downloadBtn").style.display = "block";
   const slots = MODES[currentMode];
   for (const s of slots) {
     if (!images[s.key]) {
@@ -912,14 +1007,14 @@ async function renderReels() {
   vid.play().catch(() => {});
 
   buildCopyTexts();
-  document.getElementById("textOut").value = latestInstaText;
+  document.getElementById("textOut").value = currentPlatform === "youtube" ? latestYoutubeText : latestInstaText;
   document.getElementById("resultCard").style.display = "block";
   document.getElementById("resultCard").scrollIntoView({ behavior: "smooth" });
 
-  setTrialUsed(getTrialUsed() + 1);
+  setPoints(getPoints() - cost);
   btn.disabled = false;
   pWrap.style.display = "none";
-  showToast(`청담 시네마틱 릴스(${latestExt.toUpperCase()}) 완성!`);
+  showToast(`${currentPlatform === "youtube" ? "유튜브 쇼츠" : "인스타 청담 릴스"} 완성! (-${cost}P)`);
 }
 
 document.getElementById("renderBtn").addEventListener("click", renderReels);
@@ -978,9 +1073,9 @@ document.getElementById("autoUploadBtn").addEventListener("click", () => {
   document.getElementById("payModal").classList.add("show");
 });
 document.getElementById("resetTrialBtn").addEventListener("click", () => {
-  setTrialUsed(0);
+  setPoints(getPoints() + 10000);
   document.getElementById("payModal").classList.remove("show");
-  showToast("무료 체험 3회 초기화 완료!");
+  showToast("관리자 테스트 +10,000P 적립 완료!");
 });
 
 updateTrialUI();
