@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Batang:wght@700&family=Jua&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@700;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Batang:wght@700&family=Great+Vibes&family=Jua&family=Nanum+Brush+Script&family=Nanum+Myeongjo:wght@700;800&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@700;900&family=Song+Myung&display=swap" rel="stylesheet" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="지피나이 (GPNAI) — 인스타·유튜브·블로그 10초 자동화" />
 <meta property="og:description" content="GPT·제미나이 유료 결제 없이 사진 2~3장만 올리면 10초 만에 청담 릴스·쇼츠·블로그 자동 완성 (무료 1,500P)" />
@@ -387,13 +387,30 @@
     <input class="inp" id="customText" placeholder="✍️ 영상에 넣을 글씨 직접 입력 (비워두면 자동 추천 문구)" style="margin-top:8px;" />
 
     <div style="margin-top:10px;">
-      <div style="font-size:11.5px;font-weight:800;color:#7A7269;margin-bottom:6px;">🔤 폰트 선택 (무료 상업용 인기 폰트 5종)</div>
-      <div class="pill-row" id="fontPills" style="margin-bottom:8px;">
+      <div style="font-size:11.5px;font-weight:800;color:#7A7269;margin-bottom:6px;">🔤 고급 폰트 선택 (청담 화보·필기체 포함 9종 · 상업용 무료)</div>
+      <div class="pill-row" id="fontPills" style="margin-bottom:10px;">
         <button type="button" class="pill active" data-font="'Noto Sans KR', sans-serif" style="font-family:'Noto Sans KR',sans-serif;">모던고딕</button>
         <button type="button" class="pill" data-font="'Gowun Batang', serif" style="font-family:'Gowun Batang',serif;">청담명조</button>
+        <button type="button" class="pill" data-font="'Nanum Myeongjo', serif" style="font-family:'Nanum Myeongjo',serif;">화보세리프</button>
+        <button type="button" class="pill" data-font="'Song Myung', serif" style="font-family:'Song Myung',serif;">아틀리에체</button>
+        <button type="button" class="pill" data-font="'Nanum Brush Script', cursive" style="font-family:'Nanum Brush Script',cursive;font-size:16px;">청담필기체</button>
+        <button type="button" class="pill" data-font="'Nanum Pen Script', cursive" style="font-family:'Nanum Pen Script',cursive;font-size:15px;">감성손글씨</button>
+        <button type="button" class="pill" data-font="'Great Vibes', 'Gowun Batang', cursive" style="font-family:'Great Vibes','Gowun Batang',cursive;font-size:14px;">Paris 필기</button>
         <button type="button" class="pill" data-font="'Black Han Sans', sans-serif" style="font-family:'Black Han Sans',sans-serif;">예능임팩트</button>
         <button type="button" class="pill" data-font="'Jua', sans-serif" style="font-family:'Jua',sans-serif;">둥근예능</button>
-        <button type="button" class="pill" data-font="'Nanum Pen Script', cursive" style="font-family:'Nanum Pen Script',cursive;font-size:15px;">감성손글씨</button>
+      </div>
+      <div style="padding:10px 12px;background:var(--soft);border-radius:12px;margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span style="font-size:11.5px;font-weight:800;color:#57534E;">🔠 글자 크기 조절</span>
+          <div style="display:flex;align-items:center;gap:5px;">
+            <button type="button" class="font-sz-preset" data-scale="0.80" style="border:1px solid #DFD5C7;background:#fff;color:#57534E;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;cursor:pointer;">작게</button>
+            <button type="button" class="font-sz-preset active" data-scale="1.00" style="border:1px solid #B88B58;background:#B88B58;color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;cursor:pointer;">보통</button>
+            <button type="button" class="font-sz-preset" data-scale="1.25" style="border:1px solid #DFD5C7;background:#fff;color:#57534E;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;cursor:pointer;">크게</button>
+            <span id="fontSizeVal" style="font-size:11.5px;font-weight:900;color:#9B7142;min-width:38px;text-align:right;">100%</span>
+          </div>
+        </div>
+        <input type="range" id="fontSizeRange" min="70" max="140" step="5" value="100" style="width:100%;accent-color:#9B7142;" />
+        <div id="fontLivePreview" style="margin-top:8px;padding:10px 12px;border-radius:10px;background:linear-gradient(135deg,#26201B,#3A3027);color:#FFFFFF;text-align:center;font-family:'Noto Sans KR',sans-serif;font-size:17px;font-weight:700;letter-spacing:-0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">자연스러운 청담 무드, 단 한 번의 변화</div>
       </div>
       <div style="font-size:11.5px;font-weight:800;color:#7A7269;margin-bottom:6px;">🖼️ 배경 프레임</div>
       <div class="mode-grid" id="frameGrid" style="grid-template-columns:repeat(4,1fr);margin-bottom:4px;">
@@ -645,6 +662,7 @@ let currentMode = "before_after";
 let currentMood = "champagne";
 let currentService = "눈썹";
 let currentFont = "'Noto Sans KR', sans-serif";
+let fontSizeScale = 1.0;
 let currentFrame = "trendy";
 let images = { s1: null, s2: null, s3: null, s4: null, s5: null, s6: null };
 let latestBlobUrl = null;
@@ -892,13 +910,52 @@ document.querySelectorAll("#servicePills .pill").forEach(p => {
     currentService = p.dataset.svc;
   });
 });
+function updateFontPreview() {
+  const prev = document.getElementById("fontLivePreview");
+  const valEl = document.getElementById("fontSizeVal");
+  if (valEl) valEl.textContent = Math.round(fontSizeScale * 100) + "%";
+  if (!prev) return;
+  const custom = (document.getElementById("customText")?.value || "").trim();
+  const isScript = currentFont.includes("Nanum Pen") || currentFont.includes("Nanum Brush") || currentFont.includes("Great Vibes");
+  prev.textContent = custom || (currentFont.includes("Great Vibes") ? "Private Beauty Atelier · 청담 무드" : "자연스러운 청담 무드, 단 한 번의 변화");
+  prev.style.fontFamily = currentFont;
+  prev.style.fontSize = Math.round((isScript ? 21 : 17) * fontSizeScale) + "px";
+}
 document.querySelectorAll("#fontPills .pill").forEach(p => {
   p.addEventListener("click", () => {
     document.querySelectorAll("#fontPills .pill").forEach(b => b.classList.remove("active"));
     p.classList.add("active");
     currentFont = p.dataset.font;
+    updateFontPreview();
   });
 });
+const fontSizeRangeEl = document.getElementById("fontSizeRange");
+if (fontSizeRangeEl) {
+  fontSizeRangeEl.addEventListener("input", () => {
+    fontSizeScale = Number(fontSizeRangeEl.value) / 100;
+    document.querySelectorAll(".font-sz-preset").forEach(b => {
+      const match = Math.abs(Number(b.dataset.scale) - fontSizeScale) < 0.03;
+      b.style.background = match ? "#B88B58" : "#fff";
+      b.style.color = match ? "#fff" : "#57534E";
+      b.style.borderColor = match ? "#B88B58" : "#DFD5C7";
+    });
+    updateFontPreview();
+  });
+}
+document.querySelectorAll(".font-sz-preset").forEach(btn => {
+  btn.addEventListener("click", () => {
+    fontSizeScale = Number(btn.dataset.scale);
+    if (fontSizeRangeEl) fontSizeRangeEl.value = Math.round(fontSizeScale * 100);
+    document.querySelectorAll(".font-sz-preset").forEach(b => {
+      const match = b === btn;
+      b.style.background = match ? "#B88B58" : "#fff";
+      b.style.color = match ? "#fff" : "#57534E";
+      b.style.borderColor = match ? "#B88B58" : "#DFD5C7";
+    });
+    updateFontPreview();
+  });
+});
+document.getElementById("customText")?.addEventListener("input", updateFontPreview);
 document.querySelectorAll("#frameGrid .mode-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll("#frameGrid .mode-btn").forEach(b => b.classList.remove("active"));
@@ -1440,7 +1497,11 @@ async function renderReels() {
         ctx.fillStyle = d === activeIdx ? mood.accent : "rgba(255,255,255,0.38)";
         ctx.fill();
       }
-      const fSize = currentFont.includes("Nanum Pen") ? 72 : (currentFont.includes("Black Han") ? 56 : 48);
+      const baseSize = (currentFont.includes("Nanum Pen") || currentFont.includes("Nanum Brush")) ? 70
+        : (currentFont.includes("Great Vibes") ? 58
+        : (currentFont.includes("Black Han") ? 56 : 48));
+      const fSize = Math.round(baseSize * fontSizeScale);
+      const lineGap = Math.round(fSize * 1.36);
       ctx.font = `700 ${fSize}px ${currentFont}`;
       ctx.fillStyle = "#FFFFFF";
       const words = hookLine.split(" ");
@@ -1451,7 +1512,7 @@ async function renderReels() {
       }
       ctx.shadowColor = "rgba(0,0,0,0.5)"; ctx.shadowBlur = 16;
       ctx.fillText(line1, W / 2, H - 336);
-      if (line2) ctx.fillText(line2, W / 2, H - 270);
+      if (line2) ctx.fillText(line2, W / 2, H - 336 + lineGap);
       ctx.font = "400 29px 'Pretendard', 'Apple SD Gothic Neo', sans-serif";
       ctx.fillStyle = mood.accent;
       ctx.fillText(info.sub, W / 2, H - 202);
