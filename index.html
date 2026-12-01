@@ -73,6 +73,36 @@
     font-size: 12px; font-weight: 800; padding: 5px 11px; border-radius: 999px; cursor: pointer;
   }
 
+  .home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+  .home-tile {
+    background: #fff; border: 1.5px solid var(--line); border-radius: 22px;
+    padding: 20px 14px; text-align: center; cursor: pointer;
+    box-shadow: 0 8px 22px rgba(25,22,20,0.04); transition: transform 0.12s, border-color 0.15s;
+  }
+  .home-tile:active { transform: scale(0.97); }
+  .home-tile:hover { border-color: var(--gold-dark); }
+  .tile-ico {
+    width: 56px; height: 56px; border-radius: 18px; margin: 0 auto 10px;
+    display: flex; align-items: center; justify-content: center; font-size: 28px;
+    background: linear-gradient(135deg, #FAF5EE 0%, #EFE4D4 100%);
+    border: 1px solid rgba(200,161,115,0.35);
+  }
+  .tile-title { font-size: 15.5px; font-weight: 900; color: var(--ink); letter-spacing: -0.02em; }
+  .tile-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+  .tile-pt {
+    display: inline-block; margin-top: 8px; font-size: 11px; font-weight: 800;
+    background: var(--soft); color: var(--gold-dark); padding: 3px 9px; border-radius: 999px;
+  }
+  .back-bar {
+    display: none; align-items: center; justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .back-btn {
+    border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+    font-size: 13px; font-weight: 800; padding: 7px 13px; border-radius: 999px; cursor: pointer;
+  }
+  .cur-tool-badge { font-size: 13.5px; font-weight: 900; color: var(--gold-dark); }
+
   .mode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 13px; }
   .mode-btn {
     border: 1.5px solid var(--line); background: #fff; border-radius: 14px;
@@ -211,7 +241,44 @@
     <button type="button" id="openChargeBtn" style="border:none;background:#C8A173;color:#161311;font-weight:900;padding:6px 12px;border-radius:999px;font-size:12px;cursor:pointer;">+ 포인트 충전</button>
   </div>
 
-  <!-- PLATFORM TABS (SNS헬퍼 스타일 3대 플랫폼 선택) -->
+  <!-- HOME LAUNCHER VIEW (익숙한 2x2 대형 아이콘 진입 화면) -->
+  <div id="homeView">
+    <div class="home-grid">
+      <div class="home-tile" onclick="openTool('insta')">
+        <div class="tile-ico">📸</div>
+        <div class="tile-title">인스타 릴스</div>
+        <div class="tile-sub">사진 2~3장 → 10초 릴스</div>
+        <span class="tile-pt">500P · 캡션 포함</span>
+      </div>
+      <div class="home-tile" onclick="openTool('youtube')">
+        <div class="tile-ico">▶️</div>
+        <div class="tile-title">유튜브 쇼츠</div>
+        <div class="tile-sub">쇼츠 + 제목·태그 자동</div>
+        <span class="tile-pt">500P · 풀세트</span>
+      </div>
+      <div class="home-tile" onclick="openTool('blog')">
+        <div class="tile-ico">📝</div>
+        <div class="tile-title">블로그 자동화</div>
+        <div class="tile-sub">네이버 상위노출 글 완성</div>
+        <span class="tile-pt">300P · SEO 완성</span>
+      </div>
+      <div class="home-tile" onclick="location.href='gallery.html'">
+        <div class="tile-ico">✨</div>
+        <div class="tile-title">5대 무드 비교</div>
+        <div class="tile-sub">청담·파리·스위스 미리보기</div>
+        <span class="tile-pt">무료 미리보기</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- WORKSPACE VIEW (아이콘 클릭 후 진입) -->
+  <div id="workView" style="display:none;">
+  <div class="back-bar" id="backBar" style="display:flex;">
+    <button type="button" class="back-btn" onclick="goHome()">← 홈 메뉴로</button>
+    <span class="cur-tool-badge" id="curToolBadge">📸 인스타 릴스</span>
+  </div>
+
+  <!-- PLATFORM TABS (내부 빠른 전환용) -->
   <div class="mode-grid" id="platformGrid" style="margin-bottom:13px;">
     <button type="button" class="mode-btn active" data-plat="insta">
       <span class="m-top">📸 인스타</span>
@@ -223,7 +290,7 @@
     </button>
     <button type="button" class="mode-btn" data-plat="blog">
       <span class="m-top">📝 블로그</span>
-      <span class="m-sub">SEO글+사진 · 300P</span>
+      <span class="m-sub">SEO글 · 300P</span>
     </button>
   </div>
 
@@ -324,6 +391,7 @@
     </div>
     <textarea class="text-out" id="textOut" readonly></textarea>
   </div>
+  </div><!-- /workView -->
 </div>
 
 <canvas id="renderCanvas" width="1080" height="1920" style="display:none;"></canvas>
@@ -583,12 +651,27 @@ document.getElementById("sampleBtn").addEventListener("click", () => {
   setTimeout(() => { buildUploadGrid(); showToast("샘플 사진 세팅 완료! 만들기 버튼 눌러보세요"); }, 120);
 });
 
+const PLAT_LABELS = { insta: "📸 인스타 릴스 제작", youtube: "▶️ 유튜브 쇼츠 제작", blog: "📝 네이버 블로그 자동화" };
+function openTool(plat) {
+  currentPlatform = plat;
+  document.getElementById("homeView").style.display = "none";
+  document.getElementById("workView").style.display = "block";
+  document.getElementById("curToolBadge").textContent = PLAT_LABELS[plat];
+  document.querySelectorAll("#platformGrid .mode-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.plat === plat);
+  });
+  document.getElementById("renderBtn").textContent = PLAT_BTN[plat];
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function goHome() {
+  document.getElementById("workView").style.display = "none";
+  document.getElementById("homeView").style.display = "block";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
 document.querySelectorAll("#platformGrid .mode-btn").forEach(btn => {
   btn.addEventListener("click", () => {
-    document.querySelectorAll("#platformGrid .mode-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    currentPlatform = btn.dataset.plat;
-    document.getElementById("renderBtn").textContent = PLAT_BTN[currentPlatform];
+    openTool(btn.dataset.plat);
   });
 });
 document.getElementById("openChargeBtn").addEventListener("click", () => {
