@@ -599,8 +599,8 @@
         <button type="button" class="pill" data-svc="피부">피부관리</button>
       </div>
       <div class="grid-2" style="margin-bottom:9px;">
-        <input class="inp" id="shopRegion" placeholder="지역 (예: 성수 / 송도)" />
-        <input class="inp" id="shopName" placeholder="샵 이름 (예: ○○스튜디오)" />
+        <input class="inp" id="shopRegion" placeholder="지역 입력 (비워두면 미노출)" value="" autocomplete="off" />
+        <input class="inp" id="shopName" placeholder="샵 이름 입력 (비워두면 미노출)" value="" autocomplete="off" />
       </div>
       <div class="slider-box">
         <div style="font-size:11.8px;font-weight:900;margin-bottom:7px;">🎵 BGM (내 MP3/M4A 음원 직접 업로드 가능)</div>
@@ -1380,6 +1380,12 @@ function drawDarkMotionCard(ctx, W, H, seg, localT, totalSegs, region, shop) {
   drawRoundedRect(ctx, cx+cw*0.07, cy+ch*0.79, Math.max(12, cw*0.86*Math.min(1, localT/Math.max(0.5, seg.dur))), ch*0.055, 10); ctx.fillStyle = "#D4FF3F"; ctx.fill();
 }
 
+function sanitizeBrand(s) {
+  return (s || "").replace(/검단|오르제이|orrj|청담/gi, "").trim();
+}
+function getCleanRegion() { return sanitizeBrand(document.getElementById("shopRegion")?.value || ""); }
+function getCleanShop()   { return sanitizeBrand(document.getElementById("shopName")?.value || ""); }
+
 function drawBrandWatermark(ctx, W, H, region, shop, alpha = 1) {
   if (!wmEnabled) return;
   const effA = Math.max(0.12, Math.min(1, alpha * (wmPosition === "center" ? Math.min(wmOpacity, 0.4) : wmOpacity)));
@@ -1394,7 +1400,8 @@ function drawBrandWatermark(ctx, W, H, region, shop, alpha = 1) {
     const y = hasCustomPos ? (dragPos.logo.y*H - dh/2) : (wmPosition==="tr"?130*s:wmPosition==="center"?(H-dh)/2:(H-210*s-dh));
     ctx.drawImage(brandLogoImg, x, y, dw, dh);
   } else {
-    const label = [region, shop].filter(Boolean).join(" · ") || "GPNAI STUDIO";
+    const label = [sanitizeBrand(region), sanitizeBrand(shop)].filter(Boolean).join(" · ");
+    if (!label) { ctx.restore(); return; }
     ctx.font = `800 ${Math.round(25*s*wmScale)}px 'Noto Sans KR', sans-serif`;
     ctx.fillStyle = "rgba(255,255,255,0.92)"; ctx.shadowColor = "rgba(0,0,0,0.45)"; ctx.shadowBlur = 10*s;
     const pad = 56*s;
@@ -1410,8 +1417,8 @@ function drawBrandWatermark(ctx, W, H, region, shop, alpha = 1) {
 function drawFrameAt(ctx, W, H, t, spec, retouchedMap = null) {
   const s = W / 1080;
   const lut = LUTS[currentLut] || LUTS.raw_clean;
-  const region = (document.getElementById("shopRegion")?.value || "").trim();
-  const shop   = (document.getElementById("shopName")?.value || "").trim();
+  const region = getCleanRegion();
+  const shop   = getCleanShop();
   const customMain = (document.getElementById("customText")?.value || "").trim();
   const grainPct = Number(document.getElementById("grainRange")?.value || 15);
 
@@ -1709,21 +1716,25 @@ function buildStoryCard(el1, el2, region, shop, hookLine) {
   return c.toDataURL("image/jpeg", 0.93);
 }
 function buildCopyTexts() {
-  const region = (document.getElementById("shopRegion").value || "성수").trim();
-  const shop = (document.getElementById("shopName").value || "뷰티스튜디오").trim();
+  const region = getCleanRegion();
+  const shop = getCleanShop();
+  const brandLine = [region, shop].filter(Boolean).join(" ");
+  const shopLabel = shop || "저희 샵";
   const info = COPY_DB[currentService] || COPY_DB["눈썹"];
   const cleanHook = (document.getElementById("customText").value.trim() || info.hook).replace(/[\[\]]/g, "");
-  latestInstaText = `✨ ${cleanHook}\n\n[${region} ${shop} · ${currentService} 리얼 브이로그]\n${info.sub}\n\n✔ 1:1 골격·피부톤 맞춤 분석\n✔ 탈각 후까지 계산한 자연스러운 결 디자인\n✔ 1인 단독 시술 · 일회용 멸균 원칙\n\n📌 이번 주 잔여 타임은 프로필 링크에서 10초 확인!\n\n#${region}${currentService} #${shop.replace(/\s+/g,"")} ${info.tags}`;
-  latestDmText = `안녕하세요! ${region} ${shop}입니다 😊\n문의 주신 '${currentService}' 1:1 맞춤 시술 안내드려요!\n\n✔ ${info.sub}\n✔ 이번 주 잔여 타임 소수 오픈 중\n\n1) 원하시는 날짜·시간대 :\n2) 기존 시술 잔흔 유무 :\n3) 성함 / 연락처 :`;
-  latestBlogText = `[제목] ${region} ${currentService} 리얼 브이로그 & 전후 후기 (${shop})\n\n[📸 사진 1: 대표 완성컷]\n안녕하세요, ${region} ${shop}입니다 :)\n오늘은 '${currentService}' 실제 시술 과정과 탈각 후 변화를 정리했습니다.\n\n■ 1. 시술 전 가장 많은 고민\n[📸 사진 2: 시술 전 원본]\n${shop}은 당일보다 2~4주 뒤 탈각 후 가장 자연스러운 톤까지 계산해 1:1 맞춤 설계합니다.\n\n■ 2. 1:1 맞춤 디테일\n[📸 사진 3: 시술 직후] / [📸 사진 4: 디테일]\n- ${info.sub}\n\n■ 3. 탈각 후 & 전후 비교\n[📸 사진 5: 탈각 후] / [📸 사진 6: 전후 비교]\n\n■ 4. 예약 안내\n100% 예약제 1인 프라이빗 시술 — 네이버 예약·톡톡 문의 주세요!\n\n#${region}${currentService} #${shop.replace(/\s+/g,"")} ${info.tags}`;
+  const regTag = region ? `#${region.replace(/\s+/g,"")}${currentService} ` : "";
+  const shpTag = shop ? `#${shop.replace(/\s+/g,"")} ` : "";
+  latestInstaText = `✨ ${cleanHook}\n\n[${brandLine ? brandLine + " · " : ""}${currentService} 리얼 브이로그]\n${info.sub}\n\n✔ 1:1 골격·피부톤 맞춤 분석\n✔ 탈각 후까지 계산한 자연스러운 결 디자인\n✔ 1인 단독 시술 · 일회용 멸균 원칙\n\n📌 이번 주 잔여 타임은 프로필 링크에서 10초 확인!\n\n${regTag}${shpTag}${info.tags}`;
+  latestDmText = `안녕하세요!${brandLine ? " " + brandLine + "입니다" : ""} 😊\n문의 주신 '${currentService}' 1:1 맞춤 시술 안내드려요!\n\n✔ ${info.sub}\n✔ 이번 주 잔여 타임 소수 오픈 중\n\n1) 원하시는 날짜·시간대 :\n2) 기존 시술 잔흔 유무 :\n3) 성함 / 연락처 :`;
+  latestBlogText = `[제목] ${region ? region + " " : ""}${currentService} 리얼 브이로그 & 전후 후기${shop ? " (" + shop + ")" : ""}\n\n[📸 사진 1: 대표 완성컷]\n안녕하세요${brandLine ? ", " + brandLine + "입니다" : ""} :)\n오늘은 '${currentService}' 실제 시술 과정과 탈각 후 변화를 정리했습니다.\n\n■ 1. 시술 전 가장 많은 고민\n[📸 사진 2: 시술 전 원본]\n${shopLabel}에서는 당일보다 2~4주 뒤 탈각 후 가장 자연스러운 톤까지 계산해 1:1 맞춤 설계합니다.\n\n■ 2. 1:1 맞춤 디테일\n[📸 사진 3: 시술 직후] / [📸 사진 4: 디테일]\n- ${info.sub}\n\n■ 3. 탈각 후 & 전후 비교\n[📸 사진 5: 탈각 후] / [📸 사진 6: 전후 비교]\n\n■ 4. 예약 안내\n100% 예약제 1인 프라이빗 시술 — 네이버 예약·톡톡 문의 주세요!\n\n${regTag}${shpTag}${info.tags}`;
 }
 
 async function renderOutput() {
   stopPreviewPlayback();
   const cost = studioMode === "blog" ? 300 : 500;
   if (getPoints() < cost) { document.getElementById("payModal").classList.add("show"); showToast(`포인트가 부족해요! (필요: ${cost}P)`); return; }
-  const region = (document.getElementById("shopRegion").value || "성수").trim();
-  const shop   = (document.getElementById("shopName").value || "뷰티스튜디오").trim();
+  const region = getCleanRegion();
+  const shop   = getCleanShop();
   const info   = COPY_DB[currentService] || COPY_DB["눈썹"];
   const hook   = (document.getElementById("customText").value.trim() || info.hook);
   buildCopyTexts();
@@ -1944,12 +1955,22 @@ document.getElementById("resetTrialBtn").addEventListener("click", () => { setPo
 (function initPersist() {
   const code = new URLSearchParams(location.search).get("code"); if (code) setTimeout(()=>redeemCode(code,true), 400);
   try {
+    // Hard-purge legacy saved shop profile & legacy pre-V4 logo so region & shop ALWAYS start 100% empty!
+    localStorage.removeItem("gpnai_shop_profile_v1");
+    if (!localStorage.getItem("gpnai_clean_v4_migrated")) {
+      localStorage.removeItem("gpnai_brand_logo_v1");
+      localStorage.setItem("gpnai_clean_v4_migrated", "1");
+    }
+    document.getElementById("shopRegion").value = "";
+    document.getElementById("shopName").value = "";
     const sl = localStorage.getItem("gpnai_brand_logo_v1"); if (sl) setBrandLogoFromDataUrl(sl, false);
-    const pr = JSON.parse(localStorage.getItem("gpnai_shop_profile_v1")||"{}");
-    if (pr.region) document.getElementById("shopRegion").value = pr.region;
-    if (pr.shop) document.getElementById("shopName").value = pr.shop;
   } catch (_) {}
-  const sp = () => { try { localStorage.setItem("gpnai_shop_profile_v1", JSON.stringify({ region:document.getElementById("shopRegion").value.trim(), shop:document.getElementById("shopName").value.trim() })); } catch(_){} renderLivePreviewFrame(); };
+  const sp = () => {
+    const rEl = document.getElementById("shopRegion"), sEl = document.getElementById("shopName");
+    if (rEl && /검단|오르제이|orrj|청담/i.test(rEl.value)) rEl.value = sanitizeBrand(rEl.value);
+    if (sEl && /검단|오르제이|orrj|청담/i.test(sEl.value)) sEl.value = sanitizeBrand(sEl.value);
+    renderLivePreviewFrame();
+  };
   document.getElementById("shopRegion").addEventListener("input", sp);
   document.getElementById("shopName").addEventListener("input", sp);
 })();
