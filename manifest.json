@@ -1,13 +1,13 @@
 {
-  "name": "지피나이 (GPNAI) — 인스타·유튜브·블로그 10초 자동화",
+  "name": "지피나이 (GPNAI) V3 — 뷰티 브이로그·모션릴스·블로그 올인원 스튜디오",
   "short_name": "지피나이",
-  "description": "GPT·제미나이 유료 결제 없이 사진 2~3장으로 10초 만에 청담 릴스·유튜브 쇼츠·네이버 블로그 자동 완성",
+  "description": "영상·사진 브이로그 릴스, 형광 하이라이트 모션 릴스, 2026 트렌디 시술 전후, 네이버 블로그 SEO 10초 완성",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#FAF7F2",
-  "theme_color": "#161311",
+  "background_color": "#F6F5F2",
+  "theme_color": "#111113",
   "icons": [
     {
       "src": "icon-192.png",
