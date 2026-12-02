@@ -404,8 +404,8 @@
     </div>
 
     <div class="input-row">
-      <input class="inp" id="shopRegion" placeholder="지역 (예: 강남 / 송도)" value="살롱 화보" />
-      <input class="inp" id="shopName" placeholder="샵 이름 (예: 라벨르브로우)" value="라벨르 브로우" />
+      <input class="inp" id="shopRegion" placeholder="지역 입력 (예: 강남 / 송도)" value="" />
+      <input class="inp" id="shopName" placeholder="우리 샵 이름 입력 (예: ○○뷰티)" value="" />
     </div>
     <input class="inp" id="customText" placeholder="✍️ 영상에 넣을 글씨 직접 입력 (비워두면 자동 추천 문구)" style="margin-top:8px;" />
 
@@ -1975,8 +1975,8 @@ document.querySelectorAll("#bgmGrid .bgm-btn").forEach(btn => {
   const shpEl = document.getElementById("shopName");
   try {
     const saved = JSON.parse(localStorage.getItem("gpnai_shop_profile_v1") || "{}");
-    if (saved.region && regEl) regEl.value = saved.region;
-    if (saved.shop && shpEl) shpEl.value = saved.shop;
+    if (saved.region && saved.region !== "살롱 화보" && regEl) regEl.value = saved.region;
+    if (saved.shop && !saved.shop.includes("라벨르") && shpEl) shpEl.value = saved.shop;
   } catch (_) {}
   const save = () => {
     try {

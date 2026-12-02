@@ -1,4 +1,4 @@
-const CACHE_NAME = "gpnai-v20261202-pro2";
+const CACHE_NAME = "gpnai-v20261202-pro3";
 const ASSETS = ["./", "./index.html", "./gallery.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./demo_before.jpg", "./demo_after.jpg"];
 
 self.addEventListener("install", (e) => {
