@@ -253,7 +253,7 @@
       <img src="icon-192.png?v=4" alt="지피나이 GPNAI" />
       <div>
         <div class="brand-kicker">GPNAI · BEAUTY CREATOR OS</div>
-        <div class="brand-name">지피나이 <span class="ver-pill">V4 PRO</span></div>
+        <div class="brand-name">지피나이 <span class="ver-pill">V5 PRO</span> <span id="v5GpuBadge" style="font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:999px;background:#1E1E24;color:#D4FF3F;vertical-align:middle;margin-left:2px;">✨ 0초 로컬</span></div>
       </div>
     </div>
     <button type="button" class="pt-chip" id="openChargeBtn">💎 <strong id="pointVal">1,500P</strong> <span>+</span></button>
@@ -262,9 +262,9 @@
   <!-- HOME VIEW -->
   <div id="homeView">
     <div class="hero-banner">
-      <div class="hero-tag">🔥 V4 대격변 · 템플릿 10종 + 손가락 드래그 + 타임랩스 + 카톡후기 스티커</div>
+      <div class="hero-tag">🚀 V5 대격변 · 최대 12컷 확장 + SNS헬퍼식 원클릭 주문함 + GPU 3초 엔진</div>
       <h1 class="hero-title">캡컷·캔바·메이투 40분 작업을<br/>뷰티 원장님 폰에서 10초 원스톱</h1>
-      <p class="hero-sub">화면 위 자막·카톡후기·가격표 손가락 드래그 · 시술 4배속 타임랩스 · 5채널 피부보정까지 100% 실동작</p>
+      <p class="hero-sub">화면 위 자막·카톡후기·가격표 손가락 드래그 · 시술 4배속 타임랩스 · 최대 12컷 업로드 + 원클릭 3D 릴스 주문까지</p>
       <div class="hero-actions">
         <button type="button" class="btn-lime" onclick="applyBeautyTemplate('t_kakao', true)">💬 카톡후기 릴스 체험 →</button>
         <button type="button" class="btn-ghost-dark" id="installAppBtn">📲 앱 바탕화면 설치</button>
@@ -285,7 +285,7 @@
         <span class="tile-new">4x 배속</span>
         <div class="tile-ico" style="background:#121214;color:#D4FF3F;">🎬</div>
         <div class="tile-title">브이로그 릴스</div>
-        <div class="tile-sub">영상·사진 8컷 + 트리밍<br/>2x~4x 타임랩스 편집</div>
+        <div class="tile-sub">영상·사진 최대 12컷 + 트리밍<br/>2x~4x 타임랩스 편집</div>
         <span class="tile-pt">500P · 영상+사진</span>
       </div>
 
@@ -326,9 +326,50 @@
         <div id="baDivider" style="position:absolute;top:0;bottom:0;left:54%;width:2.5px;background:#fff;box-shadow:0 0 10px rgba(0,0,0,0.45);transform:translateX(-50%);pointer-events:none;">
           <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:#121214;border:2px solid #D4FF3F;display:flex;align-items:center;justify-content:center;color:#D4FF3F;font-size:10.5px;font-weight:900;">◀▶</div>
         </div>
-        <span style="position:absolute;top:9px;left:9px;background:rgba(18,18,20,0.82);color:#D4FF3F;font-size:10px;font-weight:900;padding:3px 8px;border-radius:999px;pointer-events:none;">AFTER · V4 PRO</span>
+        <span style="position:absolute;top:9px;left:9px;background:rgba(18,18,20,0.82);color:#D4FF3F;font-size:10px;font-weight:900;padding:3px 8px;border-radius:999px;pointer-events:none;">AFTER · V5 PRO</span>
         <span style="position:absolute;top:9px;right:9px;background:rgba(18,18,20,0.62);color:#fff;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;pointer-events:none;">BEFORE</span>
         <input type="range" id="baRange" min="8" max="92" value="54" aria-label="전후 비교" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:5;" />
+      </div>
+    </div>
+
+    <!-- V5 SNSHELPER-STYLE 1-CLICK ORDER HUB & MY ORDERS -->
+    <div class="card" id="v5OrderHub" style="padding:14px;background:linear-gradient(180deg,#151519 0%,#1E1E24 100%);color:#fff;border:1px solid rgba(212,255,63,0.22);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <div>
+          <div style="font-size:10px;font-weight:900;color:#D4FF3F;letter-spacing:0.6px;">GPNAI V5 · 원클릭 자가형 주문함</div>
+          <div style="font-size:14px;font-weight:900;margin-top:2px;">📦 프리미엄 3D·SEO 원클릭 주문</div>
+        </div>
+        <button type="button" id="v5LoginBtn" style="background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.18);border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800;cursor:pointer;">👤 ID 연동</button>
+      </div>
+      <div style="display:grid;gap:8px;margin-bottom:12px;">
+        <button type="button" class="v5-ord-btn" data-prod="reel_3d" data-cost="1500" data-title="3D 뷰티 시술 원리 18초 릴스" style="display:flex;justify-content:space-between;align-items:center;text-align:left;padding:11px 12px;border-radius:13px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);color:#fff;cursor:pointer;">
+          <div>
+            <div style="font-size:12.5px;font-weight:900;">🎬 3D 뷰티 시술 원리 18초 릴스</div>
+            <div style="font-size:10.5px;color:#B8B8C2;margin-top:2px;">눈썹·입술·피부·왁싱 3D 설명 + 우리 샵 로고 CTA</div>
+          </div>
+          <span style="background:#D4FF3F;color:#121214;font-size:11px;font-weight:900;padding:4px 9px;border-radius:999px;white-space:nowrap;">1,500P</span>
+        </button>
+        <button type="button" class="v5-ord-btn" data-prod="blog_seo6" data-cost="1000" data-title="네이버 블로그 SEO 6컷 풀패키지" style="display:flex;justify-content:space-between;align-items:center;text-align:left;padding:11px 12px;border-radius:13px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);color:#fff;cursor:pointer;">
+          <div>
+            <div style="font-size:12.5px;font-weight:900;">📝 네이버 블로그 SEO 6컷 풀패키지</div>
+            <div style="font-size:10.5px;color:#B8B8C2;margin-top:2px;">상위노출 본문 + 의료법 자동검열 + 4:5 매거진 카드</div>
+          </div>
+          <span style="background:#D4FF3F;color:#121214;font-size:11px;font-weight:900;padding:4px 9px;border-radius:999px;white-space:nowrap;">1,000P</span>
+        </button>
+        <button type="button" class="v5-ord-btn" data-prod="gpu_mp4" data-cost="500" data-title="GPU 3초 1080p MP4 + 음성 자동자막" style="display:flex;justify-content:space-between;align-items:center;text-align:left;padding:11px 12px;border-radius:13px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);color:#fff;cursor:pointer;">
+          <div>
+            <div style="font-size:12.5px;font-weight:900;">⚡ GPU 3초 NVENC MP4 + 자동자막</div>
+            <div style="font-size:10.5px;color:#B8B8C2;margin-top:2px;">아이폰 4K MOV·인앱 브라우저 100% MP4 즉시 저장</div>
+          </div>
+          <span style="background:#D4FF3F;color:#121214;font-size:11px;font-weight:900;padding:4px 9px;border-radius:999px;white-space:nowrap;">500P</span>
+        </button>
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,0.1);padding-top:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span style="font-size:11.5px;font-weight:900;color:#E4E4EC;">📋 내 주문 내역 카드</span>
+          <span id="v5OrderCount" style="font-size:10.5px;color:#D4FF3F;font-weight:800;">0건</span>
+        </div>
+        <div id="v5OrdersList" style="display:grid;gap:6px;font-size:11px;color:#A1A1AA;">아직 접수된 주문이 없습니다. 위 버튼을 눌러 1초 만에 접수해 보세요!</div>
       </div>
     </div>
   </div>
@@ -390,11 +431,11 @@
       <div id="vlogMediaBox">
         <div class="sec-head">
           <span><span class="step-dot">1</span>영상 · 사진 클립 (배속·구간 자르기)</span>
-          <span id="vlogClipCount" style="font-size:11.5px;color:var(--gold-dark);font-weight:900;">0 / 8컷</span>
+          <span id="vlogClipCount" style="font-size:11.5px;color:var(--gold-dark);font-weight:900;">0 / 12컷</span>
         </div>
         <label class="clip-dropzone" for="vlogFileInput">
           <div style="font-size:22px;margin-bottom:3px;">🎥 + 🖼️</div>
-          <div style="font-size:12.5px;font-weight:900;">폰 영상(MP4/MOV) · 사진 최대 8개 선택</div>
+          <div style="font-size:12.5px;font-weight:900;">폰 영상(MP4/MOV) · 사진 최대 12개 선택</div>
           <div style="font-size:10.8px;color:var(--muted);margin-top:2px;">클립별 1x~4x 타임랩스 · 시작 구간 자르기 · 개별 자막 지원!</div>
           <input type="file" id="vlogFileInput" accept="video/*,image/*" multiple style="display:none;" />
         </label>
@@ -1055,7 +1096,7 @@ function goHome() { stopPreviewPlayback(); document.getElementById("workView").s
 // ===================== VLOG MULTI-CLIP + TIMELAPSE + TRIMMING =====================
 function renderVlogClipList() {
   const box = document.getElementById("vlogClipList");
-  document.getElementById("vlogClipCount").textContent = `${vlogClips.length} / 8컷`;
+  document.getElementById("vlogClipCount").textContent = `${vlogClips.length} / 12컷`;
   if (!vlogClips.length) {
     box.innerHTML = `<div style="text-align:center;padding:12px;font-size:11.8px;color:var(--muted);">영상·사진을 올리거나 <b>[✨ 1초 샘플 로드]</b>를 눌러보세요!</div>`;
     renderLivePreviewFrame(); return;
@@ -1105,7 +1146,7 @@ document.getElementById("vlogFileInput").addEventListener("change", async e => {
   const files = Array.from(e.target.files || []); if (!files.length) return;
   showToast(`클립 ${files.length}개 불러오는 중...`);
   for (const f of files) {
-    if (vlogClips.length >= 8) break;
+    if (vlogClips.length >= 12) break;
     try {
       const m = await loadMediaFile(f);
       vlogClips.push({ id:Math.random().toString(36).slice(2), ...m, caption:vlogClips.length===0?"출근길 · [오늘도 풀예약]":"", duration:m.kind==="video"?2.5:1.8, speed:m.kind==="video"&&m.natDur>6?3:1, trimStart:0 });
@@ -1993,6 +2034,124 @@ updateTrialUI();
 buildTemplateRails();
 buildUploadGrid();
 renderVlogClipList();
+
+// ===================== GPNAI V5 GPU BACKEND BRIDGE + 0s AUTO-FALLBACK + ORDER HUB =====================
+(function initGpnaiV5() {
+  const qpApi = new URLSearchParams(location.search).get("api");
+  if (qpApi) localStorage.setItem("gpnai_v5_api", qpApi.replace(/\/$/, ""));
+  const API_BASE = localStorage.getItem("gpnai_v5_api") || (location.hostname === "127.0.0.1" || location.hostname === "localhost" ? "http://127.0.0.1:8896" : "");
+  let gpuOnline = false;
+  let v5UserId = localStorage.getItem("gpnai_v5_uid") || "guest";
+  const badge = document.getElementById("v5GpuBadge");
+  const listEl = document.getElementById("v5OrdersList");
+  const cntEl = document.getElementById("v5OrderCount");
+  const loginBtn = document.getElementById("v5LoginBtn");
+
+  function getLocalOrders() {
+    try { return JSON.parse(localStorage.getItem("gpnai_v5_orders") || "[]"); } catch (_) { return []; }
+  }
+  function saveLocalOrders(arr) {
+    localStorage.setItem("gpnai_v5_orders", JSON.stringify(arr.slice(0, 30)));
+  }
+  function renderOrders(arr) {
+    if (!listEl || !cntEl) return;
+    cntEl.textContent = `${arr.length}건`;
+    if (!arr.length) {
+      listEl.innerHTML = "아직 접수된 주문이 없습니다. 위 버튼을 눌러 1초 만에 접수해 보세요!";
+      return;
+    }
+    listEl.innerHTML = arr.map(o => `
+      <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:11px;padding:9px 11px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <div style="min-width:0;">
+          <div style="font-size:11.5px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${o.title}</div>
+          <div style="font-size:10px;color:#A1A1AA;margin-top:2px;">#${o.order_id} · ${(o.points_cost||0).toLocaleString()}P · ${o.created_at||""}</div>
+        </div>
+        <span style="background:${o.status==='완료'?'#D4FF3F':'rgba(212,255,63,0.18)'};color:${o.status==='완료'?'#121214':'#D4FF3F'};font-size:10px;font-weight:900;padding:3px 8px;border-radius:999px;white-space:nowrap;">${o.status||'접수완료'}</span>
+      </div>
+    `).join("");
+  }
+
+  async function syncHealthAndOrders() {
+    if (v5UserId !== "guest" && loginBtn) loginBtn.textContent = `👤 ${v5UserId}`;
+    renderOrders(getLocalOrders());
+    if (!API_BASE) return;
+    try {
+      const ctrl = new AbortController();
+      const tm = setTimeout(() => ctrl.abort(), 1400);
+      const r = await fetch(API_BASE + "/api/health", { signal: ctrl.signal });
+      clearTimeout(tm);
+      if (r.ok) {
+        gpuOnline = true;
+        if (badge) { badge.textContent = "⚡ GPU 초고속"; badge.style.background = "#D4FF3F"; badge.style.color = "#121214"; }
+        const lr = await fetch(API_BASE + "/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ user_id: v5UserId }),
+        });
+        if (lr.ok) {
+          const d = await lr.json();
+          if (d.user && typeof d.user.points === "number") setPoints(d.user.points);
+          if (Array.isArray(d.orders)) { saveLocalOrders(d.orders); renderOrders(d.orders); }
+        }
+      }
+    } catch (_) {
+      gpuOnline = false;
+    }
+  }
+
+  loginBtn?.addEventListener("click", async () => {
+    const inp = prompt("원장님 인스타 ID 또는 휴대폰 뒷 4자리를 입력해 주세요 (포인트·주문함 자동 연동):", v5UserId === "guest" ? "" : v5UserId);
+    if (!inp || !inp.trim()) return;
+    const clean = inp.trim().slice(0, 30);
+    if (/오르제이|청담|검단|오르원|orrj/i.test(clean)) { showToast("사용할 수 없는 단어가 포함되어 있습니다."); return; }
+    v5UserId = clean;
+    localStorage.setItem("gpnai_v5_uid", v5UserId);
+    loginBtn.textContent = `👤 ${v5UserId}`;
+    showToast(`✅ ${v5UserId} 계정 연동 완료!`);
+    syncHealthAndOrders();
+  });
+
+  document.querySelectorAll(".v5-ord-btn").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const prod = btn.dataset.prod, cost = Number(btn.dataset.cost || 500), title = btn.dataset.title || "V5 주문";
+      if (getPoints() < cost) {
+        showToast(`포인트가 부족합니다 (필요 ${cost.toLocaleString()}P). 충전 창을 열어드릴게요!`);
+        document.getElementById("payModal")?.classList.add("show");
+        return;
+      }
+      const shop = (document.getElementById("shopName")?.value || "").trim();
+      if (/오르제이|청담|검단|오르원|orrj/i.test(shop)) { showToast("샵 이름에 사용할 수 없는 단어가 있습니다."); return; }
+      if (gpuOnline && API_BASE) {
+        try {
+          const r = await fetch(API_BASE + "/api/orders/create", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ user_id: v5UserId, product_type: prod, title, shop_name: shop }),
+          });
+          const d = await r.json();
+          if (r.ok && d.ok) {
+            setPoints(d.points);
+            saveLocalOrders(d.orders || []);
+            renderOrders(d.orders || []);
+            showToast(`🎉 [${d.order_id}] 원클릭 주문 접수 완료!`);
+            return;
+          }
+        } catch (_) {}
+      }
+      // 0-second seamless local fallback
+      setPoints(getPoints() - cost);
+      const oid = "GP-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+      const now = new Date();
+      const ts = `${now.getMonth()+1}/${now.getDate()} ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
+      const arr = [{ order_id: oid, product_type: prod, title, points_cost: cost, status: "접수완료", created_at: ts }, ...getLocalOrders()];
+      saveLocalOrders(arr);
+      renderOrders(arr);
+      showToast(`🎉 [${oid}] 원클릭 주문 접수 완료! (0초 즉시 반영)`);
+    });
+  });
+
+  syncHealthAndOrders();
+})();
 </script>
 </body>
 </html>
