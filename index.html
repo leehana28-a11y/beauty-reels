@@ -271,6 +271,47 @@
       </div>
     </div>
 
+    <!-- V5 KILLER FEATURE: 3D SKIN ANATOMY + MY SHOP BEFORE/AFTER WIPE (RTX 3080 3s) -->
+    <div class="card" id="v5Killer3dCard" style="padding:15px;background:linear-gradient(135deg,#121216 0%,#1E1D28 60%,#162417 100%);color:#fff;border:1.5px solid rgba(212,255,63,0.45);margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span style="background:#D4FF3F;color:#121214;font-size:10px;font-weight:900;padding:3px 9px;border-radius:999px;">🔥 NEW · RTX 3080 3초 완성</span>
+        <span style="font-size:10.5px;color:#D4FF3F;font-weight:800;">500P · 1080p MP4 직결</span>
+      </div>
+      <div style="font-size:16px;font-weight:900;line-height:1.3;">3D 피부해부 + 내 샵 전후사진 와이프 릴스</div>
+      <div style="font-size:11.5px;color:#C8C8D4;margin-top:4px;line-height:1.45;">0~5초 시선강탈 3D 시술 원리 → 5~12초 내 샵 전후 매끈 와이프 → 12~15초 예약 CTA까지 3초 완성!</div>
+      <div style="display:grid;gap:7px;margin-top:11px;">
+        <select id="k3dPreset" style="width:100%;padding:9px 11px;border-radius:11px;background:#24242E;color:#fff;border:1px solid rgba(255,255,255,0.16);font-size:12px;font-weight:800;">
+          <option value="brow">✨ 반영구 · 눈썹 잔흔 3D 해부</option>
+          <option value="lash">✨ 속눈썹 펌 · 끊김 방지 3D</option>
+          <option value="nail">✨ 네일 · 젤손톱 3층 복구 3D</option>
+          <option value="skin">✨ 피부관리 · 각질·장벽 케어 3D</option>
+          <option value="hair">✨ 헤어 · 탈색 큐티클 복구 3D</option>
+          <option value="scalp">✨ 두피 · 모공 탈모케어 3D</option>
+          <option value="foot">✨ 문제성발 · 뒤꿈치 각질 3D</option>
+          <option value="lip">✨ 입술 · 립 각질·톤 케어 3D</option>
+          <option value="ulthera">✨ 리프팅 · SMAS 근막 3D</option>
+          <option value="thermage">✨ 탄력 · 65도 콜라겐 3D</option>
+        </select>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+          <label style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 6px;border-radius:11px;background:rgba(255,255,255,0.06);border:1px dashed rgba(212,255,63,0.45);cursor:pointer;font-size:11px;font-weight:800;">
+            <span id="k3dBefLbl">📷 BEFORE 사진</span>
+            <input type="file" id="k3dBefore" accept="image/*" style="display:none;" />
+          </label>
+          <label style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 6px;border-radius:11px;background:rgba(255,255,255,0.06);border:1px dashed rgba(212,255,63,0.45);cursor:pointer;font-size:11px;font-weight:800;">
+            <span id="k3dAftLbl">✨ AFTER 사진</span>
+            <input type="file" id="k3dAfter" accept="image/*" style="display:none;" />
+          </label>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+          <input id="k3dRegion" placeholder="지역 (예: 강남·성수)" style="padding:8px 10px;border-radius:10px;background:#24242E;color:#fff;border:1px solid rgba(255,255,255,0.14);font-size:11.5px;" />
+          <input id="k3dShop" placeholder="매장명 (예: 라뷰티)" style="padding:8px 10px;border-radius:10px;background:#24242E;color:#fff;border:1px solid rgba(255,255,255,0.14);font-size:11.5px;" />
+        </div>
+        <input id="k3dStrength" placeholder="시술 한 줄 강점 (예: 붉은 잔흔 없이 1시간 자연결 복구)" style="padding:8px 10px;border-radius:10px;background:#24242E;color:#fff;border:1px solid rgba(255,255,255,0.14);font-size:11.5px;" />
+        <button type="button" id="k3dRenderBtn" style="width:100%;padding:12px;border-radius:12px;background:#D4FF3F;color:#121214;font-size:13px;font-weight:900;border:none;cursor:pointer;">⚡ RTX 3080으로 15초 3D+전후 릴스 3초 완성</button>
+        <div id="k3dResultBox" style="display:none;padding:10px;border-radius:11px;background:rgba(212,255,63,0.12);border:1px solid rgba(212,255,63,0.4);font-size:11.5px;text-align:center;"></div>
+      </div>
+    </div>
+
     <!-- 2026 10-TEMPLATE QUICK RAIL ON HOME -->
     <div class="card" style="padding:13px;">
       <div class="sec-head" style="margin-bottom:8px;">
@@ -2039,7 +2080,8 @@ renderVlogClipList();
 (function initGpnaiV5() {
   const qpApi = new URLSearchParams(location.search).get("api");
   if (qpApi) localStorage.setItem("gpnai_v5_api", qpApi.replace(/\/$/, ""));
-  const API_BASE = localStorage.getItem("gpnai_v5_api") || (location.hostname === "127.0.0.1" || location.hostname === "localhost" ? "http://127.0.0.1:8896" : "");
+  const DEFAULT_CLOUD_API = "https://produced-were-glucose-kennedy.trycloudflare.com";
+  const API_BASE = localStorage.getItem("gpnai_v5_api") || DEFAULT_CLOUD_API;
   let gpuOnline = false;
   let v5UserId = localStorage.getItem("gpnai_v5_uid") || "guest";
   const badge = document.getElementById("v5GpuBadge");
@@ -2148,6 +2190,42 @@ renderVlogClipList();
       renderOrders(arr);
       showToast(`🎉 [${oid}] 원클릭 주문 접수 완료! (0초 즉시 반영)`);
     });
+  });
+
+  // Killer 3D + Before/After Wipe RTX 3080 Handler
+  const kBef = document.getElementById("k3dBefore"), kAft = document.getElementById("k3dAfter");
+  kBef?.addEventListener("change", () => { if (kBef.files[0]) document.getElementById("k3dBefLbl").textContent = "✅ " + kBef.files[0].name.slice(0, 12); });
+  kAft?.addEventListener("change", () => { if (kAft.files[0]) document.getElementById("k3dAftLbl").textContent = "✅ " + kAft.files[0].name.slice(0, 12); });
+  document.getElementById("k3dRenderBtn")?.addEventListener("click", async () => {
+    const btn = document.getElementById("k3dRenderBtn"), resBox = document.getElementById("k3dResultBox");
+    const bef = kBef?.files?.[0], aft = kAft?.files?.[0];
+    if (!bef || !aft) { showToast("BEFORE 사진 1장과 AFTER 사진 1장을 모두 선택해 주세요!"); return; }
+    const region = (document.getElementById("k3dRegion")?.value || "").trim();
+    const shop = (document.getElementById("k3dShop")?.value || "").trim();
+    const strength = (document.getElementById("k3dStrength")?.value || "").trim();
+    if (/오르제이|청담|검단|오르원|orrj/i.test(region + shop + strength)) { showToast("사용할 수 없는 단어가 포함되어 있습니다."); return; }
+    if (!gpuOnline) { showToast("현재 GPU 서버 점검 중입니다. 아래 V5 로컬 스튜디오를 이용해 주세요!"); return; }
+    btn.disabled = true; btn.textContent = "⚡ RTX 3080 3D+전후 합성 중 (약 3초)...";
+    resBox.style.display = "none";
+    try {
+      const fd = new FormData();
+      fd.append("user_id", v5UserId);
+      fd.append("preset_id", document.getElementById("k3dPreset")?.value || "brow");
+      fd.append("region", region); fd.append("shop_name", shop); fd.append("strength", strength);
+      fd.append("before_file", bef); fd.append("after_file", aft);
+      const r = await fetch(API_BASE + "/api/render-3d-before-after", { method: "POST", body: fd });
+      const d = await r.json();
+      if (!r.ok || !d.ok) { showToast(d.detail || "렌더 중 오류가 발생했습니다."); return; }
+      setPoints(d.points); saveLocalOrders(d.orders || []); renderOrders(d.orders || []);
+      const dlUrl = API_BASE + d.download_url;
+      resBox.innerHTML = `<div style="font-weight:900;color:#D4FF3F;margin-bottom:6px;">🎉 ${d.render_sec}초 만에 1080p 완성! (${d.size_mb}MB)</div><video src="${dlUrl}" controls playsinline style="width:100%;max-height:320px;border-radius:10px;background:#000;margin-bottom:8px;"></video><a href="${dlUrl}" download style="display:inline-block;background:#D4FF3F;color:#121214;font-weight:900;padding:8px 18px;border-radius:999px;text-decoration:none;">⬇️ 1080p MP4 바로 저장</a>`;
+      resBox.style.display = "block";
+      showToast(`🎉 [${d.order_id}] 3D+전후 릴스 완성!`);
+    } catch (e) {
+      showToast("네트워크 연결을 확인해 주세요.");
+    } finally {
+      btn.disabled = false; btn.textContent = "⚡ RTX 3080으로 15초 3D+전후 릴스 3초 완성";
+    }
   });
 
   syncHealthAndOrders();
