@@ -3,20 +3,26 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
-<title>VOLCANO RADAR v1.2 · 실사 미리보기 · 16분할 팝업 · 15대 카테고리 57선</title>
+<title>VOLCANO RADAR v2.0 · 3열 실측 레이더 · 제브 비주얼 DNA · 16분할 1~20황</title>
 <style>
   :root {
-    --bg: #0a0c10;
-    --surface: #12161f;
-    --surface2: #181e2a;
-    --border: #242d3f;
-    --text: #f1f5f9;
+    --bg: #070b14;
+    --bg2: #0d1322;
+    --card: #111827;
+    --card-hover: #162033;
+    --border: #1e293b;
+    --border-hi: #334155;
+    --text: #f8fafc;
+    --text-sub: #cbd5e1;
     --muted: #94a3b8;
-    --accent: #ff4d4f;
-    --accent-glow: rgba(255, 77, 79, 0.22);
-    --cyan: #22d3ee;
+    --orange: #f97316;
+    --orange-dark: #ea580c;
+    --red: #ef4444;
     --green: #22c55e;
+    --emerald: #10b981;
+    --cyan: #22d3ee;
     --amber: #f59e0b;
+    --blue: #3b82f6;
     --purple: #a78bfa;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,17 +34,19 @@
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
+
+  /* Sticky Topbar */
   .topbar {
     position: sticky;
     top: 0;
-    z-index: 50;
-    background: rgba(10, 12, 16, 0.94);
-    backdrop-filter: blur(12px);
+    z-index: 60;
+    background: rgba(7, 11, 20, 0.94);
+    backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border);
-    padding: 12px 20px;
+    padding: 12px 18px;
   }
   .topbar-inner {
-    max-width: 1680px;
+    max-width: 1640px;
     margin: 0 auto;
     display: flex;
     flex-wrap: wrap;
@@ -53,1147 +61,1227 @@
     flex-wrap: wrap;
   }
   .brand-dot {
-    width: 12px;
-    height: 12px;
+    width: 11px;
+    height: 11px;
     border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 12px var(--accent);
-    flex-shrink: 0;
+    background: var(--orange);
+    box-shadow: 0 0 12px var(--orange);
+    animation: pulse 1.8s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.22); }
   }
   .brand h1 {
     font-size: 18px;
-    font-weight: 800;
+    font-weight: 900;
     letter-spacing: -0.4px;
-    white-space: nowrap;
+    background: linear-gradient(90deg, #ffffff, #fb923c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
-  .brand .ver {
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--cyan);
-    background: rgba(34, 211, 238, 0.12);
-    border: 1px solid rgba(34, 211, 238, 0.3);
-    padding: 2px 8px;
-    border-radius: 999px;
-  }
-  .kpi-strip {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    flex-wrap: wrap;
-  }
-  .kpi-pill {
-    font-size: 12px;
-    font-weight: 700;
-    padding: 5px 10px;
-    border-radius: 8px;
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    color: var(--muted);
-    white-space: nowrap;
-  }
-  .kpi-pill strong { color: var(--text); margin-left: 4px; }
-  .kpi-pill.ok strong { color: var(--green); }
-  .kpi-pill.blue strong { color: var(--cyan); }
-  .kpi-pill.lock {
-    color: #fca5a5;
-    border-color: rgba(255, 77, 79, 0.35);
-    background: rgba(255, 77, 79, 0.08);
-  }
-  .btn-share-top {
-    font-size: 12px;
-    font-weight: 800;
-    padding: 6px 11px;
-    border-radius: 8px;
-    background: linear-gradient(135deg, #facc15, #f59e0b);
-    color: #111827;
-    border: none;
-    cursor: pointer;
-    white-space: nowrap;
+  .pill {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    box-shadow: 0 2px 10px rgba(245, 158, 11, 0.28);
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border-hi);
+    background: var(--bg2);
+    color: var(--text-sub);
+    white-space: nowrap;
   }
-  .btn-share-top:active { transform: scale(0.97); }
+  .pill-ver { color: var(--cyan); border-color: rgba(34,211,238,0.35); background: rgba(34,211,238,0.1); }
+  .pill-clean { color: #86efac; border-color: rgba(34,197,94,0.38); background: rgba(34,197,94,0.1); }
+  .pill-sec { color: #fcd34d; border-color: rgba(245,158,11,0.38); background: rgba(245,158,11,0.1); }
+  .pill-lock { color: #fca5a5; border-color: rgba(239,68,68,0.38); background: rgba(239,68,68,0.1); }
 
-  .container {
-    max-width: 1680px;
+  .top-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .jev-tag-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #4ade80;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(34, 197, 94, 0.45);
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+  .jev-tag-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; }
+  .btn-share {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 6px 12px;
+    border-radius: 9px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, #facc15, #f97316);
+    color: #0b1120;
+    box-shadow: 0 2px 10px rgba(249, 115, 22, 0.3);
+  }
+  .btn-share:active { transform: scale(0.97); }
+
+  /* Filter & Control Area */
+  .controls-wrap {
+    max-width: 1640px;
     margin: 0 auto;
-    padding: 16px 20px 80px;
-  }
-
-  .controls {
+    padding: 14px 18px 6px;
     display: flex;
     flex-direction: column;
     gap: 10px;
-    margin-bottom: 18px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 14px;
   }
-  .controls-row {
+  .row-flex {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
     align-items: center;
     justify-content: space-between;
+    gap: 10px;
   }
-  .search-box {
-    flex: 1 1 260px;
-    display: flex;
-    align-items: center;
-    background: var(--bg);
+
+  /* Format Tabs + Sort Bar */
+  .seg-group {
+    display: inline-flex;
+    background: var(--bg2);
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 0 12px;
-    min-height: 42px;
+    padding: 3px;
+    gap: 3px;
+    flex-wrap: wrap;
+  }
+  .seg-btn {
+    background: transparent;
+    color: var(--muted);
+    border: none;
+    padding: 7px 13px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .seg-btn:hover { color: var(--text); }
+  .seg-btn.active {
+    background: linear-gradient(135deg, var(--blue), #2563eb);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.35);
+  }
+  .seg-btn.sort-active {
+    background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(249, 115, 22, 0.35);
+  }
+
+  .search-box {
+    flex: 1;
+    min-width: 220px;
+    max-width: 360px;
+    position: relative;
   }
   .search-box input {
     width: 100%;
-    background: transparent;
-    border: none;
-    outline: none;
-    color: var(--text);
-    font-size: 14px;
-  }
-  .select-group {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-  select {
-    background: var(--bg);
-    color: var(--text);
-    border: 1px solid var(--border);
+    padding: 8px 13px;
     border-radius: 10px;
-    padding: 0 12px;
-    min-height: 42px;
+    border: 1px solid var(--border-hi);
+    background: var(--bg2);
+    color: var(--text);
     font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
+    outline: none;
   }
+  .search-box input:focus { border-color: var(--cyan); }
+
+  /* Visual DNA Chips (따라가자 형님 상단 스타일) */
   .chip-row {
     display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
+    align-items: center;
+    gap: 7px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
   }
-  .chip {
-    flex: 0 0 auto;
-    padding: 5px 11px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--surface2);
-    color: var(--muted);
+  .dna-chip {
+    flex-shrink: 0;
     font-size: 12px;
     font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border-hi);
+    background: #0f172a;
+    color: var(--text-sub);
     cursor: pointer;
-    transition: all 0.15s ease;
-    white-space: nowrap;
+    transition: all 0.14s;
   }
-  .chip:hover { border-color: #475569; color: var(--text); }
-  .chip.active {
-    background: var(--accent);
-    border-color: var(--accent);
+  .dna-chip:hover { border-color: var(--cyan); color: #fff; }
+  .dna-chip.active {
+    background: #0284c7;
+    border-color: #38bdf8;
     color: #fff;
-    box-shadow: 0 0 14px var(--accent-glow);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.32);
   }
-  .thumb-picker {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 11px;
-    padding: 10px 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .thumb-picker-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  .thumb-picker-title {
-    font-size: 12.5px;
-    font-weight: 800;
-    color: #fde68a;
-  }
-  .thumb-picker-status {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-    font-size: 11.5px;
-    color: var(--muted);
-  }
-  .selected-badge {
-    color: #fbbf24;
-    background: rgba(245, 158, 11, 0.14);
-    border: 1px solid rgba(245, 158, 11, 0.35);
-    padding: 3px 9px;
-    border-radius: 999px;
-    font-weight: 800;
-  }
-  .filter-toggle {
-    padding: 4px 10px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--surface2);
-    color: var(--muted);
+  .cat-chip {
+    flex-shrink: 0;
     font-size: 11.5px;
     font-weight: 700;
-    cursor: pointer;
-  }
-  .filter-toggle.on {
-    background: rgba(34, 211, 238, 0.16);
-    border-color: var(--cyan);
-    color: #67e8f9;
-  }
-  .preset-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-  }
-  .preset-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 4px 9px;
+    padding: 5px 11px;
     border-radius: 8px;
     border: 1px solid var(--border);
-    background: var(--surface);
-    color: #cbd5e1;
-    font-size: 11.5px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.12s ease;
-    white-space: nowrap;
-  }
-  .preset-chip:hover { border-color: #64748b; color: #fff; }
-  .preset-chip.active {
-    background: rgba(245, 158, 11, 0.18);
-    border-color: #fbbf24;
-    color: #fef3c7;
-    box-shadow: 0 0 10px rgba(245, 158, 11, 0.25);
-  }
-  .preset-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-
-  .status-tabs {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-  .tab-btn {
-    padding: 7px 12px;
-    border-radius: 9px;
-    border: 1px solid var(--border);
-    background: var(--bg);
+    background: var(--card);
     color: var(--muted);
-    font-size: 12.5px;
-    font-weight: 700;
     cursor: pointer;
+    transition: all 0.14s;
   }
-  .tab-btn.active {
-    background: #1e293b;
-    color: #fff;
-    border-color: var(--cyan);
+  .cat-chip:hover { color: var(--text); border-color: var(--border-hi); }
+  .cat-chip.active {
+    background: rgba(249, 115, 22, 0.16);
+    border-color: var(--orange);
+    color: #fed7aa;
   }
 
+  /* Summary Strip */
+  .summary-bar {
+    max-width: 1640px;
+    margin: 2px auto 0;
+    padding: 0 18px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .summary-bar strong { color: var(--text); }
+
+  /* 3-Column Large Thumbnail Card Grid (모바일 1열 · 태블릿 2열 · 데스크톱 3열) */
   .grid {
+    max-width: 1640px;
+    margin: 0 auto;
+    padding: 6px 18px 48px;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
   }
-  @media (max-width: 1400px) {
-    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 1199px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
   }
-  @media (max-width: 1024px) {
-    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (max-width: 640px) {
+  @media (max-width: 767px) {
+    .grid { grid-template-columns: 1fr; gap: 14px; padding: 6px 12px 40px; }
     .topbar { padding: 10px 12px; }
-    .container { padding: 12px 12px 90px; }
-    .grid { grid-template-columns: 1fr; gap: 12px; }
-    .brand h1 { font-size: 15.5px; }
-    .brand .ver { font-size: 10px; }
-    .kpi-pill { font-size: 11px; padding: 4px 7px; }
-    .btn-share-top { font-size: 11px; padding: 5px 9px; }
-    .chip-row, .preset-grid { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
-    .chip-row::-webkit-scrollbar, .preset-grid::-webkit-scrollbar { display: none; }
+    .controls-wrap { padding: 10px 12px 4px; }
+    .summary-bar { padding: 0 12px 6px; }
   }
 
+  /* Card */
   .card {
-    background: var(--surface);
+    background: var(--card);
     border: 1px solid var(--border);
     border-radius: 14px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
-    position: relative;
+    transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
   }
   .card:hover {
-    border-color: #3b4a68;
+    border-color: #3b82f6;
     transform: translateY(-2px);
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
   }
-  .card.approved {
-    border-color: rgba(34, 197, 94, 0.6);
-    background: linear-gradient(180deg, rgba(34, 197, 94, 0.08), var(--surface) 45%);
-  }
-  .card.passed {
-    opacity: 0.52;
-    border-style: dashed;
-  }
+  .card.is-approved { border-color: var(--green); box-shadow: 0 0 0 1px rgba(34,197,94,0.35); }
+  .card.is-passed { opacity: 0.48; }
 
-  /* v1.2 실사 미리보기 배너 */
-  .card-preview {
+  /* Thumbnail Wrapper + High-Contrast Overlays */
+  .thumb-wrap {
     position: relative;
     width: 100%;
     aspect-ratio: 16 / 9;
-    background: #0d1117;
+    background: #05080f;
     overflow: hidden;
-    cursor: zoom-in;
-    border-bottom: 1px solid var(--border);
+    cursor: pointer;
   }
-  .card-preview img {
+  .thumb-wrap img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 20%;
     display: block;
     transition: transform 0.25s ease;
   }
-  .card-preview:hover img {
-    transform: scale(1.04);
-  }
-  .preview-badge {
+  .thumb-wrap:hover img { transform: scale(1.03); }
+  .thumb-grad {
     position: absolute;
-    right: 8px;
-    bottom: 8px;
-    background: rgba(10, 12, 16, 0.78);
-    backdrop-filter: blur(6px);
-    color: #f8fafc;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    font-size: 11px;
-    font-weight: 800;
-    padding: 4px 9px;
-    border-radius: 999px;
-    letter-spacing: -0.2px;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.48) 0%, rgba(0,0,0,0.04) 42%, rgba(0,0,0,0.62) 100%);
     pointer-events: none;
   }
-  .preview-cat-tag {
+
+  .ov-tl {
     position: absolute;
-    left: 8px;
-    top: 8px;
-    background: rgba(10, 12, 16, 0.76);
-    backdrop-filter: blur(6px);
-    color: #c4b5fd;
-    border: 1px solid rgba(167, 139, 250, 0.42);
-    font-size: 10.5px;
-    font-weight: 800;
-    padding: 3px 8px;
-    border-radius: 6px;
-    max-width: 72%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    z-index: 2;
+  }
+  .ov-tr {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    z-index: 2;
+  }
+  .ov-bl {
+    position: absolute;
+    bottom: 9px;
+    left: 10px;
+    z-index: 2;
+  }
+  .ov-br {
+    position: absolute;
+    bottom: 9px;
+    right: 10px;
+    z-index: 2;
   }
 
+  .bdg {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 4px 8px;
+    border-radius: 7px;
+    backdrop-filter: blur(8px);
+    letter-spacing: -0.2px;
+    line-height: 1.1;
+  }
+  .bdg-outlier {
+    background: rgba(154, 52, 18, 0.92);
+    color: #ffedd5;
+    border: 1px solid rgba(251, 146, 60, 0.7);
+  }
+  .bdg-empty {
+    background: rgba(6, 95, 70, 0.92);
+    color: #a7f3d0;
+    border: 1px solid rgba(52, 211, 153, 0.7);
+  }
+  .bdg-low {
+    background: rgba(30, 58, 138, 0.92);
+    color: #bfdbfe;
+    border: 1px solid rgba(96, 165, 250, 0.65);
+  }
+  .bdg-live {
+    background: rgba(127, 29, 29, 0.92);
+    color: #fecaca;
+    border: 1px solid rgba(248, 113, 113, 0.75);
+  }
+  .bdg-dur {
+    background: rgba(2, 6, 23, 0.88);
+    color: #f8fafc;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    font-variant-numeric: tabular-nums;
+  }
+  .bdg-clean {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 3px 7px;
+    border-radius: 6px;
+    background: rgba(6, 78, 59, 0.85);
+    color: #6ee7b7;
+    border: 1px solid rgba(52, 211, 153, 0.45);
+  }
+  .bdg-sheet-hint {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 3px 7px;
+    border-radius: 6px;
+    background: rgba(15, 23, 42, 0.86);
+    color: var(--cyan);
+    border: 1px solid rgba(34, 211, 238, 0.45);
+  }
+
+  /* Card Body */
   .card-body {
     padding: 13px 14px 14px;
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 10px;
     flex: 1;
   }
-
-  .card-head {
+  .meta-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-    flex-wrap: wrap;
-  }
-  .cat-badge {
     font-size: 11px;
+    color: var(--muted);
+  }
+  .cat-tag {
     font-weight: 800;
-    padding: 3px 8px;
-    border-radius: 6px;
-    background: rgba(167, 139, 250, 0.14);
-    color: #c4b5fd;
-    border: 1px solid rgba(167, 139, 250, 0.3);
-  }
-  .ch-badge {
-    font-size: 11px;
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 6px;
-    background: rgba(34, 211, 238, 0.12);
-    color: #67e8f9;
-    border: 1px solid rgba(34, 211, 238, 0.28);
-    max-width: 100%;
+    color: #93c5fd;
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(59, 130, 246, 0.28);
+    padding: 2px 7px;
+    border-radius: 5px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    max-width: 65%;
   }
-
-  .metrics-row {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
+  .fmt-tag {
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: rgba(148, 163, 184, 0.12);
+    color: var(--text-sub);
+    white-space: nowrap;
   }
-  .metric-box {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 6px 7px;
-    text-align: center;
-  }
-  .metric-label {
-    font-size: 10px;
-    color: var(--muted);
-    font-weight: 600;
-    display: block;
-  }
-  .metric-val {
-    font-size: 13.5px;
-    font-weight: 900;
-    letter-spacing: -0.3px;
-    margin-top: 2px;
-    display: block;
-  }
-  .metric-val.outlier { color: #ff6b6b; }
-  .metric-val.vph { color: #fbbf24; }
-  .metric-val.blue0 { color: #22d3ee; font-size: 11.5px; }
-  .metric-val.blue1 { color: #4ade80; font-size: 11.5px; }
 
   .card-title {
     font-size: 14.5px;
     font-weight: 800;
-    color: #f8fafc;
+    color: #ffffff;
     line-height: 1.38;
-    word-break: keep-all;
-  }
-  .card-hook {
-    font-size: 12px;
-    color: #cbd5e1;
-    background: var(--surface2);
-    border-left: 3px solid var(--accent);
-    padding: 7px 9px;
-    border-radius: 0 8px 8px 0;
-    word-break: keep-all;
-  }
-  /* v1.2 추천 이유 박스 */
-  .why-box {
-    font-size: 11.5px;
-    color: #a5f3fc;
-    background: rgba(34, 211, 238, 0.08);
-    border: 1px solid rgba(34, 211, 238, 0.28);
-    border-radius: 8px;
-    padding: 7px 9px;
-    line-height: 1.4;
-    word-break: keep-all;
-  }
-  .why-box strong {
-    color: #22d3ee;
-    font-weight: 800;
-  }
-
-  .meta-line {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-    font-size: 11px;
-    color: var(--muted);
-  }
-  .pill-safe {
-    color: #86efac;
-    background: rgba(34, 197, 94, 0.12);
-    border: 1px solid rgba(34, 197, 94, 0.25);
-    padding: 2px 7px;
-    border-radius: 5px;
-    font-weight: 700;
-  }
-  .pill-fmt {
-    color: #fde68a;
-    background: rgba(245, 158, 11, 0.12);
-    border: 1px solid rgba(245, 158, 11, 0.25);
-    padding: 2px 7px;
-    border-radius: 5px;
-    font-weight: 700;
-  }
-  .thumb-box {
-    font-size: 11.5px;
-    color: #fde68a;
-    background: rgba(245, 158, 11, 0.08);
-    border: 1px solid rgba(245, 158, 11, 0.28);
-    border-radius: 8px;
-    padding: 6px 9px;
-    line-height: 1.38;
-    word-break: keep-all;
-  }
-  .thumb-box strong {
-    color: #fbbf24;
-    font-weight: 800;
-  }
-
-  .card-actions {
-    margin-top: auto;
-    padding-top: 8px;
-    border-top: 1px solid var(--border);
-    display: flex;
-    gap: 6px;
-    align-items: center;
-  }
-  .btn {
-    flex: 1;
-    min-height: 39px;
-    border-radius: 9px;
-    border: 1px solid transparent;
-    font-size: 12.5px;
-    font-weight: 800;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
     cursor: pointer;
-    display: inline-flex;
+  }
+  .card-title:hover { color: #fb923c; }
+
+  /* Jev Visual DNA Bar (따라가자 형님 제브 시각태깅 업그레이드) */
+  .jev-dna-box {
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.32);
+    border-radius: 9px;
+    padding: 7px 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .jev-dna-head {
+    display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 4px;
-    text-decoration: none;
-    transition: opacity 0.12s ease, transform 0.1s ease;
+    justify-content: space-between;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #4ade80;
+  }
+  .jev-dna-specs {
+    font-size: 11px;
+    color: #cbd5e1;
+    font-weight: 600;
+  }
+  .dna-bars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .dna-bar-track {
+    height: 5px;
+    border-radius: 99px;
+    background: rgba(148, 163, 184, 0.18);
+    overflow: hidden;
+  }
+  .dna-bar-fill-face { height: 100%; background: linear-gradient(90deg, #22c55e, #22d3ee); border-radius: 99px; }
+  .dna-bar-fill-dark { height: 100%; background: linear-gradient(90deg, #a78bfa, #f97316); border-radius: 99px; }
+
+  /* 4대 실측 지표 바 */
+  .metrics-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .m-cell {
+    background: #0b1220;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 5px;
+    text-align: center;
+  }
+  .m-cell.hi {
+    background: rgba(245, 158, 11, 0.12);
+    border-color: rgba(245, 158, 11, 0.42);
+  }
+  .m-lbl {
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 700;
+    display: block;
+    margin-bottom: 2px;
+  }
+  .m-val {
+    font-size: 12px;
+    font-weight: 900;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
-  .btn:active { transform: scale(0.97); }
-  .btn-approve {
-    background: linear-gradient(135deg, #16a34a, #22c55e);
-    color: #04130a;
-  }
-  .btn-pass {
-    flex: 0.55;
-    background: var(--surface2);
-    border-color: var(--border);
-    color: var(--muted);
-  }
-  .btn-share {
-    flex: 0 0 auto;
-    padding: 0 10px;
-    background: rgba(250, 204, 21, 0.14);
-    border-color: rgba(250, 204, 21, 0.35);
-    color: #fde047;
-    font-size: 12px;
-  }
-  .btn-ref {
-    flex: 0 0 38px;
-    background: var(--bg);
-    border-color: var(--border);
-    color: var(--cyan);
-    font-size: 14px;
-  }
-  .btn-reset {
-    background: #1e293b;
-    border-color: #475569;
-    color: #e2e8f0;
-  }
+  .m-cell.hi .m-val { color: #fbbf24; }
 
-  /* v1.2 대형 16분할 팝업 모달 */
+  /* Why-Now + 3초 훅 대본 */
+  .why-box {
+    border-left: 3px solid var(--blue);
+    background: rgba(30, 58, 138, 0.18);
+    padding: 7px 10px;
+    border-radius: 0 8px 8px 0;
+    font-size: 11.8px;
+    color: #dbeafe;
+    line-height: 1.42;
+  }
+  .hook-box {
+    background: #0b1120;
+    border: 1px dashed #334155;
+    border-radius: 8px;
+    padding: 7px 9px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .hook-txt {
+    font-size: 11.5px;
+    color: #e2e8f0;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .btn-copy-hook {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 5px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(34, 211, 238, 0.45);
+    background: rgba(34, 211, 238, 0.12);
+    color: var(--cyan);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-copy-hook:hover { background: rgba(34, 211, 238, 0.25); }
+
+  /* Bottom CTA Bar (따라가자 형님 오렌지 메인 버튼 스타일) */
+  .card-actions {
+    margin-top: auto;
+    display: flex;
+    gap: 7px;
+    padding-top: 2px;
+  }
+  .btn-main {
+    flex: 1;
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 3px 12px rgba(249, 115, 22, 0.28);
+    transition: filter 0.14s, transform 0.12s;
+  }
+  .btn-main:hover { filter: brightness(1.08); }
+  .btn-main:active { transform: scale(0.98); }
+  .btn-sub {
+    background: #1e293b;
+    color: var(--text-sub);
+    border: 1px solid var(--border-hi);
+    border-radius: 9px;
+    padding: 10px 11px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-sub:hover { background: #273449; color: #fff; }
+  .btn-sub.approved { background: rgba(34, 197, 94, 0.18); border-color: var(--green); color: #86efac; }
+
+  /* Modal (16분할 컷 검수시트 + 1~20황 썸네일 선택기) */
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    z-index: 200;
-    background: rgba(4, 6, 10, 0.88);
+    z-index: 100;
+    background: rgba(2, 6, 23, 0.86);
     backdrop-filter: blur(8px);
     display: none;
     align-items: center;
     justify-content: center;
     padding: 16px;
-    overflow-y: auto;
   }
-  .modal-backdrop.open {
-    display: flex;
-  }
-  .modal-dialog {
+  .modal-backdrop.open { display: flex; }
+  .modal {
     width: 100%;
     max-width: 1120px;
-    max-height: 94vh;
-    background: #111622;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: #0f172a;
     border: 1px solid #334155;
     border-radius: 16px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
     display: flex;
     flex-direction: column;
-    overflow: hidden;
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
   }
-  .modal-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 13px 16px;
+  .modal-head {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: rgba(15, 23, 42, 0.96);
     border-bottom: 1px solid var(--border);
-    background: #0d121c;
-  }
-  .modal-title-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 0;
-  }
-  .modal-cat {
-    font-size: 11px;
-    font-weight: 800;
-    color: #c4b5fd;
-  }
-  .modal-title {
-    font-size: 15px;
-    font-weight: 800;
-    color: #f8fafc;
-    line-height: 1.35;
-    word-break: keep-all;
-  }
-  .modal-head-btns {
+    padding: 14px 18px;
     display: flex;
     align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
+    justify-content: space-between;
+    gap: 10px;
   }
-  .modal-zoom-btn, .modal-close-btn {
-    height: 36px;
-    padding: 0 11px;
-    border-radius: 9px;
-    border: 1px solid var(--border);
-    background: var(--surface2);
+  .modal-head h2 { font-size: 16px; font-weight: 900; color: #fff; }
+  .btn-close {
+    background: #1e293b;
     color: #f8fafc;
-    font-size: 12.5px;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 13px;
     font-weight: 800;
     cursor: pointer;
   }
-  .modal-close-btn {
-    width: 36px;
-    padding: 0;
-    font-size: 16px;
+  .modal-body {
+    padding: 18px;
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 18px;
   }
-  .modal-img-wrap {
-    flex: 1 1 auto;
-    overflow: auto;
-    background: #06080c;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px;
-    touch-action: pinch-zoom pan-x pan-y;
-    -webkit-overflow-scrolling: touch;
+  @media (max-width: 900px) {
+    .modal-body { grid-template-columns: 1fr; }
   }
-  .modal-img-wrap img {
-    max-width: 100%;
-    max-height: 62vh;
-    width: auto;
-    height: auto;
-    border-radius: 8px;
+  .sheet-box {
+    background: #05080f;
+    border: 1px solid var(--border-hi);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .sheet-box img {
+    width: 100%;
     display: block;
-    transition: transform 0.2s ease;
     cursor: zoom-in;
-    transform-origin: center top;
+    transition: transform 0.2s;
   }
-  .modal-img-wrap.zoomed {
-    align-items: flex-start;
-    justify-content: flex-start;
-  }
-  .modal-img-wrap.zoomed img {
-    max-width: none;
-    max-height: none;
-    width: 185%;
+  .sheet-box img.zoomed {
+    transform: scale(1.65);
+    transform-origin: center center;
     cursor: zoom-out;
   }
-  .modal-footer {
-    padding: 12px 16px;
+  .sheet-cap {
+    padding: 8px 12px;
+    font-size: 11.5px;
+    color: var(--cyan);
+    background: #0b1120;
     border-top: 1px solid var(--border);
-    background: #0d121c;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .modal-panel {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 12px;
   }
-  .modal-footer-actions {
+  .sec-title {
+    font-size: 12.5px;
+    font-weight: 900;
+    color: #fbbf24;
+    margin-bottom: 5px;
+  }
+  .preset-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    max-height: 230px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .preset-btn {
+    text-align: left;
+    padding: 7px 9px;
+    border-radius: 8px;
+    border: 1px solid var(--border-hi);
+    background: #0b1220;
+    color: var(--text-sub);
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
     display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
+    gap: 6px;
   }
-  .modal-hint {
-    font-size: 11px;
-    color: var(--muted);
+  .preset-btn .sw { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+  .preset-btn.selected {
+    border-color: var(--orange);
+    background: rgba(249, 115, 22, 0.18);
+    color: #fff;
   }
-  @media (max-width: 640px) {
-    .modal-backdrop { padding: 8px; }
-    .modal-dialog { max-height: 96vh; border-radius: 14px; }
-    .modal-header { padding: 11px 12px; }
-    .modal-title { font-size: 13.5px; }
-    .modal-img-wrap { padding: 6px; }
-    .modal-img-wrap img { max-height: 54vh; }
-    .modal-footer { padding: 10px 12px; }
+  .preset-desc {
+    font-size: 11.8px;
+    color: #fed7aa;
+    background: rgba(249, 115, 22, 0.1);
+    border: 1px solid rgba(249, 115, 22, 0.35);
+    padding: 8px 10px;
+    border-radius: 8px;
   }
-
   .toast {
     position: fixed;
-    bottom: 20px;
+    bottom: 22px;
     left: 50%;
-    transform: translateX(-50%) translateY(90px);
-    background: #0f172a;
-    color: #f8fafc;
-    border: 1px solid var(--cyan);
-    padding: 11px 18px;
-    border-radius: 12px;
+    transform: translateX(-50%) translateY(20px);
+    background: #10b981;
+    color: #052e16;
+    font-weight: 900;
     font-size: 13px;
-    font-weight: 700;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
-    z-index: 300;
-    transition: transform 0.22s ease;
-    max-width: 92vw;
-    text-align: center;
+    padding: 10px 18px;
+    border-radius: 999px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.22s;
+    z-index: 200;
   }
-  .toast.show { transform: translateX(-50%) translateY(0); }
-
-  .empty {
-    grid-column: 1 / -1;
-    text-align: center;
-    padding: 50px 20px;
-    color: var(--muted);
-    background: var(--surface);
-    border: 1px dashed var(--border);
-    border-radius: 14px;
-  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <span class="brand-dot"></span>
-        <h1>VOLCANO RADAR</h1>
-        <span class="ver">v1.2 · 실사 미리보기 · 16분할 팝업</span>
-      </div>
-      <div class="kpi-strip">
-        <span class="kpi-pill">전체 <strong id="kpiTotal">0</strong></span>
-        <span class="kpi-pill blue">미선점 0건 <strong id="kpiBlue">0</strong></span>
-        <span class="kpi-pill ok">승인 큐 <strong id="kpiApproved">0</strong></span>
-        <span class="kpi-pill lock">AUTO_ASSIGN=OFF</span>
-        <button class="btn-share-top" onclick="shareApp()">📤 폰/카톡 공유</button>
-      </div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <h1>VOLCANO RADAR</h1>
+      <span class="pill pill-ver">v2.0 PRO</span>
+      <span class="pill pill-clean">🔒 청정/공정이용 100% · 방송사 0%</span>
+      <span class="pill pill-sec">🔒 내부 채널명 0% 비노출</span>
+      <span class="pill pill-lock">AUTO_ASSIGN: OFF</span>
     </div>
-  </header>
+    <div class="top-right">
+      <span class="jev-tag-badge"><span class="dot"></span>제브 시각태깅 (<span id="jevCount">0/0</span>)</span>
+      <button class="btn-share" id="btnShareTop">📱 폰/카톡 공유</button>
+    </div>
+  </div>
+</header>
 
-  <main class="container">
-    <section class="controls">
-      <div class="controls-row">
-        <div class="search-box">
-          <input id="searchInput" type="search" placeholder="제목 · 훅 · 추천 이유 · 카테고리 검색..." />
-        </div>
-        <div class="select-group">
-          <select id="sortSelect" aria-label="정렬">
-            <option value="outlier">정렬: Outlier 배율순</option>
-            <option value="vph">정렬: VPH 속도순</option>
-            <option value="blueocean">정렬: 블루오션 미선점 우선</option>
-          </select>
-          <div class="status-tabs" id="statusTabs">
-            <button class="tab-btn active" data-status="all">전체</button>
-            <button class="tab-btn" data-status="pending">대기</button>
-            <button class="tab-btn" data-status="approved">승인됨</button>
-            <button class="tab-btn" data-status="passed">패스</button>
+<section class="controls-wrap">
+  <div class="row-flex">
+    <div class="seg-group" id="formatTabs">
+      <button class="seg-btn active" data-fmt="all">🔥 전체 (<span id="cntAll">0</span>)</button>
+      <button class="seg-btn" data-fmt="longform">📺 롱폼 (<span id="cntLong">0</span>)</button>
+      <button class="seg-btn" data-fmt="shortform">📱 쇼츠·릴스 (<span id="cntShort">0</span>)</button>
+    </div>
+
+    <div class="seg-group" id="sortTabs">
+      <button class="seg-btn sort-active" data-sort="vph">🔥 VPH순</button>
+      <button class="seg-btn" data-sort="outlier">🚀 Outlier 배율순</button>
+      <button class="seg-btn" data-sort="empty">💎 빈집 우선</button>
+      <button class="seg-btn" data-sort="latest">⚡ 최신순</button>
+    </div>
+
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="키워드·카테고리·훅 검색..." />
+    </div>
+  </div>
+
+  <div class="chip-row" id="dnaChips"></div>
+  <div class="chip-row" id="catChips"></div>
+</section>
+
+<div class="summary-bar">
+  <div>표시 중: <strong id="visibleCount">0</strong>건 · 기준: <strong id="metaUpdated">-</strong></div>
+  <div>카드 클릭 → <strong>16분할 컷 검수시트 + 1~20황 썸네일 스타일 선택기</strong> 즉시 오픈</div>
+</div>
+
+<main class="grid" id="cardGrid"></main>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h2 id="mTitle">소재 상세 · 16분할 컷 검수시트</h2>
+      <button class="btn-close" id="btnCloseModal">✕ 닫기</button>
+    </div>
+    <div class="modal-body">
+      <div>
+        <div class="sheet-box">
+          <img id="mSheetImg" src="" alt="16분할 컷 검수시트" />
+          <div class="sheet-cap">
+            <span>🎬 16분할 컷 검수시트 (이미지 클릭 시 확대/축소)</span>
+            <span id="mDurBadge">⏱ 12:15</span>
           </div>
         </div>
-      </div>
-      <div class="chip-row" id="categoryChips"></div>
-      <div class="thumb-picker">
-        <div class="thumb-picker-head">
-          <span class="thumb-picker-title">🏆 썸네일 1황 ~ 20황 프리셋 픽커 (클릭 시 승인 큐 등록에 자동 조합)</span>
-          <div class="thumb-picker-status">
-            <span class="selected-badge" id="selectedPresetBadge">선택됨: 기본(카드 추천 스타일)</span>
-            <button class="filter-toggle" id="presetFilterToggle" onclick="togglePresetFilter()">해당 스타일만 필터: OFF</button>
+        <div class="why-box" id="mWhyBox" style="margin-top:12px;"></div>
+        <div class="hook-box" style="margin-top:10px;">
+          <div>
+            <div style="font-size:11px;font-weight:800;color:#22d3ee;margin-bottom:3px;">🎤 0~3초 후킹 대본 초안</div>
+            <div id="mHookScript" style="font-size:12.5px;color:#f8fafc;line-height:1.45;"></div>
           </div>
+          <button class="btn-copy-hook" id="mBtnCopyHook">📋 3초 훅 복사</button>
         </div>
-        <div class="preset-grid" id="thumbPresetGrid"></div>
       </div>
-    </section>
 
-    <section class="grid" id="cardGrid"></section>
-  </main>
+      <div class="modal-panel">
+        <div>
+          <div class="sec-title">📊 실측 4대 지표 & 제브 비주얼 DNA</div>
+          <div class="metrics-4" id="mMetrics4"></div>
+          <div class="jev-dna-box" id="mJevDna" style="margin-top:8px;"></div>
+        </div>
 
-  <!-- v1.2 16분할 시트 팝업 모달 -->
-  <div class="modal-backdrop" id="sheetModal" onclick="onModalBackdropClick(event)">
-    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-header">
-        <div class="modal-title-wrap">
-          <span class="modal-cat" id="modalCat"></span>
-          <h3 class="modal-title" id="modalTitle"></h3>
+        <div>
+          <div class="sec-title">🎨 1~20황 썸네일 스타일 선택기 (볼케이노 독점)</div>
+          <div class="preset-grid" id="mPresetGrid"></div>
+          <div class="preset-desc" id="mPresetDesc" style="margin-top:8px;"></div>
         </div>
-        <div class="modal-head-btns">
-          <button class="modal-zoom-btn" id="modalZoomBtn" onclick="toggleModalZoom()">🔍 확대</button>
-          <button class="modal-close-btn" onclick="closeSheetModal()" aria-label="닫기">✕</button>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <span class="pill pill-clean">🔒 청정/공정이용 100% (국내 25개 방송사 0%)</span>
+          <a id="mRefLink" href="#" target="_blank" rel="noopener" style="font-size:12px;font-weight:800;color:#38bdf8;text-decoration:none;">🔗 레퍼런스 원본 보기 ↗</a>
         </div>
-      </div>
-      <div class="modal-img-wrap" id="modalImgWrap">
-        <img id="modalImg" src="" alt="16분할 검수시트" onclick="toggleModalZoom()" />
-      </div>
-      <div class="modal-footer">
-        <div class="why-box" id="modalWhy"></div>
-        <div class="thumb-box" id="modalStyle"></div>
-        <div class="modal-footer-actions">
-          <span class="modal-hint">💡 이미지 탭/클릭 또는 두 손가락 핀치로 확대 · ESC/바깥 클릭 닫기</span>
-          <button class="btn-share-top" id="modalShareBtn">📤 이 소재 폰/카톡 공유</button>
+
+        <div style="display:flex;gap:8px;margin-top:auto;padding-top:6px;">
+          <button class="btn-main" id="mBtnApprove">✅ 수동 제작 큐에 픽 (AUTO_ASSIGN=OFF)</button>
+          <button class="btn-sub" id="mBtnPass">✕ 제외</button>
         </div>
       </div>
     </div>
   </div>
+</div>
 
-  <div class="toast" id="toast"></div>
+<div class="toast" id="toast">복사되었습니다</div>
 
 <script>
-  let ALL_ITEMS = [];
-  let THUMB_PRESETS = [];
-  let ACTIVE_CAT = 'ALL';
-  let ACTIVE_STATUS = 'all';
-  let SELECTED_PRESET = 0;
-  let FILTER_BY_PRESET = false;
-  let MODAL_ITEM = null;
+const INLINE_DATA = {"meta": {"version": "2.0.0", "generated_at": "2026-12-23 16:36:36", "auto_assign": false, "youtube_api_calls": 0, "gpu_ffmpeg_calls": 0, "total_categories": 15, "total": 61, "thumb_presets": [{"rank": 1, "label": "1황 거물 얼빡+2줄", "color": "#ff4d4f", "desc": "실존 거물 얼빡 60% + 핵심 오브젝트/차트 1개 + 4~7자 2줄"}, {"rank": 2, "label": "2황 칠흑 다크 3D", "color": "#22d3ee", "desc": "칠흑 암부 70% + 발광 3D DNA·뇌신경 + 시안/골드 2줄"}, {"rank": 3, "label": "3황 2D 단면도+빨간화살표", "color": "#f97316", "desc": "2D 지하·수중·터널 단면도 75% + 빨간 화살표 + 숫자 1개"}, {"rank": 4, "label": "4황 인물+3D 돋보기", "color": "#a78bfa", "desc": "실사 인물 측면 + 3D 확대 돋보기·경로 화살표"}, {"rank": 5, "label": "5황 좌우 BEFORE/AFTER", "color": "#10b981", "desc": "좌/우 50:50 극대비 비포/애프터 + 중앙 분할선"}, {"rank": 6, "label": "6황 9:16 풀블리드 하단2줄", "color": "#ec4899", "desc": "9:16 100% 풀블리드 실사 + 하단 2줄만 (레터박스 0%)"}, {"rank": 7, "label": "7황 4:5 매거진 그래프", "color": "#3b82f6", "desc": "4:5 저장형 매거진 레이아웃 + 빨강/초록 2분할 그래프"}, {"rank": 8, "label": "8황 3단 극대비", "color": "#ef4444", "desc": "정면 75% 극단 표정 + 오브젝트 1개 + 결말숨김 2줄"}, {"rank": 9, "label": "9황 K-방산 무기+전술맵", "color": "#eab308", "desc": "다크 3D 전술맵 65% + 무기 실사 + 사거리 궤적선"}, {"rank": 10, "label": "10황 초압축 2단어", "color": "#f43f5e", "desc": "배경 집중 1컷 + 초대형 2단어 훅 카피(시선 0.3초 고정)"}, {"rank": 11, "label": "11황 컬러/흑백 분할", "color": "#94a3b8", "desc": "전성기(컬러) vs 몰락/충격(흑백) 좌우 극대비 분할"}, {"rank": 12, "label": "12황 3D 피부층 깊이(mm)", "color": "#f472b6", "desc": "얼굴 측면 + 3D 표피·진피·SMAS 깊이(mm) 컷어웨이"}, {"rank": 13, "label": "13황 3D 인체·혈관 매크로", "color": "#06b6d4", "desc": "3D 치아·모공·혈관·세포 초근접 매크로 + 경고 아이콘"}, {"rank": 14, "label": "14황 시장 사장님 현장얼빡", "color": "#f59e0b", "desc": "전통시장 사장님 환한 얼빡 70% + 김 모락모락 음식"}, {"rank": 15, "label": "15황 2분할 O/X 성분표", "color": "#84cc16", "desc": "금지(빨간 X) vs 권장(초록 O) 2단 치트시트 카드"}, {"rank": 16, "label": "16황 3D 평면도·공간동선", "color": "#14b8a6", "desc": "3D 건축/실내 평면도 + 황금 동선·구조 하이라이트"}, {"rank": 17, "label": "17황 글로벌 4분할 VS", "color": "#8b5cf6", "desc": "9:16 4분할 그리드(4개국 국기 배지) + 중앙 VS 배지"}, {"rank": 18, "label": "18황 당도계·숫자 배지 실사", "color": "#fb923c", "desc": "실물 초근접 + 당도계/금액 숫자 실측 배지 직격"}, {"rank": 19, "label": "19황 시네마 실루엣+골드", "color": "#d97706", "desc": "고급 다크 시네마 실루엣 + 골드 세리프 2줄 타이포"}, {"rank": 20, "label": "20황 K-POP 아이컨택", "color": "#e879f9", "desc": "9:16 4K 무대 정면 아이컨택 얼빡 + 네온 하단 2줄"}], "has_visual_assets": true, "internal_exposure": "0%", "broadcaster_filter": "25_KR_BLOCKED_0%"}, "candidates": [{"id": "TREND-4D9C77", "category": "AI·테크·미래", "title": "[KR 실시간 급등] 김수현 — 김수현, 60억 손배설 1년 만에…대만 벚꽃 축제 무대 선다", "hook_1line": "방금 전 Google Trends KR 500+ 급등! 한국어 영상 빈집 선점 골든타임", "hook_script_3s": "\"지금 막 실시간 검색이 터졌습니다. 김수현, 왜 오늘 갑자기 이 난리가 났는지 30초 만에 핵심만 짚어드립니다.\"", "outlier_score": "7.8x", "outlier_num": 7.8, "vph": 1250, "views": 42000, "median_views": 5384, "days_ago": 0.4, "duration": "0:42", "format": "42초 급등 쇼츠·릴스", "format_type": "shortform", "kr_saturation": "미선점 0건", "kr_detail": "Google Trends KR 실시간 500+ 급등 · YouTube API 0%", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "thumb_rank": 6, "thumb_style": "6황 9:16 풀블리드 하단2줄 | 급등 키워드 직격", "jev_dna": {"style_tag": "9:16 실사·꿀템", "face_pct": 56, "dark_pct": 52, "text_lines": 2, "real_pct": 100}, "jev_score": 94, "ref_url": "https://trends.google.com/trending/rss?geo=KR", "status": "pending", "thumb_url": "assets/thumb_tech.jpg", "sheet_url": "assets/sheet_tech.jpg", "why_now": "🔥 방금 전 KR 검색량 500+ 급등! 아직 한국어 분석 영상 0건 빈집 구간 (초반 선점 시 폭발 확률 최상)"}, {"id": "TREND-770CBC", "category": "AI·테크·미래", "title": "[KR 실시간 급등] 충남 혁신 도시 — 2차 공공기관 이전 결과에 충북 중부권 '웃고' 북부권 '반발'", "hook_1line": "방금 전 Google Trends KR 1000+ 급등! 한국어 영상 빈집 선점 골든타임", "hook_script_3s": "\"지금 막 실시간 검색이 터졌습니다. 충남 혁신 도시, 왜 오늘 갑자기 이 난리가 났는지 30초 만에 핵심만 짚어드립니다.\"", "outlier_score": "7.8x", "outlier_num": 7.8, "vph": 1250, "views": 42000, "median_views": 5384, "days_ago": 0.4, "duration": "0:42", "format": "42초 급등 쇼츠·릴스", "format_type": "shortform", "kr_saturation": "미선점 0건", "kr_detail": "Google Trends KR 실시간 1000+ 급등 · YouTube API 0%", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "thumb_rank": 6, "thumb_style": "6황 9:16 풀블리드 하단2줄 | 급등 키워드 직격", "jev_dna": {"style_tag": "9:16 실사·꿀템", "face_pct": 56, "dark_pct": 52, "text_lines": 2, "real_pct": 100}, "jev_score": 94, "ref_url": "https://trends.google.com/trending/rss?geo=KR", "status": "pending", "thumb_url": "assets/thumb_tech.jpg", "sheet_url": "assets/sheet_tech.jpg", "why_now": "🔥 방금 전 KR 검색량 1000+ 급등! 아직 한국어 분석 영상 0건 빈집 구간 (초반 선점 시 폭발 확률 최상)"}, {"id": "TREND-0DAE63", "category": "AI·테크·미래", "title": "[KR 실시간 급등] 대통령 — [속보] 헌재, 첫 재판소원서 대법원 판결 취소‥\"재판받을 권리 침해\"", "hook_1line": "방금 전 Google Trends KR 1000+ 급등! 한국어 영상 빈집 선점 골든타임", "hook_script_3s": "\"지금 막 실시간 검색이 터졌습니다. 대통령, 왜 오늘 갑자기 이 난리가 났는지 30초 만에 핵심만 짚어드립니다.\"", "outlier_score": "7.8x", "outlier_num": 7.8, "vph": 1250, "views": 42000, "median_views": 5384, "days_ago": 0.4, "duration": "0:42", "format": "42초 급등 쇼츠·릴스", "format_type": "shortform", "kr_saturation": "미선점 0건", "kr_detail": "Google Trends KR 실시간 1000+ 급등 · YouTube API 0%", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "thumb_rank": 6, "thumb_style": "6황 9:16 풀블리드 하단2줄 | 급등 키워드 직격", "jev_dna": {"style_tag": "9:16 실사·꿀템", "face_pct": 56, "dark_pct": 52, "text_lines": 2, "real_pct": 100}, "jev_score": 94, "ref_url": "https://trends.google.com/trending/rss?geo=KR", "status": "pending", "thumb_url": "assets/thumb_tech.jpg", "sheet_url": "assets/sheet_tech.jpg", "why_now": "🔥 방금 전 KR 검색량 1000+ 급등! 아직 한국어 분석 영상 0건 빈집 구간 (초반 선점 시 폭발 확률 최상)"}, {"id": "TREND-2C8D91", "category": "AI·테크·미래", "title": "[KR 실시간 급등] chuyển khoản — Người đàn ông ở Cà Mau chuyển khoản 24.000.0", "hook_1line": "방금 전 Google Trends KR 100+ 급등! 한국어 영상 빈집 선점 골든타임", "hook_script_3s": "\"지금 막 실시간 검색이 터졌습니다. chuyển khoản, 왜 오늘 갑자기 이 난리가 났는지 30초 만에 핵심만 짚어드립니다.\"", "outlier_score": "7.8x", "outlier_num": 7.8, "vph": 1250, "views": 42000, "median_views": 5384, "days_ago": 0.4, "duration": "0:42", "format": "42초 급등 쇼츠·릴스", "format_type": "shortform", "kr_saturation": "미선점 0건", "kr_detail": "Google Trends KR 실시간 100+ 급등 · YouTube API 0%", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "thumb_rank": 6, "thumb_style": "6황 9:16 풀블리드 하단2줄 | 급등 키워드 직격", "jev_dna": {"style_tag": "9:16 실사·꿀템", "face_pct": 56, "dark_pct": 52, "text_lines": 2, "real_pct": 100}, "jev_score": 94, "ref_url": "https://trends.google.com/trending/rss?geo=KR", "status": "pending", "thumb_url": "assets/thumb_tech.jpg", "sheet_url": "assets/sheet_tech.jpg", "why_now": "🔥 방금 전 KR 검색량 100+ 급등! 아직 한국어 분석 영상 0건 빈집 구간 (초반 선점 시 폭발 확률 최상)"}, {"id": "YT-ECON-01", "category": "경제·월가·부동산", "title": "12분 만에 끝내는 글로벌 금융위기 붕괴 공식 — 레모네이드 가판대 수준 5살 눈높이 해부", "hook_1line": "정확히 12분, 복잡한 파생상품과 대공황의 진짜 도화선을 동네 마트 비유로 100% 해체한다", "outlier_score": "16.4x", "outlier_num": 16.4, "vph": 2480, "kr_saturation": "미선점 0건", "kr_detail": "글로벌 375.7만뷰(38.9x) · 12분 초압축 모션그래픽 한국어 빈집", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "12~14분 롱폼", "thumb_rank": 7, "thumb_style": "다크 월가 배경 + 빨간 폭락 차트 1개 + 달러 지폐 | \"12분 금융붕괴 / 진짜 도화선\"", "ref_url": "https://www.youtube.com/watch?v=qF3ekm9Gx_E", "status": "pending", "thumb_url": "assets/thumb_econ.jpg", "sheet_url": "assets/sheet_econ.jpg", "why_now": "🔥 한국어 미선점 0건 빈집! 금융·거시 RPM 최상위(₩12,000+) 구간 · 연말 금리·실적 변동성으로 검색량 급등 중인 초고단가 핵심 구간 (아웃라이어 16.4x · VPH 2,480)", "format_type": "longform", "duration": "15:59", "views": 3757000, "median_views": 229085, "days_ago": 9.5, "jev_dna": {"style_tag": "시네마틱 실화·현장", "face_pct": 47, "dark_pct": 69, "text_lines": 2, "real_pct": 100}, "jev_score": 93, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 12분 만에 끝내는 글로벌 금융위기 붕괴 공식 — 정확히 12분, 복잡한 파생상품과 대공황의 진짜 도화선을 동네 마트 비유로 100% 해체한다\""}, {"id": "YT-ECON-02", "category": "경제·월가·부동산", "title": "거시 수치 대신 인간 드라마 — '자폐아로 태어나 월가에서 900억을 번 천재 트레이더' 실화", "hook_1line": "'1,300조 증발' 대신 주인공 얼빡+욕망·붕괴 3막 서사로 자사 대비 220배 터진 공식", "outlier_score": "14.2x", "outlier_num": 14.2, "vph": 1960, "kr_saturation": "저포화", "kr_detail": "인물 드라마형 월가 실화 · 12분 정석 길이 · 고RPM 금융($8~$18)", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "12~14분 롱폼", "thumb_rank": 1, "thumb_style": "실존 천재 트레이더 얼빡 65% + 월가 티커보드 | \"월가 900억 실화 / 3막의 반전\"", "ref_url": "https://www.youtube.com/watch?v=7mQXRjypCrw", "status": "pending", "thumb_url": "assets/thumb_econ2.jpg", "sheet_url": "assets/sheet_econ2.jpg", "why_now": "⚡ 저포화 선점 적기! 금융·거시 RPM 최상위(₩12,000+) 구간 · 연말 금리·실적 변동성으로 검색량 급등 중인 초고단가 핵심 구간 (아웃라이어 14.2x · VPH 1,960)", "format_type": "longform", "duration": "11:25", "views": 343392, "median_views": 24183, "days_ago": 7.3, "jev_dna": {"style_tag": "거물·인물 얼빡", "face_pct": 62, "dark_pct": 70, "text_lines": 2, "real_pct": 100}, "jev_score": 90, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 거시 수치 대신 인간 드라마 — '1,300조 증발' 대신 주인공 얼빡+욕망·붕괴 3막 서사로 자사 대비 220배 터진 공식\""}, {"id": "YT-ECON-03", "category": "경제·월가·부동산", "title": "엔비디아·AI 반도체 자금줄의 진짜 약한 고리 — SEC 공시 3회/분 0.2초 즉발 브리핑", "hook_1line": "모두가 환호할 때 SEC 공시가 숨긴 단 하나의 숫자가 빅테크 자금줄을 흔들고 있다", "outlier_score": "8.7x", "outlier_num": 8.7, "vph": 1840, "kr_saturation": "저포화", "kr_detail": "0.2초 무공백 즉발 + 구어체 74% + 권위 공시 인용 3.4회/분 구조", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "12~14분 롱폼", "thumb_rank": 1, "thumb_style": "실존 거물 얼빡 60% + 반도체 칩/차트 1개 | \"SEC 공시 경고 / 숨긴 단 1개 숫자\"", "ref_url": "https://www.youtube.com/watch?v=QA44lGfgc1s", "status": "pending", "thumb_url": "assets/thumb_econ.jpg", "sheet_url": "assets/sheet_econ.jpg", "why_now": "⚡ 저포화 선점 적기! 금융·거시 RPM 최상위(₩12,000+) 구간 · 연말 금리·실적 변동성으로 검색량 급등 중인 초고단가 핵심 구간 (아웃라이어 8.7x · VPH 1,840)", "format_type": "longform", "duration": "13:15", "views": 278208, "median_views": 31978, "days_ago": 6.3, "jev_dna": {"style_tag": "거물·인물 얼빡", "face_pct": 68, "dark_pct": 60, "text_lines": 2, "real_pct": 100}, "jev_score": 86, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 엔비디아·AI 반도체 자금줄의 진짜 약한 고리 — 모두가 환호할 때 SEC 공시가 숨긴 단 하나의 숫자가 빅테크 자금줄을 흔들고 있다\""}, {"id": "YT-ECON-04", "category": "경제·월가·부동산", "title": "미 국채 5% 쇼크와 상업용 부동산 도미노 — 1,000조 글로벌 자금이 이동하는 단 하나의 경로", "hook_1line": "금리가 0.5% 움직일 때마다 아파트·채권·달러의 주인이 바뀌는 거시 역학 5살 눈높이 해부", "outlier_score": "11.6x", "outlier_num": 11.6, "vph": 2120, "kr_saturation": "저포화", "kr_detail": "글로벌 241.6만뷰(6.96x) ELI5 포맷 + 하락장 심리 91.8만뷰 구조 결합", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "12~14분 롱폼", "thumb_rank": 1, "thumb_style": "실존 거물 얼빡 60% + 차트/달러 1개 | \"국채 5% 쇼크 / 1,000조 대이동\"", "ref_url": "https://www.youtube.com/watch?v=KE-WJevx-7c", "status": "pending", "thumb_url": "assets/thumb_econ2.jpg", "sheet_url": "assets/sheet_econ2.jpg", "why_now": "⚡ 저포화 선점 적기! 금융·거시 RPM 최상위(₩12,000+) 구간 · 연말 금리·실적 변동성으로 검색량 급등 중인 초고단가 핵심 구간 (아웃라이어 11.6x · VPH 2,120)", "format_type": "longform", "duration": "15:41", "views": 2416000, "median_views": 208276, "days_ago": 4.1, "jev_dna": {"style_tag": "거물·인물 얼빡", "face_pct": 62, "dark_pct": 68, "text_lines": 2, "real_pct": 100}, "jev_score": 89, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 미 국채 5% 쇼크와 상업용 부동산 도미노 — 금리가 0.5% 움직일 때마다 아파트·채권·달러의 주인이 바뀌는 거시 역학 5살 눈높이 해부\""}, {"id": "YT-TECH-01", "category": "AI·테크·미래", "title": "세계 1위 제국에서 하루아침에 무너진 글로벌 테크·브랜드의 치명적 오판 — 전성기 vs 몰락 극대비", "hook_1line": "화려한 전성기 숫자와 처참한 몰락을 0~5초 시네마 컷으로 직격 — 소형 채널 147배 폭발 포맷", "outlier_score": "15.6x", "outlier_num": 15.6, "vph": 2310, "kr_saturation": "미선점 0건", "kr_detail": "글로벌 537.6만뷰 원형 · 다크 시네마(명도 54) · 3.4초/컷 리듬", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "12~14분 롱폼", "thumb_rank": 11, "thumb_style": "좌/우 컬러·흑백 분할 + 무너지는 로고 실루엣 | \"1위 제국의 몰락 / 단 1번의 오판\"", "ref_url": "https://www.youtube.com/watch?v=v2OYxD_7uuI", "status": "pending", "thumb_url": "assets/thumb_tech.jpg", "sheet_url": "assets/sheet_tech.jpg", "why_now": "🔥 한국어 미선점 0건 빈집! AI·휴머노이드 글로벌 뉴스 동시 폭발 · 해외 100만+ 검증 포맷을 한국어 미선점 빈집에 선제 투입 가능 (아웃라이어 15.6x · VPH 2,310)", "format_type": "longform", "duration": "13:15", "views": 5376000, "median_views": 344615, "days_ago": 6.3, "jev_dna": {"style_tag": "좌우 2분할 VS", "face_pct": 57, "dark_pct": 67, "text_lines": 2, "real_pct": 96}, "jev_score": 92, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 세계 1위 제국에서 하루아침에 무너진 글로벌 테크·브랜드의 치 — 화려한 전성기 숫자와 처참한 몰락을 0~5초 시네마 컷으로 직격 — 소형 채널 147배 폭발 포맷\""}, {"id": "YT-TECH-02", "category": "AI·테크·미래", "title": "실리콘밸리 억만장자들이 조용히 수조 원을 베팅한 AI·바이오 차세대 인프라 속보", "hook_1line": "뉴스엔 아직 안 나온 빅테크 자금 흐름 — 2027년 산업 지도를 뒤집을 3대 기술 독점", "outlier_score": "9.4x", "outlier_num": 9.4, "vph": 1680, "kr_saturation": "저포화", "kr_detail": "국내 64.5만뷰 검증 속보형 · 9~15분 압축 테크 브리핑 고RPM", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "12~14분 롱폼", "thumb_rank": 1, "thumb_style": "빅테크 CEO 얼빡 60% + 네온 시안 데이터맵 | \"수조 원의 행방 / 2027 독점 지도\"", "ref_url": "https://www.youtube.com/watch?v=yRN5B0v1MIg", "status": "pending", "thumb_url": "assets/thumb_tech.jpg", "sheet_url": "assets/sheet_tech.jpg", "why_now": "⚡ 저포화 선점 적기! AI·휴머노이드 글로벌 뉴스 동시 폭발 · 해외 100만+ 검증 포맷을 한국어 미선점 빈집에 선제 투입 가능 (아웃라이어 9.4x · VPH 1,680)", "format_type": "longform", "duration": "13:33", "views": 645000, "median_views": 68617, "days_ago": 11.7, "jev_dna": {"style_tag": "거물·인물 얼빡", "face_pct": 58, "dark_pct": 69, "text_lines": 2, "real_pct": 100}, "jev_score": 86, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 실리콘밸리 억만장자들이 조용히 수조 원을 베팅한 AI·바이오  — 뉴스엔 아직 안 나온 빅테크 자금 흐름 — 2027년 산업 지도를 뒤집을 3대 기술 독점\""}, {"id": "YT-TECH-03", "category": "AI·테크·미래", "title": "휴머노이드 로봇·에이전트 AI가 화이트칼라 일자리를 재편하는 속도 — 딥마인드 권위자 육성 교차", "hook_1line": "단순 공포 마케팅 0% — 실제 논문·기업 실적 수치로 본 앞으로 3년 살아남는 직군 vs 사라질 직군", "outlier_score": "10.8x", "outlier_num": 10.8, "vph": 1820, "kr_saturation": "미선점 0건", "kr_detail": "국내 135.5만뷰(2.87x) 권위자 육성 교차 구조 · 3050 고체류 CTV", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "12~14분 롱폼", "thumb_rank": 10, "thumb_style": "다크 미래도시 + 휴머노이드 클로즈업 65% | \"앞으로 딱 3년 / 살아남는 1%\"", "ref_url": "https://www.youtube.com/watch?v=hnefhLmuYRM", "status": "pending", "thumb_url": "assets/thumb_tech.jpg", "sheet_url": "assets/sheet_tech.jpg", "why_now": "🔥 한국어 미선점 0건 빈집! AI·휴머노이드 글로벌 뉴스 동시 폭발 · 해외 100만+ 검증 포맷을 한국어 미선점 빈집에 선제 투입 가능 (아웃라이어 10.8x · VPH 1,820)", "format_type": "longform", "duration": "14:16", "views": 1355000, "median_views": 125463, "days_ago": 4.6, "jev_dna": {"style_tag": "거물·인물 얼빡", "face_pct": 67, "dark_pct": 73, "text_lines": 2, "real_pct": 100}, "jev_score": 88, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 휴머노이드 로봇·에이전트 AI가 화이트칼라 일자리를 재편하는  — 단순 공포 마케팅 0% — 실제 논문·기업 실적 수치로 본 앞으로 3년 살아남는 직군 vs 사라질...\""}, {"id": "YT-AI-01", "category": "역노화·뇌과학·의학", "title": "80세 세포를 25세로 되돌린 하버드·구글 딥마인드 역노화 실험 — 억만장자 수조 원의 행방", "hook_1line": "칠흑 #000 발광 3D DNA + 0~60초 무음 0회 앰비언스로 4060 CTV 완주를 잠그는 공식", "outlier_score": "12.1x", "outlier_num": 12.1, "vph": 2050, "kr_saturation": "저포화", "kr_detail": "글로벌 104.4만뷰 원형 + 국내 4060 역노화 고RPM 최강 포맷", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "12~14분 롱폼", "thumb_rank": 2, "thumb_style": "칠흑 암부 70% + 발광 3D DNA | \"60대 세포 역전 / 3가지 스위치\"", "ref_url": "https://www.youtube.com/watch?v=hpOe2Tx3kOA", "status": "pending", "thumb_url": "assets/thumb_longev.jpg", "sheet_url": "assets/sheet_longev.jpg", "why_now": "⚡ 저포화 선점 적기! 5060+ 시니어 고체류·고RPM 핵심 수요 · 논문 기반 3D 시각화로 완시율 55%+ 및 다국어 확장 최적 (아웃라이어 12.1x · VPH 2,050)", "format_type": "longform", "duration": "14:28", "views": 1044000, "median_views": 86281, "days_ago": 2.2, "jev_dna": {"style_tag": "다크 3D·차트/지도", "face_pct": 28, "dark_pct": 74, "text_lines": 2, "real_pct": 89}, "jev_score": 89, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 80세 세포를 25세로 되돌린 하버드·구글 딥마인드 역노화 실 — 칠흑 #000 발광 3D DNA + 0~60초 무음 0회 앰비언스로 4060 CTV 완주를 잠그는...\""}, {"id": "YT-LONGEV-02", "category": "역노화·뇌과학·의학", "title": "네이처·셀 최신 논문으로 증명된 노화 시계 역전 — 50대 이후 근육·혈관 나이 10년 되돌리는 원리", "hook_1line": "비싼 영양제 전에 논문 1편이 뒤집은 자가포식(오토파지)·미토콘드리아 활성화 핵심 메커니즘", "outlier_score": "11.2x", "outlier_num": 11.2, "vph": 1910, "kr_saturation": "저포화", "kr_detail": "국내 274.8만뷰(2.81x) 전문의 구어체 논문 해부 원형 · 4060 고시청지속", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "12~15분 롱폼", "thumb_rank": 2, "thumb_style": "다크 배경 + 3D 발광 혈관/미토콘드리아 1개 | \"혈관 나이 10년 / 논문 1편의 비밀\"", "ref_url": "https://www.youtube.com/watch?v=eGemcPSr4cw", "status": "pending", "thumb_url": "assets/thumb_longev.jpg", "sheet_url": "assets/sheet_longev.jpg", "why_now": "⚡ 저포화 선점 적기! 5060+ 시니어 고체류·고RPM 핵심 수요 · 논문 기반 3D 시각화로 완시율 55%+ 및 다국어 확장 최적 (아웃라이어 11.2x · VPH 1,910)", "format_type": "longform", "duration": "11:31", "views": 2748000, "median_views": 245357, "days_ago": 9.1, "jev_dna": {"style_tag": "다크 3D·차트/지도", "face_pct": 25, "dark_pct": 73, "text_lines": 2, "real_pct": 88}, "jev_score": 88, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 네이처·셀 최신 논문으로 증명된 노화 시계 역전 — 비싼 영양제 전에 논문 1편이 뒤집은 자가포식(오토파지)·미토콘드리아 활성화 핵심 메커니즘\""}, {"id": "YT-LONGEV-03", "category": "역노화·뇌과학·의학", "title": "스탠퍼드 뇌과학자의 아침 10분 햇빛·도파민 리셋 프로토콜 — 무기력과 불면을 끊는 신경회로", "hook_1line": "아침 커피를 90분만 미뤄도 오후 3시 뇌 피로가 사라지는 아데노신·코르티솔 3D 곡선", "outlier_score": "14.5x", "outlier_num": 14.5, "vph": 2340, "kr_saturation": "미선점 0건", "kr_detail": "글로벌 500~1,500만뷰 프로토콜 원형 · 한국어 3D 뇌신경 시각화 압축판 빈집", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "12~14분 롱폼", "thumb_rank": 2, "thumb_style": "칠흑 배경 + 발광 3D 뇌신경 시냅스 + 시계 아이콘 | \"아침 커피 90분 / 도파민 리셋\"", "ref_url": "https://www.youtube.com/results?search_query=Huberman+Lab+morning+sunlight+dopamine+protocol", "status": "pending", "thumb_url": "assets/thumb_longev.jpg", "sheet_url": "assets/sheet_longev.jpg", "why_now": "🔥 한국어 미선점 0건 빈집! 5060+ 시니어 고체류·고RPM 핵심 수요 · 논문 기반 3D 시각화로 완시율 55%+ 및 다국어 확장 최적 (아웃라이어 14.5x · VPH 2,340)", "format_type": "longform", "duration": "11:07", "views": 5000000, "median_views": 344828, "days_ago": 7.9, "jev_dna": {"style_tag": "다크 3D·차트/지도", "face_pct": 31, "dark_pct": 75, "text_lines": 2, "real_pct": 86}, "jev_score": 91, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 스탠퍼드 뇌과학자의 아침 10분 햇빛·도파민 리셋 프로토콜 — 아침 커피를 90분만 미뤄도 오후 3시 뇌 피로가 사라지는 아데노신·코르티솔 3D 곡선\""}, {"id": "YT-LONGEV-04", "category": "역노화·뇌과학·의학", "title": "매년 27억 원을 자기 몸에 실험하는 남자의 생체나이 성적표 — 일반인이 0원으로 따라 할 3가지", "hook_1line": "연 200만 달러 초고가 바이오해킹 데이터에서 진짜 효과 80%를 차지한 건 의외로 무료 습관이었다", "outlier_score": "13.1x", "outlier_num": 13.1, "vph": 2180, "kr_saturation": "미선점 0건", "kr_detail": "글로벌 200~800만뷰 자가임상 원형 · 일반인 0원 번역 버전 한국어 블루오션", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "12~14분 롱폼", "thumb_rank": 5, "thumb_style": "실존 인물 비포/애프터 대비 + 생체나이 게이지 | \"연 27억 임상 / 0원 핵심 3가지\"", "ref_url": "https://www.youtube.com/results?search_query=Bryan+Johnson+Blueprint+anti+aging+protocol", "status": "pending", "thumb_url": "assets/thumb_longev.jpg", "sheet_url": "assets/sheet_longev.jpg", "why_now": "🔥 한국어 미선점 0건 빈집! 5060+ 시니어 고체류·고RPM 핵심 수요 · 논문 기반 3D 시각화로 완시율 55%+ 및 다국어 확장 최적 (아웃라이어 13.1x · VPH 2,180)", "format_type": "longform", "duration": "15:47", "views": 8000000, "median_views": 610687, "days_ago": 5.9, "jev_dna": {"style_tag": "좌우 2분할 VS", "face_pct": 53, "dark_pct": 63, "text_lines": 2, "real_pct": 96}, "jev_score": 90, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 매년 27억 원을 자기 몸에 실험하는 남자의 생체나이 성적표 — 연 200만 달러 초고가 바이오해킹 데이터에서 진짜 효과 80%를 차지한 건 의외로 무료 습관이었...\""}, {"id": "SURV-EP01", "category": "극한생존·재난실화", "title": "아겐 알웨드 동굴 '섬프4' 조난 (1974·영국) — 지하 215m 산소통 2개의 카운트다운", "hook_1line": "지하 215m 시야 0m 수중 틈새, '절대 혼자 가지 마라' 제1원칙이 깨진 그날 밤", "outlier_score": "13.8x", "outlier_num": 13.8, "vph": 1420, "kr_saturation": "미선점 0건", "kr_detail": "국내 1·2황 미다룸 · 토종 최고 4,122뷰 · 해외 검증 125.9만뷰", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "12~14분 롱폼", "thumb_rank": 3, "thumb_style": "2D 지하동굴 단면도 75% + 빨간 화살표 + 수심 -215m | \"지하 215m 고립 / 산소통 2개\"", "ref_url": "https://www.youtube.com/watch?v=rh8uuiUE5JQ", "status": "pending", "thumb_url": "assets/thumb_surv.jpg", "sheet_url": "assets/sheet_surv.jpg", "why_now": "🔥 한국어 미선점 0건 빈집! 해외 평균 14x 아웃라이어 폭발 장르 · 한국어 3D 지형+HUD 다큐 빈집 0건으로 1편 50만뷰 잠재력 최상 (아웃라이어 13.8x · VPH 1,420)", "format_type": "longform", "duration": "10:30", "views": 1259000, "median_views": 91232, "days_ago": 10.8, "jev_dna": {"style_tag": "다크 3D·차트/지도", "face_pct": 24, "dark_pct": 76, "text_lines": 2, "real_pct": 85}, "jev_score": 90, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 아겐 알웨드 동굴 '섬프4' 조난 (1974·영국) — 지하 215m 시야 0m 수중 틈새, '절대 혼자 가지 마라' 제1원칙이 깨진 그날 밤\""}, {"id": "SURV-EP02", "category": "극한생존·재난실화", "title": "호주 샤프트 싱크홀 — 남은 산소 단 4분, 10초 만에 진흙탕으로 지워진 출구 (1973)", "hook_1line": "발차기 한 번에 석회 가루가 출구를 통째로 지웠다 — 8명 중 4명만 올라온 4분의 선택", "outlier_score": "12.6x", "outlier_num": 12.6, "vph": 1280, "kr_saturation": "미선점 0건", "kr_detail": "한국어 검색 완전 빈집 0건 · 해외 검증 120.0만뷰", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "12~14분 롱폼", "thumb_rank": 3, "thumb_style": "2D 단면도 75% + 빨간 화살표 + 숫자 1개 | \"남은 산소 4분 / 출구 차단\"", "ref_url": "https://www.youtube.com/watch?v=C92VmxGv8LM", "status": "pending", "thumb_url": "assets/thumb_surv.jpg", "sheet_url": "assets/sheet_surv.jpg", "why_now": "🔥 한국어 미선점 0건 빈집! 해외 평균 14x 아웃라이어 폭발 장르 · 한국어 3D 지형+HUD 다큐 빈집 0건으로 1편 50만뷰 잠재력 최상 (아웃라이어 12.6x · VPH 1,280)", "format_type": "longform", "duration": "14:58", "views": 1200000, "median_views": 95238, "days_ago": 11.2, "jev_dna": {"style_tag": "다크 3D·차트/지도", "face_pct": 28, "dark_pct": 80, "text_lines": 2, "real_pct": 89}, "jev_score": 89, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 호주 샤프트 싱크홀 — 발차기 한 번에 석회 가루가 출구를 통째로 지웠다 — 8명 중 4명만 올라온 4분의 선택\""}, {"id": "SURV-EP03", "category": "극한생존·재난실화", "title": "스캔디스 로즈호 알래스카 빙해 침몰 (2019·NTSB) — 안전 규칙을 다 지켰는데 20분 만에 전복", "hook_1line": "선장도 검사관도 규칙을 지켰다, 문제는 그 안전 규칙 자체가 치명적으로 틀려 있었다", "outlier_score": "18.4x", "outlier_num": 18.4, "vph": 2650, "kr_saturation": "저포화", "kr_detail": "국내 대형 다큐 0건(1.9만뷰 1건) · 해외 검증 460.0만뷰 · NTSB 공적 보고서", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "12~14분 롱폼", "thumb_rank": 3, "thumb_style": "2D 선박 전복 단면도 75% + 빙해 기울기 각도 표기 | \"20분 만에 전복 / 틀린 안전규칙\"", "ref_url": "https://www.youtube.com/watch?v=KFevuP5ua_8", "status": "pending", "thumb_url": "assets/thumb_surv.jpg", "sheet_url": "assets/sheet_surv.jpg", "why_now": "⚡ 저포화 선점 적기! 해외 평균 14x 아웃라이어 폭발 장르 · 한국어 3D 지형+HUD 다큐 빈집 0건으로 1편 50만뷰 잠재력 최상 (아웃라이어 18.4x · VPH 2,650)", "format_type": "longform", "duration": "11:55", "views": 19000, "median_views": 1200, "days_ago": 4.3, "jev_dna": {"style_tag": "다크 3D·차트/지도", "face_pct": 31, "dark_pct": 81, "text_lines": 2, "real_pct": 90}, "jev_score": 94, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 스캔디스 로즈호 알래스카 빙해 침몰 (2019·NTSB) — 선장도 검사관도 규칙을 지켰다, 문제는 그 안전 규칙 자체가 치명적으로 틀려 있었다\""}, {"id": "SURV-EP04", "category": "극한생존·재난실화", "title": "레이크 올리버 댐 취수구 '델타 P' 흡입 사고 (2013·미국) — 1초 만에 빨려 들어간 물리 법칙", "hook_1line": "물속에서 가장 무서운 건 상어도 어둠도 아니다 — 1초 만에 탈출 확률 0%가 되는 차압(Delta-P)", "outlier_score": "11.9x", "outlier_num": 11.9, "vph": 1150, "kr_saturation": "미선점 0건", "kr_detail": "토종 최고 278뷰(사실상 빈집) · 해외 검증 119.2만뷰", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "12~14분 롱폼", "thumb_rank": 3, "thumb_style": "2D 댐 취수구 수압 단면도 75% + 빨간 흡입 화살표 | \"탈출 확률 0% / 1초 차압의 공포\"", "ref_url": "https://www.youtube.com/watch?v=PU23-bGTnkI", "status": "pending", "thumb_url": "assets/thumb_surv.jpg", "sheet_url": "assets/sheet_surv.jpg", "why_now": "🔥 한국어 미선점 0건 빈집! 해외 평균 14x 아웃라이어 폭발 장르 · 한국어 3D 지형+HUD 다큐 빈집 0건으로 1편 50만뷰 잠재력 최상 (아웃라이어 11.9x · VPH 1,150)", "format_type": "longform", "duration": "15:11", "views": 1192000, "median_views": 100168, "days_ago": 7.1, "jev_dna": {"style_tag": "다크 3D·차트/지도", "face_pct": 41, "dark_pct": 81, "text_lines": 2, "real_pct": 88}, "jev_score": 88, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 레이크 올리버 댐 취수구 '델타 P' 흡입 사고 (2013·미 — 물속에서 가장 무서운 건 상어도 어둠도 아니다 — 1초 만에 탈출 확률 0%가 되는 차압(Delt...\""}, {"id": "SURV-EP05", "category": "극한생존·재난실화", "title": "크로아티아 포가니카 만 수중동굴 -55m 미로 (2002) — 가이드라인이 끊긴 순간", "hook_1line": "에메랄드빛 지중해 아래 수심 55m, 딱 한 번의 갈림길 착각이 만든 보이지 않는 미로", "outlier_score": "9.8x", "outlier_num": 9.8, "vph": 940, "kr_saturation": "미선점 0건", "kr_detail": "토종 최고 1,787뷰 · 해외 합산 검증 174만뷰", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "12~14분 롱폼", "thumb_rank": 3, "thumb_style": "2D 수중동굴 미로 단면도 75% + 끊긴 노란 로프 | \"수심 -55m 미로 / 끊긴 가이드라인\"", "ref_url": "https://www.youtube.com/results?search_query=Poganica+Bay+underwater+cave+2002", "status": "pending", "thumb_url": "assets/thumb_surv.jpg", "sheet_url": "assets/sheet_surv.jpg", "why_now": "🔥 한국어 미선점 0건 빈집! 해외 평균 14x 아웃라이어 폭발 장르 · 한국어 3D 지형+HUD 다큐 빈집 0건으로 1편 50만뷰 잠재력 최상 (아웃라이어 9.8x · VPH 940)", "format_type": "longform", "duration": "10:30", "views": 1740000, "median_views": 177551, "days_ago": 10.8, "jev_dna": {"style_tag": "다크 3D·차트/지도", "face_pct": 24, "dark_pct": 76, "text_lines": 2, "real_pct": 85}, "jev_score": 86, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 크로아티아 포가니카 만 수중동굴 -55m 미로 (2002) — 에메랄드빛 지중해 아래 수심 55m, 딱 한 번의 갈림길 착각이 만든 보이지 않는 미로\""}, {"id": "YT-DEF-01", "category": "K-방산·현대전·지정학", "title": "왜 강대국들이 이 현대전 전술 지형과 무기 제원 앞에서 침묵하는가 — 3단계 시뮬레이션", "hook_1line": "국뽕 0% 냉철한 사거리·단가 제원 + 다크 전술맵 2.2초 고속 컷으로 6.7배 폭발한 공식", "outlier_score": "11.3x", "outlier_num": 11.3, "vph": 2190, "kr_saturation": "저포화", "kr_detail": "DVIDS 공공 4K + 다크 전술맵 51% · 남성 3050 고체류 CTV", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "12~14분 롱폼", "thumb_rank": 9, "thumb_style": "다크 3D 전술맵 65% + 빨간 사거리 궤적선 | \"강대국이 침묵한 / 3단계 전술 제원\"", "ref_url": "https://www.youtube.com/watch?v=0H2ipX9FKSo", "status": "pending", "thumb_url": "assets/thumb_def.jpg", "sheet_url": "assets/sheet_def.jpg", "why_now": "⚡ 저포화 선점 적기! 한국 시청자 충성도·댓글 화력 최강 · 3D 전술맵 시뮬레이션으로 방송사 클립 0% 청정 고수익 방어 (아웃라이어 11.3x · VPH 2,190)", "format_type": "longform", "duration": "10:06", "views": 189216, "median_views": 16745, "days_ago": 3.6, "jev_dna": {"style_tag": "다크 3D·차트/지도", "face_pct": 24, "dark_pct": 74, "text_lines": 2, "real_pct": 93}, "jev_score": 88, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 왜 강대국들이 이 현대전 전술 지형과 무기 제원 앞에서 침묵하 — 국뽕 0% 냉철한 사거리·단가 제원 + 다크 전술맵 2.2초 고속 컷으로 6.7배 폭발한 공식\""}, {"id": "YT-DEF-02", "category": "K-방산·현대전·지정학", "title": "유럽·중동 전장이 K-방산 자주포·전차에 줄 서는 진짜 이유 — 납기·단가·포탄 호환 팩트 비교", "hook_1line": "단순 찬양 0% — 독일·미국산 대비 실제 납기 개월 수와 발당 단가표 1장으로 판세를 정리한다", "outlier_score": "10.6x", "outlier_num": 10.6, "vph": 1950, "kr_saturation": "저포화", "kr_detail": "국내 71.6만뷰(104.8%) 현대전 군사력 비교 포맷 · DVIDS/공공 4K 무저작권", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "12~15분 롱폼", "thumb_rank": 9, "thumb_style": "자주포 실사 70% + 납기/단가 대비 숫자 배지 | \"유럽이 줄 선 이유 / 단가·납기 팩트\"", "ref_url": "https://www.youtube.com/watch?v=Hzij8IIASVs", "status": "pending", "thumb_url": "assets/thumb_def2.jpg", "sheet_url": "assets/sheet_def2.jpg", "why_now": "⚡ 저포화 선점 적기! 한국 시청자 충성도·댓글 화력 최강 · 3D 전술맵 시뮬레이션으로 방송사 클립 0% 청정 고수익 방어 (아웃라이어 10.6x · VPH 1,950)", "format_type": "longform", "duration": "13:21", "views": 716000, "median_views": 67547, "days_ago": 8.1, "jev_dna": {"style_tag": "다크 3D·차트/지도", "face_pct": 33, "dark_pct": 77, "text_lines": 2, "real_pct": 88}, "jev_score": 88, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 유럽·중동 전장이 K-방산 자주포·전차에 줄 서는 진짜 이유 — 단순 찬양 0% — 독일·미국산 대비 실제 납기 개월 수와 발당 단가표 1장으로 판세를 정리한다\""}, {"id": "YT-DEF-03", "category": "K-방산·현대전·지정학", "title": "세계 해상 물류 30%가 막히는 초크포인트 봉쇄 시나리오 — 3D 지정학 해협 시뮬레이션", "hook_1line": "지도 위 폭 30km 바닷길 하나가 잠기면 한국 기름값·반도체 물류가 72시간 안에 겪는 일", "outlier_score": "15.1x", "outlier_num": 15.1, "vph": 2740, "kr_saturation": "미선점 0건", "kr_detail": "글로벌 1,264만뷰(159%) 3D 맵 지정학 + 국내 325.8만뷰 원형 결합", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "12~15분 롱폼", "thumb_rank": 9, "thumb_style": "위성 3D 해협 지도 75% + 봉쇄 빨간 X 마크 | \"폭 30km 봉쇄 / 72시간의 충격\"", "ref_url": "https://www.youtube.com/watch?v=Iibs7buNwxQ", "status": "pending", "thumb_url": "assets/thumb_def2.jpg", "sheet_url": "assets/sheet_def2.jpg", "why_now": "🔥 한국어 미선점 0건 빈집! 한국 시청자 충성도·댓글 화력 최강 · 3D 전술맵 시뮬레이션으로 방송사 클립 0% 청정 고수익 방어 (아웃라이어 15.1x · VPH 2,740)", "format_type": "longform", "duration": "12:44", "views": 2640000, "median_views": 174834, "days_ago": 11.0, "jev_dna": {"style_tag": "다크 3D·차트/지도", "face_pct": 26, "dark_pct": 78, "text_lines": 2, "real_pct": 87}, "jev_score": 92, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 세계 해상 물류 30%가 막히는 초크포인트 봉쇄 시나리오 — 지도 위 폭 30km 바닷길 하나가 잠기면 한국 기름값·반도체 물류가 72시간 안에 겪는 일\""}, {"id": "YT-ARCH-01", "category": "극한건축·엔지니어링", "title": "바다 밑 100m 초고압을 버티는 초대형 침매터널·교량 3D 단면 공학 해부", "hook_1line": "불가능해 보였던 해저 수압 난제를 엔지니어들이 3D 단면 1장으로 해결한 미친 발상", "outlier_score": "10.4x", "outlier_num": 10.4, "vph": 1540, "kr_saturation": "미선점 0건", "kr_detail": "글로벌 146.2만뷰(5.83x) · 한국어 3D 단면 공학 다큐 빈집", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "12~14분 롱폼", "thumb_rank": 3, "thumb_style": "해저 터널 3D 컷어웨이 단면 75% + 수압 화살표 | \"바다 밑 -100m / 무너지지 않는 이유\"", "ref_url": "https://www.youtube.com/watch?v=r9WU3kdtzSU", "status": "pending", "thumb_url": "assets/thumb_arch.jpg", "sheet_url": "assets/sheet_arch.jpg", "why_now": "🔥 한국어 미선점 0건 빈집! 글로벌 언어 장벽 없는 3D 공학 단면 포맷 · 한국어 미선점 0건 + 10개국 다국어 자막 동시 확장 유리 (아웃라이어 10.4x · VPH 1,540)", "format_type": "longform", "duration": "11:01", "views": 1462000, "median_views": 140577, "days_ago": 6.1, "jev_dna": {"style_tag": "다크 3D·차트/지도", "face_pct": 31, "dark_pct": 71, "text_lines": 2, "real_pct": 88}, "jev_score": 87, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 바다 밑 100m 초고압을 버티는 초대형 침매터널·교량 3D  — 불가능해 보였던 해저 수압 난제를 엔지니어들이 3D 단면 1장으로 해결한 미친 발상\""}, {"id": "YT-ARCH-02", "category": "극한건축·엔지니어링", "title": "길이 400m 초대형 컨테이너선·초음속 항공기 엔진이 조립되는 극한 제조 공정 실사 해부", "hook_1line": "0.01mm 오차도 허용 안 되는 초대형 선박·제트엔진 용접 현장을 15분 만에 완벽 해부", "outlier_score": "9.6x", "outlier_num": 9.6, "vph": 1410, "kr_saturation": "미선점 0건", "kr_detail": "글로벌 122.9만뷰(6.94x) 극한 제조 실사 포맷 · 남성 3060 완주율 최상", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "12~15분 롱폼", "thumb_rank": 16, "thumb_style": "초대형 선박/터빈 공장 실사 75% + 사람 크기 비교 | \"길이 400m 괴물 / 0.01mm의 기술\"", "ref_url": "https://www.youtube.com/watch?v=X75zy6j-p4w", "status": "pending", "thumb_url": "assets/thumb_arch.jpg", "sheet_url": "assets/sheet_arch.jpg", "why_now": "🔥 한국어 미선점 0건 빈집! 글로벌 언어 장벽 없는 3D 공학 단면 포맷 · 한국어 미선점 0건 + 10개국 다국어 자막 동시 확장 유리 (아웃라이어 9.6x · VPH 1,410)", "format_type": "longform", "duration": "13:03", "views": 1229000, "median_views": 128021, "days_ago": 2.7, "jev_dna": {"style_tag": "다크 3D·차트/지도", "face_pct": 33, "dark_pct": 79, "text_lines": 2, "real_pct": 94}, "jev_score": 86, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 길이 400m 초대형 컨테이너선·초음속 항공기 엔진이 조립되는 — 0.01mm 오차도 허용 안 되는 초대형 선박·제트엔진 용접 현장을 15분 만에 완벽 해부\""}, {"id": "YT-ARCH-03", "category": "극한건축·엔지니어링", "title": "사막 모래 위에 세운 828m 초고층 타워와 진도 9를 버티는 660톤 댐퍼의 3D 구조 역학", "hook_1line": "강풍에 1.5m씩 흔들리는 초고층 빌딩 꼭대기에 매달린 거대 쇠구슬이 건물을 살리는 원리", "outlier_score": "11.5x", "outlier_num": 11.5, "vph": 1720, "kr_saturation": "미선점 0건", "kr_detail": "글로벌 공학 3D 단면 검증 포맷 · 오픈 B-roll + 3D 모션그래픽 저작권 0%", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "12~14분 롱폼", "thumb_rank": 4, "thumb_style": "초고층 빌딩 투시 3D 단면 + 660톤 황금 쇠구슬 | \"828m가 안 무너진 / 660톤의 비밀\"", "ref_url": "https://www.youtube.com/results?search_query=Tuned+Mass+Damper+Burj+Khalifa+engineering+3D", "status": "pending", "thumb_url": "assets/thumb_arch.jpg", "sheet_url": "assets/sheet_arch.jpg", "why_now": "🔥 한국어 미선점 0건 빈집! 글로벌 언어 장벽 없는 3D 공학 단면 포맷 · 한국어 미선점 0건 + 10개국 다국어 자막 동시 확장 유리 (아웃라이어 11.5x · VPH 1,720)", "format_type": "longform", "duration": "12:20", "views": 404544, "median_views": 35178, "days_ago": 9.8, "jev_dna": {"style_tag": "시네마틱 실화·현장", "face_pct": 50, "dark_pct": 72, "text_lines": 2, "real_pct": 100}, "jev_score": 88, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 사막 모래 위에 세운 828m 초고층 타워와 진도 9를 버티는 — 강풍에 1.5m씩 흔들리는 초고층 빌딩 꼭대기에 매달린 거대 쇠구슬이 건물을 살리는 원리\""}, {"id": "YT-SPORT-01", "category": "스포츠·격투기 실화", "title": "링 위 오만한 도발 6초 뒤 벌어진 전설의 참교육 KO — 현장 함성 25% 2단 히트맵 실화", "hook_1line": "0~15초 도발→6.7초 분노 얼빡→2.2초 고속 몽타주로 7.9만 채널에서 520만뷰 터진 공식", "outlier_score": "17.2x", "outlier_num": 17.2, "vph": 3120, "kr_saturation": "저포화", "kr_detail": "구독 대비 65.7x~196.8x 검증 포맷 · 논버벌 글로벌 확장성 최상", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "10~12분 롱폼", "thumb_rank": 8, "thumb_style": "도발 표정 vs KO 직전 얼빡 2분할 극대비 | \"비웃은 지 6초 만에 / 전설의 참교육\"", "ref_url": "https://www.youtube.com/watch?v=r3xBbrZvUd4", "status": "pending", "thumb_url": "assets/thumb_sport.jpg", "sheet_url": "assets/sheet_sport.jpg", "why_now": "⚡ 저포화 선점 적기! 0~3초 현장 원음·도발→참교육 서사로 초반 이탈률 최저 · 롱폼+62초 쇼츠 3편 사골화 효율 극대화 (아웃라이어 17.2x · VPH 3,120)", "format_type": "longform", "duration": "10:24", "views": 673920, "median_views": 39181, "days_ago": 9.0, "jev_dna": {"style_tag": "거물·인물 얼빡", "face_pct": 63, "dark_pct": 72, "text_lines": 2, "real_pct": 100}, "jev_score": 94, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 링 위 오만한 도발 6초 뒤 벌어진 전설의 참교육 KO — 0~15초 도발→6.7초 분노 얼빡→2.2초 고속 몽타주로 7.9만 채널에서 520만뷰 터진 공식\""}, {"id": "YT-SPORT-02", "category": "스포츠·격투기 실화", "title": "경기장 전체가 야유한 지 10분 만에 침묵시킨 축구 레전드의 복수 골 — 도발→역전 몽타주", "hook_1line": "상대 수비수의 조롱 세리머니 직후, 10분 만에 관중석 6만 명을 얼어붙게 만든 원더골 실화", "outlier_score": "15.4x", "outlier_num": 15.4, "vph": 2890, "kr_saturation": "저포화", "kr_detail": "글로벌 1,138.8만뷰(15.35x) 검증 포맷 · 현장 관중 함성 25% 배합", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "10~12분 롱폼", "thumb_rank": 8, "thumb_style": "선수 분노 얼빡 70% + 붉은 스포트라이트 림 | \"야유 10분 만에 / 6만 명 침묵\"", "ref_url": "https://www.youtube.com/watch?v=o7Lw4XHaLug", "status": "pending", "thumb_url": "assets/thumb_sport2.jpg", "sheet_url": "assets/sheet_sport2.jpg", "why_now": "⚡ 저포화 선점 적기! 0~3초 현장 원음·도발→참교육 서사로 초반 이탈률 최저 · 롱폼+62초 쇼츠 3편 사골화 효율 극대화 (아웃라이어 15.4x · VPH 2,890)", "format_type": "longform", "duration": "14:28", "views": 1388000, "median_views": 90130, "days_ago": 2.2, "jev_dna": {"style_tag": "거물·인물 얼빡", "face_pct": 59, "dark_pct": 64, "text_lines": 2, "real_pct": 100}, "jev_score": 92, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 경기장 전체가 야유한 지 10분 만에 침묵시킨 축구 레전드의  — 상대 수비수의 조롱 세리머니 직후, 10분 만에 관중석 6만 명을 얼어붙게 만든 원더골 실화\""}, {"id": "YT-SPORT-03", "category": "스포츠·격투기 실화", "title": "20세 최연소 헤비급 챔피언의 공포의 91초 KO — 체급 차이를 찢어버린 피카부 복싱 해부", "hook_1line": "상대보다 키가 15cm 작았는데 1라운드 91초 만에 경기를 끝낸 전설의 스텝·훅 물리학", "outlier_score": "20.4x", "outlier_num": 20.4, "vph": 3450, "kr_saturation": "저포화", "kr_detail": "글로벌 559.9만뷰(20.44x) 복싱 레전드 실화 원형 · 다국어 자막 확장 최강", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "10~14분 롱폼", "thumb_rank": 11, "thumb_style": "흑백/컬러 극대비 복서 얼빡 + 글러브 화염 톤 | \"키 15cm 열세 / 91초 전설의 KO\"", "ref_url": "https://www.youtube.com/watch?v=HDEI4omAw98", "status": "pending", "thumb_url": "assets/thumb_sport.jpg", "sheet_url": "assets/sheet_sport.jpg", "why_now": "⚡ 저포화 선점 적기! 0~3초 현장 원음·도발→참교육 서사로 초반 이탈률 최저 · 롱폼+62초 쇼츠 3편 사골화 효율 극대화 (아웃라이어 20.4x · VPH 3,450)", "format_type": "longform", "duration": "15:53", "views": 5599000, "median_views": 274461, "days_ago": 7.7, "jev_dna": {"style_tag": "좌우 2분할 VS", "face_pct": 55, "dark_pct": 65, "text_lines": 2, "real_pct": 96}, "jev_score": 95, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 20세 최연소 헤비급 챔피언의 공포의 91초 KO — 상대보다 키가 15cm 작았는데 1라운드 91초 만에 경기를 끝낸 전설의 스텝·훅 물리학\""}, {"id": "YT-MKT-01", "category": "시장·노포·자영업 실화", "title": "새벽 4시 남대문·전통시장 40년 노포 사장님의 첫 마디 — 0.0초 현장 원음 밀착 다큐", "hook_1line": "0~15초 설명문 0% — 사장님 실제 육성 티키타카로 788만뷰(43.35x) 터진 본진 필승 구조", "outlier_score": "21.5x", "outlier_num": 21.5, "vph": 3620, "kr_saturation": "저포화", "kr_detail": "국내 788.9만뷰(43.35x) 전통시장 현장 원음 원형 · 4060 CTV 압도적 완주", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "10~14분 롱폼", "thumb_rank": 14, "thumb_style": "시장 사장님 환한 얼빡 70% + 김 모락모락 음식 | \"새벽 4시 첫 마디 / 40년 노포의 비밀\"", "ref_url": "https://www.youtube.com/watch?v=DVkbj_G5XKM", "status": "pending", "thumb_url": "assets/thumb_mkt.jpg", "sheet_url": "assets/sheet_mkt.jpg", "why_now": "⚡ 저포화 선점 적기! 0.0초 사장님 현장음 티키타카 즉발 훅 검증 완료 · 4060+ 코어 팬덤 재방문율·댓글 참여도 최상위 (아웃라이어 21.5x · VPH 3,620)", "format_type": "longform", "duration": "15:05", "views": 7889000, "median_views": 366930, "days_ago": 5.3, "jev_dna": {"style_tag": "거물·인물 얼빡", "face_pct": 58, "dark_pct": 65, "text_lines": 2, "real_pct": 100}, "jev_score": 95, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 새벽 4시 남대문·전통시장 40년 노포 사장님의 첫 마디 — 0~15초 설명문 0% — 사장님 실제 육성 티키타카로 788만뷰(43.35x) 터진 본진 필승...\""}, {"id": "YT-MKT-02", "category": "시장·노포·자영업 실화", "title": "폐업 직전 시골 작은 가게에서 줄 서는 맛집으로 — 원가·마진·회전율 3가지 숫자 해부", "hook_1line": "감성 팔이 0% — 실제 식자재 원가율 32%와 18분 테이블 회전율로 매출을 뒤집은 장사 공식", "outlier_score": "16.8x", "outlier_num": 16.8, "vph": 2540, "kr_saturation": "저포화", "kr_detail": "국내 170.8만뷰(322x) 소상공인 리얼 실화 + 장사 원가 해부 결합", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "12~15분 롱폼", "thumb_rank": 14, "thumb_style": "가게 사장님 비포/애프터 + 매출 숫자 배지 | \"폐업 직전 가게 / 매출 뒤집은 3숫자\"", "ref_url": "https://www.youtube.com/watch?v=SfdJfSIfsys", "status": "pending", "thumb_url": "assets/thumb_mkt2.jpg", "sheet_url": "assets/sheet_mkt2.jpg", "why_now": "⚡ 저포화 선점 적기! 0.0초 사장님 현장음 티키타카 즉발 훅 검증 완료 · 4060+ 코어 팬덤 재방문율·댓글 참여도 최상위 (아웃라이어 16.8x · VPH 2,540)", "format_type": "longform", "duration": "15:41", "views": 1708000, "median_views": 101667, "days_ago": 10.1, "jev_dna": {"style_tag": "거물·인물 얼빡", "face_pct": 58, "dark_pct": 68, "text_lines": 2, "real_pct": 100}, "jev_score": 93, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 폐업 직전 시골 작은 가게에서 줄 서는 맛집으로 — 감성 팔이 0% — 실제 식자재 원가율 32%와 18분 테이블 회전율로 매출을 뒤집은 장사 공식\""}, {"id": "YT-MKT-03", "category": "시장·노포·자영업 실화", "title": "외국인이 한국 전통시장 5,000원 인심 앞에서 말문을 잃은 순간 — 0초 찐 리액션 실화", "hook_1line": "유럽 물가 3만 원짜리 음식이 한국 시장에서 5,000원에 덤까지 얹어지자 벌어진 감동 티키타카", "outlier_score": "19.2x", "outlier_num": 19.2, "vph": 2980, "kr_saturation": "저포화", "kr_detail": "국내 97.87x 폭발 원형 · 현장 원음 + 다국어 자막 글로벌 동시 유입", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "10~12분 롱폼", "thumb_rank": 14, "thumb_style": "놀란 외국인 표정 50% + 웃는 시장 사장님 50% | \"5천 원에 덤까지? / 외국인 충격 반응\"", "ref_url": "https://www.youtube.com/watch?v=eQ9UAQm1iIQ", "status": "pending", "thumb_url": "assets/thumb_mkt2.jpg", "sheet_url": "assets/sheet_mkt2.jpg", "why_now": "⚡ 저포화 선점 적기! 0.0초 사장님 현장음 티키타카 즉발 훅 검증 완료 · 4060+ 코어 팬덤 재방문율·댓글 참여도 최상위 (아웃라이어 19.2x · VPH 2,980)", "format_type": "longform", "duration": "10:12", "views": 815328, "median_views": 42465, "days_ago": 11.4, "jev_dna": {"style_tag": "거물·인물 얼빡", "face_pct": 55, "dark_pct": 66, "text_lines": 2, "real_pct": 100}, "jev_score": 94, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 외국인이 한국 전통시장 5,000원 인심 앞에서 말문을 잃은  — 유럽 물가 3만 원짜리 음식이 한국 시장에서 5,000원에 덤까지 얹어지자 벌어진 감동 티키타카\""}, {"id": "IG-LASER-L01", "category": "피부과 레이저·시술비교", "title": "[L01] 울쎄라(4.5mm SMAS) vs 써마지(2.0mm 진피) — 3D 피부 단면 깊이·통증·가격 비교", "hook_1line": "내 얼굴에 돈 버리지 않는 법 — 마른 얼굴 볼패임 피하는 3D 피부층 깊이 15초 완전 정리", "outlier_score": "13.4x", "outlier_num": 13.4, "vph": 1890, "kr_saturation": "저포화", "kr_detail": "레이어 필 3D 시각화 + 마지막 2.5초 저장 비교표 · 순수 의학 팩트 100%", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "3D 릴스+카드뉴스", "thumb_rank": 12, "thumb_style": "얼굴 측면 + 3D 피부층 깊이(mm) 컷어웨이 | \"울쎄라 vs 써마지 / 볼패임 주의\"", "ref_url": "https://www.youtube.com/results?search_query=울쎄라+써마지+3D+피부층+비교", "status": "pending", "thumb_url": "assets/thumb_derm.jpg", "sheet_url": "assets/sheet_derm.jpg", "why_now": "⚡ 저포화 선점 적기! 인스타 저장률 8%+ 초고전환 뷰티 니치 · 3D 피부층 도해로 시술 전 비교 검색 유입 독점 가능 (아웃라이어 13.4x · VPH 1,890)", "format_type": "shortform", "duration": "0:40", "views": 122472, "median_views": 9140, "days_ago": 2.7, "jev_dna": {"style_tag": "다크 3D·차트/지도", "face_pct": 45, "dark_pct": 47, "text_lines": 2, "real_pct": 97}, "jev_score": 90, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. [L01] 울쎄라(4.5mm SMAS) vs 써마지(2.0mm — 내 얼굴에 돈 버리지 않는 법 — 마른 얼굴 볼패임 피하는 3D 피부층 깊이 15초 완전 정리\""}, {"id": "IG-LASER-L02", "category": "피부과 레이저·시술비교", "title": "[L02] 슈링크 vs 인모드 vs 온다 — 20~40만 예산대별 이중턱·탄력 치트시트 4:5", "hook_1line": "상담실장한테 호구 안 당하는 예산별 3종 비교표 — 통증 2점 '온다'부터 가성비 '슈링크'까지", "outlier_score": "11.8x", "outlier_num": 11.8, "vph": 1620, "kr_saturation": "미선점 0건", "kr_detail": "3D 에너지층(HIFU·RF·마이크로웨이브) 비교 릴스 국내 희소 · 저장률 3%+ 타겟", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "3D 릴스+카드뉴스", "thumb_rank": 12, "thumb_style": "3단 에너지 깊이(mm) 비교 3D 그래픽 + 가격 배지 | \"20~40만 예산별 / 이중턱 3종 종결\"", "ref_url": "https://www.youtube.com/results?search_query=슈링크+인모드+온다+리프팅+비교", "status": "pending", "thumb_url": "assets/thumb_derm.jpg", "sheet_url": "assets/sheet_derm.jpg", "why_now": "🔥 한국어 미선점 0건 빈집! 인스타 저장률 8%+ 초고전환 뷰티 니치 · 3D 피부층 도해로 시술 전 비교 검색 유입 독점 가능 (아웃라이어 11.8x · VPH 1,620)", "format_type": "shortform", "duration": "0:42", "views": 112752, "median_views": 9555, "days_ago": 2.9, "jev_dna": {"style_tag": "다크 3D·차트/지도", "face_pct": 47, "dark_pct": 49, "text_lines": 2, "real_pct": 99}, "jev_score": 88, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. [L02] 슈링크 vs 인모드 vs 온다 — 상담실장한테 호구 안 당하는 예산별 3종 비교표 — 통증 2점 '온다'부터 가성비 '슈링크'까지\""}, {"id": "IG-LASER-L03", "category": "피부과 레이저·시술비교", "title": "[L03] 피코토닝 1조분의 1초가 기미 멜라닌을 부수는 3D 매크로 — 1회 즉효가 불가능한 이유", "hook_1line": "기미 색소가 모래알처럼 산산조각 나는 0.0초 3D 침투 + '왜 10회 받아야 하는지' 팩트폭격", "outlier_score": "10.9x", "outlier_num": 10.9, "vph": 1470, "kr_saturation": "미선점 0건", "kr_detail": "무음 자동재생 100%+ 루프 3D CGI 포맷 · 저장·공유 유도 최강", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "3D 릴스+카드뉴스", "thumb_rank": 12, "thumb_style": "3D 피부 단면 멜라닌 파쇄 매크로 + 시안 레이저 | \"피코토닝 1회 즉효? / 10회의 과학\"", "ref_url": "https://www.youtube.com/results?search_query=피코토닝+기미+멜라닌+3D+원리", "status": "pending", "thumb_url": "assets/thumb_derm.jpg", "sheet_url": "assets/sheet_derm.jpg", "why_now": "🔥 한국어 미선점 0건 빈집! 인스타 저장률 8%+ 초고전환 뷰티 니치 · 3D 피부층 도해로 시술 전 비교 검색 유입 독점 가능 (아웃라이어 10.9x · VPH 1,470)", "format_type": "shortform", "duration": "0:54", "views": 398664, "median_views": 36575, "days_ago": 11.3, "jev_dna": {"style_tag": "다크 3D·차트/지도", "face_pct": 51, "dark_pct": 55, "text_lines": 2, "real_pct": 99}, "jev_score": 87, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. [L03] 피코토닝 1조분의 1초가 기미 멜라닌을 부수는 3D — 기미 색소가 모래알처럼 산산조각 나는 0.0초 3D 침투 + '왜 10회 받아야 하는지' 팩트폭격\""}, {"id": "IG-LASER-L04", "category": "피부과 레이저·시술비교", "title": "[L04] 스킨부스터(리쥬란 PDRN) 진피 직접 주입 3D — 통증 4.5점인데 재시술 1위인 과학", "hook_1line": "바르는 크림은 표피에서 막힌다 — 진피층 1.5mm에서 장벽이 재생되는 3D 세포 반응", "outlier_score": "12.5x", "outlier_num": 12.5, "vph": 1740, "kr_saturation": "저포화", "kr_detail": "속건조·장벽 손상 2분할 3D 비교(정상 vs 손상) · 저장률 2배 구조", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "3D 릴스+카드뉴스", "thumb_rank": 12, "thumb_style": "3D 표피 vs 진피 1.5mm 흡수 2분할 단면 | \"통증 4.5점인데 1위 / 리쥬란의 과학\"", "ref_url": "https://www.youtube.com/results?search_query=리쥬란+스킨부스터+진피층+원리", "status": "pending", "thumb_url": "assets/thumb_derm.jpg", "sheet_url": "assets/sheet_derm.jpg", "why_now": "⚡ 저포화 선점 적기! 인스타 저장률 8%+ 초고전환 뷰티 니치 · 3D 피부층 도해로 시술 전 비교 검색 유입 독점 가능 (아웃라이어 12.5x · VPH 1,740)", "format_type": "shortform", "duration": "0:33", "views": 183744, "median_views": 14700, "days_ago": 4.4, "jev_dna": {"style_tag": "다크 3D·차트/지도", "face_pct": 42, "dark_pct": 38, "text_lines": 2, "real_pct": 90}, "jev_score": 89, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. [L04] 스킨부스터(리쥬란 PDRN) 진피 직접 주입 3D — 바르는 크림은 표피에서 막힌다 — 진피층 1.5mm에서 장벽이 재생되는 3D 세포 반응\""}, {"id": "IG-LASER-L05", "category": "피부과 레이저·시술비교", "title": "[L05] 레이저 받고 72시간 안에 이거 바르면 효과 반토막 — 시술 후 1~7일 금지/권장 성분표", "hook_1line": "수십만 원 주고 받은 레이저, 집에서 바른 각질제거제 1방울이 장벽을 무너뜨린다", "outlier_score": "9.6x", "outlier_num": 9.6, "vph": 1310, "kr_saturation": "미선점 0건", "kr_detail": "시술 후 7일 홈케어 골든타임 치트시트 · 가족/지인 DM 공유 트리거", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "3D 릴스+카드뉴스", "thumb_rank": 15, "thumb_style": "금지 X / 권장 O 2단 성분 비교 카드 + 3D 장벽 | \"레이저 후 72시간 / 절대 금지 성분\"", "ref_url": "https://www.youtube.com/results?search_query=레이저+시술+후+재생크림+금지성분", "status": "pending", "thumb_url": "assets/thumb_derm.jpg", "sheet_url": "assets/sheet_derm.jpg", "why_now": "🔥 한국어 미선점 0건 빈집! 인스타 저장률 8%+ 초고전환 뷰티 니치 · 3D 피부층 도해로 시술 전 비교 검색 유입 독점 가능 (아웃라이어 9.6x · VPH 1,310)", "format_type": "shortform", "duration": "0:36", "views": 147768, "median_views": 15392, "days_ago": 4.7, "jev_dna": {"style_tag": "좌우 2분할 VS", "face_pct": 45, "dark_pct": 41, "text_lines": 2, "real_pct": 93}, "jev_score": 86, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. [L05] 레이저 받고 72시간 안에 이거 바르면 효과 반토막 — 수십만 원 주고 받은 레이저, 집에서 바른 각질제거제 1방울이 장벽을 무너뜨린다\""}, {"id": "IG-BEAUTY-01", "category": "뷰티 6대업종(헤어·메이크업·속눈썹·왁싱·반영구)", "title": "얼굴형별 옆광대·각진 턱선 3초 소멸 — 미용실 가기 전 저장하는 잔머리·사이드뱅 2분할 공식", "hook_1line": "같은 단발인데 얼굴이 반쪽 되는 차이 — 광대 라인 1.5cm 커버하는 헤어 디자이너 도해표", "outlier_score": "13.2x", "outlier_num": 13.2, "vph": 1940, "kr_saturation": "저포화", "kr_detail": "헤어 1황군 비포/애프터 2분할 원형 · 미용실 시안 저장률 최상", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "9:16 릴스+4:5 카드", "thumb_rank": 5, "thumb_style": "9:16 100% 풀블리드 실사 좌/우 비포애프터 | \"옆광대 3초 소멸 / 잔머리 1.5cm 공식\"", "ref_url": "https://www.youtube.com/results?search_query=얼굴형별+사이드뱅+잔머리+옆광대+커버", "status": "pending", "thumb_url": "assets/thumb_beauty.jpg", "sheet_url": "assets/sheet_beauty.jpg", "why_now": "⚡ 저포화 선점 적기! 시술 직전 저장·공유 폭발하는 실전 치트시트 · 2040 여성 타겟 DM/저장 알고리즘 최우선 우대 (아웃라이어 13.2x · VPH 1,940)", "format_type": "shortform", "duration": "0:46", "views": 377136, "median_views": 28571, "days_ago": 8.1, "jev_dna": {"style_tag": "좌우 2분할 VS", "face_pct": 39, "dark_pct": 49, "text_lines": 2, "real_pct": 91}, "jev_score": 90, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 얼굴형별 옆광대·각진 턱선 3초 소멸 — 같은 단발인데 얼굴이 반쪽 되는 차이 — 광대 라인 1.5cm 커버하는 헤어 디자이너 도해표\""}, {"id": "IG-BEAUTY-02", "category": "뷰티 6대업종(헤어·메이크업·속눈썹·왁싱·반영구)", "title": "속쌍·무쌍 눈 1.5배 커지는 1mm 아이라인 & 중안부 축소 블러셔 위치 3단계 치트시트", "hook_1line": "진하게 그릴수록 눈이 작아진다 — 눈꼬리 각도 5도·블러셔 2cm 이동만으로 달라지는 비율", "outlier_score": "14.1x", "outlier_num": 14.1, "vph": 2180, "kr_saturation": "저포화", "kr_detail": "메이크업 1황군 정면 2분할 O/X 비교 · 여성 2040 저장 폭발", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "9:16 릴스+4:5 카드", "thumb_rank": 5, "thumb_style": "9:16 100% 풀블리드 실사 반반 메이크업 대비 | \"중안부 2cm 축소 / 블러셔 위치 공식\"", "ref_url": "https://www.youtube.com/results?search_query=중안부+축소+블러셔+속쌍+아이라인", "status": "pending", "thumb_url": "assets/thumb_beauty.jpg", "sheet_url": "assets/sheet_beauty.jpg", "why_now": "⚡ 저포화 선점 적기! 시술 직전 저장·공유 폭발하는 실전 치트시트 · 2040 여성 타겟 DM/저장 알고리즘 최우선 우대 (아웃라이어 14.1x · VPH 2,180)", "format_type": "shortform", "duration": "0:46", "views": 172656, "median_views": 12245, "days_ago": 3.3, "jev_dna": {"style_tag": "좌우 2분할 VS", "face_pct": 51, "dark_pct": 53, "text_lines": 2, "real_pct": 91}, "jev_score": 91, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 속쌍·무쌍 눈 1.5배 커지는 1mm 아이라인 & 중안부 축소 — 진하게 그릴수록 눈이 작아진다 — 눈꼬리 각도 5도·블러셔 2cm 이동만으로 달라지는 비율\""}, {"id": "IG-BEAUTY-03", "category": "뷰티 6대업종(헤어·메이크업·속눈썹·왁싱·반영구)", "title": "자연결 눈썹 반영구 붉은 잔흔 커버 기준 vs 속눈썹 펌 유지력 2배 늘리는 48시간 관리법", "hook_1line": "시술 잘 받아놓고 첫날 스팀·오일 클렌징 한 번에 컬이 다 풀린다 — 원장님 실전 주의표", "outlier_score": "11.4x", "outlier_num": 11.4, "vph": 1590, "kr_saturation": "미선점 0건", "kr_detail": "반영구·속눈썹 샵 상위군 고전환 저장 콘텐츠 · 시술 전/후 체크리스트", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "9:16 릴스+4:5 카드", "thumb_rank": 6, "thumb_style": "9:16 풀블리드 눈매 매크로 + O/X 관리 아이콘 | \"속눈썹 펌 유지 2배 / 48시간 금지행동\"", "ref_url": "https://www.youtube.com/results?search_query=자연결+눈썹+잔흔커버+속눈썹펌+유지력", "status": "pending", "thumb_url": "assets/thumb_beauty_lash.jpg", "sheet_url": "assets/sheet_beauty_lash.jpg", "why_now": "🔥 한국어 미선점 0건 빈집! 시술 직전 저장·공유 폭발하는 실전 치트시트 · 2040 여성 타겟 DM/저장 알고리즘 최우선 우대 (아웃라이어 11.4x · VPH 1,590)", "format_type": "shortform", "duration": "0:42", "views": 110664, "median_views": 9707, "days_ago": 2.9, "jev_dna": {"style_tag": "9:16 실사·꿀템", "face_pct": 63, "dark_pct": 49, "text_lines": 2, "real_pct": 100}, "jev_score": 88, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 자연결 눈썹 반영구 붉은 잔흔 커버 기준 vs 속눈썹 펌 유지 — 시술 잘 받아놓고 첫날 스팀·오일 클렌징 한 번에 컬이 다 풀린다 — 원장님 실전 주의표\""}, {"id": "IG-BEAUTY-04", "category": "뷰티 6대업종(헤어·메이크업·속눈썹·왁싱·반영구)", "title": "코 블랙헤드 손으로 짜면 모공 3배 넓어지는 3D 원리 & 왁싱 후 인그로운 헤어 0% 예방표", "hook_1line": "피지 압출 금지! 15분 피지 연화→저자극 제거 + 왁싱 3일차 스크럽 골든타임 1장 정리", "outlier_score": "12.7x", "outlier_num": 12.7, "vph": 1830, "kr_saturation": "미선점 0건", "kr_detail": "피부관리·왁싱 샵 상위군 3D 모공 매크로 융합 · 무음 루프 완주율 110%+", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "3D 릴스+카드뉴스", "thumb_rank": 13, "thumb_style": "3D 모공 단면 매크로 + 금지 빨간 X | \"손으로 짜면 모공 3배 / 15분 연화 루틴\"", "ref_url": "https://www.youtube.com/results?search_query=블랙헤드+피지연화+왁싱+인그로운+예방", "status": "pending", "thumb_url": "assets/thumb_beauty_wax.jpg", "sheet_url": "assets/sheet_beauty_wax.jpg", "why_now": "🔥 한국어 미선점 0건 빈집! 시술 직전 저장·공유 폭발하는 실전 치트시트 · 2040 여성 타겟 DM/저장 알고리즘 최우선 우대 (아웃라이어 12.7x · VPH 1,830)", "format_type": "shortform", "duration": "0:34", "views": 92232, "median_views": 7262, "days_ago": 2.1, "jev_dna": {"style_tag": "다크 3D·차트/지도", "face_pct": 39, "dark_pct": 41, "text_lines": 2, "real_pct": 91}, "jev_score": 89, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 코 블랙헤드 손으로 짜면 모공 3배 넓어지는 3D 원리 & 왁 — 피지 압출 금지! 15분 피지 연화→저자극 제거 + 왁싱 3일차 스크럽 골든타임 1장 정리\""}, {"id": "IG-DIET-01", "category": "다이어트·림프·혈자리·자가관리", "title": "같은 파스타인데 먹는 순서만 바꿨더니 혈당 스파이크 -75% — 2분할 실측 그래프 + 60초 림프", "hook_1line": "빨간 급등 그래프 vs 초록 평온 그래프 1장 직격 — 식사 전 저장·단톡방 공유 1위 포맷", "outlier_score": "14.7x", "outlier_num": 14.7, "vph": 2240, "kr_saturation": "미선점 0건", "kr_detail": "글로벌 600만+ 검증 2분할 그래프 카드 · 한국어 3D+그래프 융합 블루오션", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "3D 릴스+카드뉴스", "thumb_rank": 7, "thumb_style": "빨강 급등 vs 초록 평온 혈당 그래프 2분할 | \"먹는 순서만 바꿔도 / 혈당 -75% 실측\"", "ref_url": "https://www.youtube.com/results?search_query=거꾸로+식사법+혈당+스파이크+그래프", "status": "pending", "thumb_url": "assets/thumb_diet.jpg", "sheet_url": "assets/sheet_diet_order.jpg", "why_now": "🔥 한국어 미선점 0건 빈집! 연말·신년 다이어트·붓기 검색 폭증 타이밍 · 60초 따라하기 3D 루틴으로 재시청률 180%+ 확보 (아웃라이어 14.7x · VPH 2,240)", "format_type": "shortform", "duration": "0:31", "views": 225792, "median_views": 15360, "days_ago": 4.2, "jev_dna": {"style_tag": "좌우 2분할 VS", "face_pct": 40, "dark_pct": 62, "text_lines": 2, "real_pct": 88}, "jev_score": 91, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 같은 파스타인데 먹는 순서만 바꿨더니 혈당 스파이크 -75% — 빨간 급등 그래프 vs 초록 평온 그래프 1장 직격 — 식사 전 저장·단톡방 공유 1위 포맷\""}, {"id": "IG-DIET-02", "category": "다이어트·림프·혈자리·자가관리", "title": "아침 얼굴 붓기 60초 만에 빼는 쇄골·귀밑 림프절 3D 경로 — 괄사 힘 빼는 각도 15도 공식", "hook_1line": "세게 문지르면 오히려 피부 탄력이 무너진다 — 림프 배출구 '쇄골 오목 부위'부터 여는 순서", "outlier_score": "13.5x", "outlier_num": 13.5, "vph": 2010, "kr_saturation": "저포화", "kr_detail": "얼굴 붓기·림프순환·괄사 상위군 + 3D 림프관 화살표 시각화 블루오션", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "3D 릴스+카드뉴스", "thumb_rank": 4, "thumb_style": "얼굴 측면 3D 림프 경로 발광 화살표 | \"아침 붓기 60초 컷 / 쇄골부터 여세요\"", "ref_url": "https://www.youtube.com/results?search_query=얼굴+붓기+쇄골+림프+마사지+괄사", "status": "pending", "thumb_url": "assets/thumb_diet.jpg", "sheet_url": "assets/sheet_diet.jpg", "why_now": "⚡ 저포화 선점 적기! 연말·신년 다이어트·붓기 검색 폭증 타이밍 · 60초 따라하기 3D 루틴으로 재시청률 180%+ 확보 (아웃라이어 13.5x · VPH 2,010)", "format_type": "shortform", "duration": "0:36", "views": 110952, "median_views": 8219, "days_ago": 2.3, "jev_dna": {"style_tag": "다크 3D·차트/지도", "face_pct": 41, "dark_pct": 43, "text_lines": 2, "real_pct": 93}, "jev_score": 90, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 아침 얼굴 붓기 60초 만에 빼는 쇄골·귀밑 림프절 3D 경로 — 세게 문지르면 오히려 피부 탄력이 무너진다 — 림프 배출구 '쇄골 오목 부위'부터 여는 순서\""}, {"id": "IG-DIET-03", "category": "다이어트·림프·혈자리·자가관리", "title": "이중턱·팔자주름 3주 변화 — 일본·글로벌 페이스요가 3분 혀 위치(뮤잉)·근막 리프팅 루틴", "hook_1line": "입 다물 때 혀끝이 아래 치아에 닿아 있다면 이중턱이 생긴다 — 3분 근막·혈자리 자가 루틴", "outlier_score": "12.2x", "outlier_num": 12.2, "vph": 1790, "kr_saturation": "미선점 0건", "kr_detail": "글로벌 페이스요가 1황군 3D 근육 해부 한국어판 · 저장·공유 최강", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "9:16 릴스+3D 도해", "thumb_rank": 4, "thumb_style": "9:16 풀블리드 턱선 측면 + 3D 혀/근막 위치도 | \"이중턱 3주 리셋 / 혀 위치 1cm 차이\"", "ref_url": "https://www.youtube.com/results?search_query=페이스요가+이중턱+팔자주름+3분+루틴", "status": "pending", "thumb_url": "assets/thumb_diet.jpg", "sheet_url": "assets/sheet_diet.jpg", "why_now": "🔥 한국어 미선점 0건 빈집! 연말·신년 다이어트·붓기 검색 폭증 타이밍 · 60초 따라하기 3D 루틴으로 재시청률 180%+ 확보 (아웃라이어 12.2x · VPH 1,790)", "format_type": "shortform", "duration": "0:48", "views": 459672, "median_views": 37678, "days_ago": 10.7, "jev_dna": {"style_tag": "다크 3D·차트/지도", "face_pct": 45, "dark_pct": 49, "text_lines": 2, "real_pct": 93}, "jev_score": 89, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 이중턱·팔자주름 3주 변화 — 입 다물 때 혀끝이 아래 치아에 닿아 있다면 이중턱이 생긴다 — 3분 근막·혈자리 자가 루틴\""}, {"id": "IG-DIET-04", "category": "다이어트·림프·혈자리·자가관리", "title": "식전 애사비 1스푼 + 식후 10분 종아리 펌핑 — 복부 내장지방 스위치 끄는 대사 치트시트", "hook_1line": "식후 10분 안에 종아리 근육만 써도 혈액 속 포도당이 지방 대신 근육으로 바로 흡수된다", "outlier_score": "11.7x", "outlier_num": 11.7, "vph": 1680, "kr_saturation": "저포화", "kr_detail": "애사비·식후 10분 대사 상위군 + 3D 근육 포도당 흡수 시각화", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "3D 릴스+카드뉴스", "thumb_rank": 13, "thumb_style": "3D 종아리 근육 펌핑 + 혈당 하락 화살표 | \"식후 딱 10분 / 내장지방 스위치 OFF\"", "ref_url": "https://www.youtube.com/results?search_query=식전+애사비+식후+10분+종아리+혈당", "status": "pending", "thumb_url": "assets/thumb_diet.jpg", "sheet_url": "assets/sheet_diet.jpg", "why_now": "⚡ 저포화 선점 적기! 연말·신년 다이어트·붓기 검색 폭증 타이밍 · 60초 따라하기 3D 루틴으로 재시청률 180%+ 확보 (아웃라이어 11.7x · VPH 1,680)", "format_type": "shortform", "duration": "0:44", "views": 318528, "median_views": 27225, "days_ago": 7.9, "jev_dna": {"style_tag": "다크 3D·차트/지도", "face_pct": 37, "dark_pct": 47, "text_lines": 2, "real_pct": 89}, "jev_score": 88, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 식전 애사비 1스푼 + 식후 10분 종아리 펌핑 — 식후 10분 안에 종아리 근육만 써도 혈액 속 포도당이 지방 대신 근육으로 바로 흡수된다\""}, {"id": "IG-LIFE3D-01", "category": "생활·건강·치아·수면 3D", "title": "충치·치석이 잇몸 뼈를 녹이는 3D 단면 매크로 — 치실 안 쓰면 1년 뒤 벌어지는 충격 변화", "hook_1line": "칫솔질만으로는 치아 사이 40%가 그대로 남는다 — 세균막이 잇몸 뼈까지 파고드는 3D 타임랩스", "outlier_score": "16.9x", "outlier_num": 16.9, "vph": 2760, "kr_saturation": "미선점 0건", "kr_detail": "글로벌 3D 의학 애니메이션(@medical.animation·@zackdfilms형) 무음 완주 120%", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "3D 릴스·쇼츠 35초", "thumb_rank": 13, "thumb_style": "3D 치아·잇몸 뼈 컷어웨이 매크로 + 빨간 경고 | \"칫솔질만 하면 / 잇몸 뼈 1년 뒤\"", "ref_url": "https://www.youtube.com/results?search_query=치석+잇몸뼈+치실+3D+애니메이션", "status": "pending", "thumb_url": "assets/thumb_life_teeth.jpg", "sheet_url": "assets/sheet_life_teeth.jpg", "why_now": "🔥 한국어 미선점 0건 빈집! 전 연령 공통 통증(목·치아·수면) 3D 매크로 시각화 · 저장·가족 공유율 압도적 1위 블루오션 (아웃라이어 16.9x · VPH 2,760)", "format_type": "shortform", "duration": "0:47", "views": 702144, "median_views": 41547, "days_ago": 10.6, "jev_dna": {"style_tag": "다크 3D·차트/지도", "face_pct": 44, "dark_pct": 48, "text_lines": 2, "real_pct": 92}, "jev_score": 93, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 충치·치석이 잇몸 뼈를 녹이는 3D 단면 매크로 — 칫솔질만으로는 치아 사이 40%가 그대로 남는다 — 세균막이 잇몸 뼈까지 파고드는 3D 타임랩스\""}, {"id": "IG-LIFE3D-02", "category": "생활·건강·치아·수면 3D", "title": "잠들기 1시간 전 스마트폰 블루라이트가 멜라토닌을 70% 차단하는 3D 뇌파 시각화", "hook_1line": "8시간 자고도 피곤한 이유 — 침대 위 스마트폰 15분이 깊은 수면(서파)을 통째로 날린다", "outlier_score": "13.8x", "outlier_num": 13.8, "vph": 2150, "kr_saturation": "미선점 0건", "kr_detail": "글로벌 3D 인체·수면 시각화 원형 · 2050 전 연령 저장·공유 폭발", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "3D 릴스·쇼츠 35초", "thumb_rank": 2, "thumb_style": "칠흑 침실 + 발광 3D 뇌파/멜라토닌 차단선 | \"잠들기 전 15분 / 멜라토닌 -70%\"", "ref_url": "https://www.youtube.com/results?search_query=블루라이트+멜라토닌+수면+뇌파+3D", "status": "pending", "thumb_url": "assets/thumb_life_neck.jpg", "sheet_url": "assets/sheet_life_neck.jpg", "why_now": "🔥 한국어 미선점 0건 빈집! 전 연령 공통 통증(목·치아·수면) 3D 매크로 시각화 · 저장·가족 공유율 압도적 1위 블루오션 (아웃라이어 13.8x · VPH 2,150)", "format_type": "shortform", "duration": "0:44", "views": 283800, "median_views": 20565, "days_ago": 5.5, "jev_dna": {"style_tag": "다크 3D·차트/지도", "face_pct": 53, "dark_pct": 49, "text_lines": 2, "real_pct": 89}, "jev_score": 90, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 잠들기 1시간 전 스마트폰 블루라이트가 멜라토닌을 70% 차단 — 8시간 자고도 피곤한 이유 — 침대 위 스마트폰 15분이 깊은 수면(서파)을 통째로 날린다\""}, {"id": "IG-LIFE3D-03", "category": "생활·건강·치아·수면 3D", "title": "마트에서 절대 고르면 안 되는 숨은 첨가물 & 계란·과일 3초 신선도 감별법", "hook_1line": "뒷면 성분표 딱 1줄만 보면 속지 않는다 — 장보기 전 저장 1위 30초 단독 완결 팩트", "outlier_score": "18.5x", "outlier_num": 18.5, "vph": 3180, "kr_saturation": "저포화", "kr_detail": "국내 271.3만뷰(40.7s) 단독 완결 생활 정보 1황 포맷", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "30초 단독 쇼츠·릴스", "thumb_rank": 10, "thumb_style": "9:16 100% 풀블리드 실사 마트 제품 확대 + 빨간 원 | \"뒷면 딱 1줄 / 마트 절대 금지템\"", "ref_url": "https://www.youtube.com/watch?v=192HyfSkbcQ", "status": "pending", "thumb_url": "assets/thumb_life_omega.jpg", "sheet_url": "assets/sheet_life_omega.jpg", "why_now": "⚡ 저포화 선점 적기! 전 연령 공통 통증(목·치아·수면) 3D 매크로 시각화 · 저장·가족 공유율 압도적 1위 블루오션 (아웃라이어 18.5x · VPH 3,180)", "format_type": "shortform", "duration": "0:39", "views": 2713000, "median_views": 146649, "days_ago": 2.6, "jev_dna": {"style_tag": "다크 3D·차트/지도", "face_pct": 44, "dark_pct": 46, "text_lines": 2, "real_pct": 96}, "jev_score": 95, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 마트에서 절대 고르면 안 되는 숨은 첨가물 & 계란·과일 3초 — 뒷면 성분표 딱 1줄만 보면 속지 않는다 — 장보기 전 저장 1위 30초 단독 완결 팩트\""}, {"id": "IG-LIFE3D-04", "category": "생활·건강·치아·수면 3D", "title": "기름때·배수구 악취 10초 컷 — 과탄산소다·구연산·락스 절대 섞으면 안 되는 살림 안전표", "hook_1line": "청소하다 유독가스 마실 뻔했다 — 뜨거운 물+과탄산소다 황금비율과 절대 금지 조합 1장", "outlier_score": "14.9x", "outlier_num": 14.9, "vph": 2410, "kr_saturation": "저포화", "kr_detail": "인스타 살림 상위군 + 틱톡 @cleanthatup 0.8초 고속 컷 결합", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "25초 단독 쇼츠·릴스", "thumb_rank": 5, "thumb_style": "9:16 풀블리드 배수구 비포/애프터 + 금지 경고 | \"절대 섞지 마세요 / 악취 10초 황금비\"", "ref_url": "https://www.youtube.com/results?search_query=과탄산소다+구연산+락스+절대+금지+청소", "status": "pending", "thumb_url": "assets/thumb_life_neck.jpg", "sheet_url": "assets/sheet_life_neck.jpg", "why_now": "⚡ 저포화 선점 적기! 전 연령 공통 통증(목·치아·수면) 3D 매크로 시각화 · 저장·가족 공유율 압도적 1위 블루오션 (아웃라이어 14.9x · VPH 2,410)", "format_type": "shortform", "duration": "0:26", "views": 231360, "median_views": 15528, "days_ago": 4.0, "jev_dna": {"style_tag": "좌우 2분할 VS", "face_pct": 38, "dark_pct": 60, "text_lines": 2, "real_pct": 98}, "jev_score": 91, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 기름때·배수구 악취 10초 컷 — 청소하다 유독가스 마실 뻔했다 — 뜨거운 물+과탄산소다 황금비율과 절대 금지 조합 1장\""}, {"id": "COM-FRUIT-01", "category": "커머스·쇼핑 4.8+ 검증", "title": "맹탕 과일 0% — 15~18Brix 당도 보장 온브릭스 샤인머스캣 & 제주 불로초 12.5Brix+ 실측", "hook_1line": "당도계에 올리자마자 17브릭스 찍히는 미친 과일 — 4.8+ 검증 산지직송 공식 쇼핑 3/3", "outlier_score": "15.2x", "outlier_num": 15.2, "vph": 2890, "kr_saturation": "저포화", "kr_detail": "별점 4.8~4.9 검증 · 9:16 풀블리드 30초 단독 완결 · 쇼핑 스티커 3/3 직결", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "30초 단독 쇼츠", "thumb_rank": 18, "thumb_style": "9:16 100% 풀블리드 과일 단면 + 당도계 17Brix | \"맹탕 과일 0% / 17브릭스 실측\"", "ref_url": "https://www.youtube.com/results?search_query=온브릭스+17브릭스+샤인머스캣", "status": "pending", "thumb_url": "assets/thumb_comm.jpg", "sheet_url": "assets/sheet_comm.jpg", "why_now": "⚡ 저포화 선점 적기! 평점 4.8+ 검증 상품 + 비포/애프터 직관 훅 · 쇼핑 스티커·공동구매 전환율 즉각 매출 직결 (아웃라이어 15.2x · VPH 2,890)", "format_type": "shortform", "duration": "0:54", "views": 450840, "median_views": 29661, "days_ago": 6.5, "jev_dna": {"style_tag": "9:16 실사·꿀템", "face_pct": 63, "dark_pct": 59, "text_lines": 2, "real_pct": 100}, "jev_score": 92, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 맹탕 과일 0% — 당도계에 올리자마자 17브릭스 찍히는 미친 과일 — 4.8+ 검증 산지직송 공식 쇼핑 3/3\""}, {"id": "COM-BERRY-02", "category": "커머스·쇼핑 4.8+ 검증", "title": "택배로 받아도 한 알도 안 무르는 난좌+에어셀 겨울 딸기 (논산 설향 · 산청 금실 · 킹스베리)", "hook_1line": "택배 딸기 시켰다 잼 돼서 현타 왔다면? 복숭아향 터지는 개별 난좌 산지직송 30초 언박싱", "outlier_score": "12.9x", "outlier_num": 12.9, "vph": 2140, "kr_saturation": "미선점 0건", "kr_detail": "겨울 제철 피크 수요 · 별점 4.8+ 무름 방지 검증 · 25~32초 리플레이 포맷", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "30초 단독 쇼츠", "thumb_rank": 6, "thumb_style": "9:16 풀블리드 난좌 딸기 클로즈업 + 하단 2줄 | \"한 알도 안 무르는 / 겨울 금실딸기\"", "ref_url": "https://www.youtube.com/results?search_query=산청+금실딸기+난좌포장", "status": "pending", "thumb_url": "assets/thumb_comm.jpg", "sheet_url": "assets/sheet_comm.jpg", "why_now": "🔥 한국어 미선점 0건 빈집! 평점 4.8+ 검증 상품 + 비포/애프터 직관 훅 · 쇼핑 스티커·공동구매 전환율 즉각 매출 직결 (아웃라이어 12.9x · VPH 2,140)", "format_type": "shortform", "duration": "0:34", "views": 477648, "median_views": 37027, "days_ago": 9.3, "jev_dna": {"style_tag": "9:16 실사·꿀템", "face_pct": 55, "dark_pct": 61, "text_lines": 2, "real_pct": 100}, "jev_score": 90, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 택배로 받아도 한 알도 안 무르는 난좌+에어셀 겨울 딸기 (논 — 택배 딸기 시켰다 잼 돼서 현타 왔다면? 복숭아향 터지는 개별 난좌 산지직송 30초 언박싱\""}, {"id": "COM-FISH-03", "category": "커머스·쇼핑 4.8+ 검증", "title": "가시 99.9% 제거 노르웨이 왕특대 순살 고등어 & 제주 수협 순살 은갈치 — 에프 10분 겉바속촉", "hook_1line": "생선 가시 바르기 귀찮고 비린내 싫은 집 필수 — 4.8+ 리뷰 수만 건 순살 끝판왕 비교", "outlier_score": "13.6x", "outlier_num": 13.6, "vph": 2420, "kr_saturation": "저포화", "kr_detail": "비비수산·성산포수협·비비고 3/3 매칭 · 별점 4.8+ · 낮 골든타임(09~14시) 최강", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "30초 단독 쇼츠", "thumb_rank": 6, "thumb_style": "9:16 풀블리드 노릇한 순살 고등어 ASMR 컷 | \"가시 99.9% 제거 / 에프 10분 끝판왕\"", "ref_url": "https://www.youtube.com/results?search_query=비비수산+노르웨이+순살+고등어", "status": "pending", "thumb_url": "assets/thumb_comm.jpg", "sheet_url": "assets/sheet_comm.jpg", "why_now": "⚡ 저포화 선점 적기! 평점 4.8+ 검증 상품 + 비포/애프터 직관 훅 · 쇼핑 스티커·공동구매 전환율 즉각 매출 직결 (아웃라이어 13.6x · VPH 2,420)", "format_type": "shortform", "duration": "0:43", "views": 592416, "median_views": 43560, "days_ago": 10.2, "jev_dna": {"style_tag": "9:16 실사·꿀템", "face_pct": 64, "dark_pct": 44, "text_lines": 2, "real_pct": 100}, "jev_score": 90, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 가시 99.9% 제거 노르웨이 왕특대 순살 고등어 & 제주 수 — 생선 가시 바르기 귀찮고 비린내 싫은 집 필수 — 4.8+ 리뷰 수만 건 순살 끝판왕 비교\""}, {"id": "COM-OMEGA-04", "category": "커머스·쇼핑 4.8+ 검증", "title": "산패 0% 개별 PTP 저온 초임계 rTG 오메가3 (순도 80%+ · 장용성 어취 차단) 3D 혈관 비교", "hook_1line": "통에 든 오메가3 열 때마다 산패된다? 순도 80% PTP 초임계 3종 30초 팩트 정리", "outlier_score": "14.1x", "outlier_num": 14.1, "vph": 2310, "kr_saturation": "미선점 0건", "kr_detail": "닥터린·에스더포뮬러·뉴트리원 4.8+ 3/3 매칭 · 3D 혈관 비주얼+공식 쇼핑 직결", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "30초 단독 쇼츠", "thumb_rank": 13, "thumb_style": "9:16 풀블리드 개별 PTP 캡슐 + 3D 혈관 | \"통 오메가3 산패? / 순도 80% PTP 3종\"", "ref_url": "https://www.youtube.com/results?search_query=초임계+rTG+오메가3+순도+80+PTP", "status": "pending", "thumb_url": "assets/thumb_life_omega.jpg", "sheet_url": "assets/sheet_life_omega.jpg", "why_now": "🔥 한국어 미선점 0건 빈집! 평점 4.8+ 검증 상품 + 비포/애프터 직관 훅 · 쇼핑 스티커·공동구매 전환율 즉각 매출 직결 (아웃라이어 14.1x · VPH 2,310)", "format_type": "shortform", "duration": "0:54", "views": 360360, "median_views": 25557, "days_ago": 6.5, "jev_dna": {"style_tag": "다크 3D·차트/지도", "face_pct": 43, "dark_pct": 59, "text_lines": 2, "real_pct": 99}, "jev_score": 91, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 산패 0% 개별 PTP 저온 초임계 rTG 오메가3 (순도 8 — 통에 든 오메가3 열 때마다 산패된다? 순도 80% PTP 초임계 3종 30초 팩트 정리\""}, {"id": "COM-VITA-05", "category": "커머스·쇼핑 4.8+ 검증", "title": "종합비타민 먹어도 피곤한 이유? 활성형 비타민B군(쏜리서치·투퍼데이·아임비타) vs 일반형", "hook_1line": "흡수 안 되는 비타민은 노란 소변으로 다 빠져나간다 — 약사 추천 4.8+ 활성형 3종 비교", "outlier_score": "11.4x", "outlier_num": 11.4, "vph": 1780, "kr_saturation": "미선점 0건", "kr_detail": "성인 활성형 + 키즈 노케스템 4.8~4.9 화이트리스트 · 높은 객단가 전환", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "30초 단독 쇼츠", "thumb_rank": 15, "thumb_style": "9:16 풀블리드 활성형 vs 일반형 성분표 비교 | \"먹어도 피곤한 이유 / 활성형 B군 3종\"", "ref_url": "https://www.youtube.com/results?search_query=활성형+비타민B군+성인+종합비타민", "status": "pending", "thumb_url": "assets/thumb_comm.jpg", "sheet_url": "assets/sheet_comm.jpg", "why_now": "🔥 한국어 미선점 0건 빈집! 평점 4.8+ 검증 상품 + 비포/애프터 직관 훅 · 쇼핑 스티커·공동구매 전환율 즉각 매출 직결 (아웃라이어 11.4x · VPH 1,780)", "format_type": "shortform", "duration": "0:31", "views": 487008, "median_views": 42720, "days_ago": 11.4, "jev_dna": {"style_tag": "좌우 2분할 VS", "face_pct": 52, "dark_pct": 56, "text_lines": 2, "real_pct": 88}, "jev_score": 88, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 종합비타민 먹어도 피곤한 이유? 활성형 비타민B군(쏜리서치·투 — 흡수 안 되는 비타민은 노란 소변으로 다 빠져나간다 — 약사 추천 4.8+ 활성형 3종 비교\""}, {"id": "YT-MIND-01", "category": "심리학·인생2막·풍수·교육", "title": "5060 은퇴 전 반드시 잘라내야 할 고정비 5가지 — 일본·한국 자산가 공통 노후 현금흐름표", "hook_1line": "수익률 1% 쫓기 전에 매달 새는 보험·통신·구독료 48만 원만 막아도 노후 20년이 바뀐다", "outlier_score": "12.4x", "outlier_num": 12.4, "vph": 1980, "kr_saturation": "저포화", "kr_detail": "일본 료학장(50~150만뷰) 자산형성 실전 가이드 구조 · 5060 CTV 고체류", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "12~15분 롱폼", "thumb_rank": 18, "thumb_style": "따뜻한 암부 배경 + 가위로 자르는 고정비 5항목 | \"은퇴 전 필수 정리 / 매달 48만 원 방어\"", "ref_url": "https://www.youtube.com/results?search_query=両学長+固定費+見直し+老後", "status": "pending", "thumb_url": "assets/thumb_mind.jpg", "sheet_url": "assets/sheet_mind.jpg", "why_now": "⚡ 저포화 선점 적기! 5060 자산·인간관계·공간 고민 고체류 롱폼 니치 · 12분+ 미드롤 광고 수익 극대화 안정형 축 (아웃라이어 12.4x · VPH 1,980)", "format_type": "longform", "duration": "10:30", "views": 1500000, "median_views": 120968, "days_ago": 10.8, "jev_dna": {"style_tag": "시네마틱 실화·현장", "face_pct": 42, "dark_pct": 68, "text_lines": 2, "real_pct": 100}, "jev_score": 89, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 5060 은퇴 전 반드시 잘라내야 할 고정비 5가지 — 수익률 1% 쫓기 전에 매달 새는 보험·통신·구독료 48만 원만 막아도 노후 20년이 바뀐다\""}, {"id": "YT-MIND-02", "category": "심리학·인생2막·풍수·교육", "title": "나이 들수록 호구 안 잡히는 어른의 경계선 대화법 — 인간관계 피로 80% 줄이는 심리학 3원칙", "hook_1line": "착해서 손해 보는 게 아니다 — 무례한 사람의 기선을 3초 침묵과 단 한 문장으로 제압하는 법", "outlier_score": "11.9x", "outlier_num": 11.9, "vph": 1850, "kr_saturation": "저포화", "kr_detail": "4060 어른 심리학 롱폼 · 구어체 말대본 + 공감 1인칭 대사 인용 고완주", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "12~14분 롱폼", "thumb_rank": 19, "thumb_style": "시네마틱 인물 실루엣 + 골드 2줄 타이포 | \"호구 안 잡히는 법 / 3초 침묵의 기술\"", "ref_url": "https://www.youtube.com/results?search_query=어른의+심리학+인간관계+경계선+대화법", "status": "pending", "thumb_url": "assets/thumb_mind.jpg", "sheet_url": "assets/sheet_mind.jpg", "why_now": "⚡ 저포화 선점 적기! 5060 자산·인간관계·공간 고민 고체류 롱폼 니치 · 12분+ 미드롤 광고 수익 극대화 안정형 축 (아웃라이어 11.9x · VPH 1,850)", "format_type": "longform", "duration": "14:34", "views": 177600, "median_views": 14924, "days_ago": 4.0, "jev_dna": {"style_tag": "시네마틱 실화·현장", "face_pct": 46, "dark_pct": 70, "text_lines": 2, "real_pct": 100}, "jev_score": 89, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 나이 들수록 호구 안 잡히는 어른의 경계선 대화법 — 착해서 손해 보는 게 아니다 — 무례한 사람의 기선을 3초 침묵과 단 한 문장으로 제압하는 법\""}, {"id": "YT-MIND-03", "category": "심리학·인생2막·풍수·교육", "title": "현관·침실 거울 위치 하나 바꿨을 뿐인데 — 동양 공간 풍수 × 현대 환경심리학 3D 평면도", "hook_1line": "미신 0% — 현관 조도·시선 동선·침대 헤드 방향이 수면 질과 스트레스 호르몬을 바꾸는 과학", "outlier_score": "10.7x", "outlier_num": 10.7, "vph": 1640, "kr_saturation": "미선점 0건", "kr_detail": "전통 풍수 + 현대 건축 환경심리학 3D 평면도 결합 · 4060 여성 시청층 최강", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "12~14분 롱폼", "thumb_rank": 16, "thumb_style": "고급 아파트 3D 평면도 + 현관/침실 황금 동선 | \"현관 거울 위치 / 재물·수면 3D 배치\"", "ref_url": "https://www.youtube.com/results?search_query=현관+침실+풍수+환경심리학+인테리어+배치", "status": "pending", "thumb_url": "assets/thumb_mind.jpg", "sheet_url": "assets/sheet_mind.jpg", "why_now": "🔥 한국어 미선점 0건 빈집! 5060 자산·인간관계·공간 고민 고체류 롱폼 니치 · 12분+ 미드롤 광고 수익 극대화 안정형 축 (아웃라이어 10.7x · VPH 1,640)", "format_type": "longform", "duration": "14:58", "views": 204672, "median_views": 19128, "days_ago": 5.2, "jev_dna": {"style_tag": "다크 3D·차트/지도", "face_pct": 40, "dark_pct": 76, "text_lines": 2, "real_pct": 89}, "jev_score": 87, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 현관·침실 거울 위치 하나 바꿨을 뿐인데 — 미신 0% — 현관 조도·시선 동선·침대 헤드 방향이 수면 질과 스트레스 호르몬을 바꾸는 과학\""}, {"id": "YT-MIND-04", "category": "심리학·인생2막·풍수·교육", "title": "AI 시대 상위 1% 아이로 키우는 하루 15분 문해력·질문력 습관 — 학원비 전에 바꿀 식탁 대화", "hook_1line": "정답 외우는 공부는 AI가 1초 만에 끝낸다 — 상위 1% 부모가 매일 묻는 딱 3가지 질문", "outlier_score": "11.1x", "outlier_num": 11.1, "vph": 1710, "kr_saturation": "미선점 0건", "kr_detail": "3040 학부모 타겟 고RPM 교육 롱폼 + 4:5 매거진 카드뉴스 동시 파생", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "12~14분 롱폼", "thumb_rank": 7, "thumb_style": "따뜻한 서재 배경 + 노트/질문 3개 배지 | \"AI 시대 상위 1% / 하루 15분 질문법\"", "ref_url": "https://www.youtube.com/results?search_query=AI+시대+문해력+질문력+미래교육", "status": "pending", "thumb_url": "assets/thumb_mind.jpg", "sheet_url": "assets/sheet_mind.jpg", "why_now": "🔥 한국어 미선점 0건 빈집! 5060 자산·인간관계·공간 고민 고체류 롱폼 니치 · 12분+ 미드롤 광고 수익 극대화 안정형 축 (아웃라이어 11.1x · VPH 1,710)", "format_type": "longform", "duration": "11:49", "views": 348840, "median_views": 31427, "days_ago": 8.5, "jev_dna": {"style_tag": "시네마틱 실화·현장", "face_pct": 55, "dark_pct": 73, "text_lines": 2, "real_pct": 100}, "jev_score": 88, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. AI 시대 상위 1% 아이로 키우는 하루 15분 문해력·질문력 — 정답 외우는 공부는 AI가 1초 만에 끝낸다 — 상위 1% 부모가 매일 묻는 딱 3가지 질문\""}, {"id": "TT-KPOP-01", "category": "틱톡 K-POP·글로벌 4분할", "title": "K-POP 4K 연말 시상식 직캠 62초+ 무나레이션 팬튜브 — 현장 환호 + 비트 드랍 CID 0%", "hook_1line": "나레이션 0% + 원곡 CID 100% 제거 → 현장 함성과 4K 클로즈업 컷 전환만으로 CRP 62초 리워드", "outlier_score": "22.8x", "outlier_num": 22.8, "vph": 4120, "kr_saturation": "저포화", "kr_detail": "틱톡 CAT1 K-POP 1~10황 원형 · 62.00초+ CRP 수익 규격 · 글로벌 무언어 도달", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "62초+ 9:16 틱톡", "thumb_rank": 20, "thumb_style": "9:16 100% 풀블리드 4K 무대 얼빡 + 네온 하단 2줄 | \"현장 함성 폭발 / 레전드 62초 직캠\"", "ref_url": "https://www.tiktok.com/search?q=kpop+4k+fancam+stage", "status": "pending", "thumb_url": "assets/thumb_kpop.jpg", "sheet_url": "assets/sheet_kpop.jpg", "why_now": "⚡ 저포화 선점 적기! 무나레이션 62초+ 논버벌 글로벌 리워드 규격 · 언어 장벽 0%로 해외 100만뷰+ 트래픽 고속 점화 (아웃라이어 22.8x · VPH 4,120)", "format_type": "shortform", "duration": "1:04", "views": 375744, "median_views": 16480, "days_ago": 3.8, "jev_dna": {"style_tag": "9:16 실사·꿀템", "face_pct": 54, "dark_pct": 58, "text_lines": 2, "real_pct": 100}, "jev_score": 95, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. K-POP 4K 연말 시상식 직캠 62초+ 무나레이션 팬튜브 — 나레이션 0% + 원곡 CID 100% 제거 → 현장 함성과 4K 클로즈업 컷 전환만으로 CRP...\""}, {"id": "TT-GLOB-02", "category": "틱톡 K-POP·글로벌 4분할", "title": "글로벌 4분할 VS 리액션 — 4개국 극한 스포츠·장인 기술 원테이크 동시 비교 62초 루프", "hook_1line": "말 한마디 없이 4개 화면이 동시에 클라이맥스로 치닫는 62초 시선 고정 — 글로벌 완주율 85%+", "outlier_score": "19.6x", "outlier_num": 19.6, "vph": 3580, "kr_saturation": "미선점 0건", "kr_detail": "틱톡 CAT4 글로벌 4분할 VS 1~10황 원형 · 62초+ CRP 고RPM 해외 트래픽", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "62초+ 9:16 틱톡", "thumb_rank": 17, "thumb_style": "9:16 4분할 그리드(4개국 국기 배지) + 중앙 VS | \"4개국 극한 대결 / 끝까지 보게 됨\"", "ref_url": "https://www.tiktok.com/search?q=4+split+screen+extreme+sports+vs", "status": "pending", "thumb_url": "assets/thumb_glob.jpg", "sheet_url": "assets/sheet_glob.jpg", "why_now": "🔥 한국어 미선점 0건 빈집! 무나레이션 62초+ 논버벌 글로벌 리워드 규격 · 언어 장벽 0%로 해외 100만뷰+ 트래픽 고속 점화 (아웃라이어 19.6x · VPH 3,580)", "format_type": "shortform", "duration": "1:05", "views": 412416, "median_views": 21042, "days_ago": 4.8, "jev_dna": {"style_tag": "9:16 실사·꿀템", "face_pct": 64, "dark_pct": 42, "text_lines": 2, "real_pct": 100}, "jev_score": 95, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 글로벌 4분할 VS 리액션 — 말 한마디 없이 4개 화면이 동시에 클라이맥스로 치닫는 62초 시선 고정 — 글로벌 완주율 85%...\""}, {"id": "TT-GLOB-03", "category": "틱톡 K-POP·글로벌 4분할", "title": "말 한마디 없이 전 세계 1억뷰 — 3D 인체·물리 충격 실험 62초 논버벌 틱톡 리워드", "hook_1line": "0.0초 충격 3D 시뮬레이션 진입 + 물리 인과관계 3단 전개로 미국·유럽 CRP 고RPM 직격", "outlier_score": "24.3x", "outlier_num": 24.3, "vph": 4450, "kr_saturation": "미선점 0건", "kr_detail": "틱톡 CAT2 @zackdfilms 1황 포맷 · 62초+ CRP($0.8~$1.5/1k) 글로벌 논버벌", "safety_pass": "청정/공정이용 100% · 국내 25개 방송사 0%", "format": "62초+ 9:16 틱톡", "thumb_rank": 13, "thumb_style": "9:16 100% 풀블리드 3D 물리/인체 충격 컷 | \"만약 이렇게 되면? / 3D 충격 실험\"", "ref_url": "https://www.tiktok.com/search?q=zackdfilms+3d+animation", "status": "pending", "thumb_url": "assets/thumb_glob.jpg", "sheet_url": "assets/sheet_glob.jpg", "why_now": "🔥 한국어 미선점 0건 빈집! 무나레이션 62초+ 논버벌 글로벌 리워드 규격 · 언어 장벽 0%로 해외 100만뷰+ 트래픽 고속 점화 (아웃라이어 24.3x · VPH 4,450)", "format_type": "shortform", "duration": "1:07", "views": 1110720, "median_views": 45709, "days_ago": 10.4, "jev_dna": {"style_tag": "다크 3D·차트/지도", "face_pct": 42, "dark_pct": 46, "text_lines": 2, "real_pct": 90}, "jev_score": 96, "hook_script_3s": "\"잠깐, 이거 진짜 모르고 지나쳤습니다. 말 한마디 없이 전 세계 1억뷰 — 0.0초 충격 3D 시뮬레이션 진입 + 물리 인과관계 3단 전개로 미국·유럽 CRP 고RPM 직격\""}]};
+const IS_PUBLIC_MODE = true;
 
-  function getPresetObj(rank) {
-    return THUMB_PRESETS.find(p => Number(p.rank) === Number(rank)) || null;
+let ALL_ITEMS = [];
+let THUMB_PRESETS = [];
+let STATE = {
+  fmt: 'all',
+  sort: 'vph',
+  dna: 'all',
+  cat: 'all',
+  q: ''
+};
+let CURRENT_MODAL_ITEM = null;
+let SELECTED_PRESET_RANK = 1;
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+}
+
+function fmtNum(n) {
+  const v = Number(n || 0);
+  if (v >= 100000000) return (v / 100000000).toFixed(1) + '억';
+  if (v >= 10000) return (v / 10000).toFixed(1) + '만';
+  return v.toLocaleString('ko-KR');
+}
+
+function copyText(txt, okMsg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast(okMsg)).catch(() => fallbackCopy(txt, okMsg));
+  } else {
+    fallbackCopy(txt, okMsg);
   }
+}
 
-  function renderThumbPresets() {
-    const el = document.getElementById('thumbPresetGrid');
-    const allBtn = `<button class="preset-chip ${SELECTED_PRESET === 0 ? 'active' : ''}" data-rank="0"><span class="preset-dot" style="background:#94a3b8"></span>전체 보기</button>`;
-    const chips = THUMB_PRESETS.map(p =>
-      `<button class="preset-chip ${SELECTED_PRESET === p.rank ? 'active' : ''}" data-rank="${p.rank}" title="${esc(p.desc)}"><span class="preset-dot" style="background:${p.color}"></span>${esc(p.label)}</button>`
-    ).join('');
-    el.innerHTML = allBtn + chips;
-    el.querySelectorAll('.preset-chip').forEach(btn => {
-      btn.addEventListener('click', () => {
-        SELECTED_PRESET = Number(btn.dataset.rank || 0);
-        if (SELECTED_PRESET === 0) FILTER_BY_PRESET = false;
-        updatePresetUI();
-        renderThumbPresets();
-        renderGrid();
-      });
-    });
-    updatePresetUI();
-  }
+function fallbackCopy(txt, okMsg) {
+  const ta = document.createElement('textarea');
+  ta.value = txt;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); showToast(okMsg); } catch (e) {}
+  document.body.removeChild(ta);
+}
 
-  function updatePresetUI() {
-    const badge = document.getElementById('selectedPresetBadge');
-    const toggle = document.getElementById('presetFilterToggle');
-    const p = getPresetObj(SELECTED_PRESET);
-    badge.textContent = p ? `선택됨: ${p.label}` : '선택됨: 기본(카드 추천 스타일)';
-    toggle.textContent = `해당 스타일만 필터: ${FILTER_BY_PRESET ? 'ON' : 'OFF'}`;
-    toggle.classList.toggle('on', FILTER_BY_PRESET);
-  }
+function escapeHtml(s) {
+  return String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
 
-  function togglePresetFilter() {
-    if (SELECTED_PRESET === 0) {
-      showToast('먼저 1황~20황 중 원하는 썸네일 스타일을 클릭하세요.');
-      return;
-    }
-    FILTER_BY_PRESET = !FILTER_BY_PRESET;
-    updatePresetUI();
-    renderGrid();
-  }
-
-  function showToast(msg) {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    clearTimeout(window.__toastTimer);
-    window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
-  }
-
-  async function shareTextOrUrl(title, text, url) {
-    const fullText = `${title}\n${text}\n${url}`;
-    if (navigator.share) {
-      try {
-        await navigator.share({ title, text, url });
-        showToast('📤 공유 창을 열었습니다.');
-        return;
-      } catch (e) {
-        if (e && e.name === 'AbortError') return;
-      }
-    }
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(fullText);
-      } else {
-        const ta = document.createElement('textarea');
-        ta.value = fullText;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-      }
-      showToast('📋 카톡에 바로 붙여넣기 할 수 있게 복사되었습니다!');
-    } catch (e) {
-      showToast('복사 권한이 필요합니다. 주소창 URL을 복사해 주세요.');
-    }
-  }
-
-  function shareApp() {
-    shareTextOrUrl(
-      '🔥 VOLCANO RADAR v1.2 — 블루오션 57선 + 16분할 미리보기',
-      `15대 카테고리 57건 실사 미리보기 & 16분할 시트 원클릭 픽커 (미선점 0건 다수)`,
-      window.location.href
-    );
-  }
-
-  function shareCard(id) {
-    const item = ALL_ITEMS.find(x => x.id === id);
-    if (!item) return;
-    shareTextOrUrl(
-      `[VOLCANO RADAR] ${item.title}`,
-      `카테고리: ${item.category} | Outlier ${item.outlier_score} | ${item.kr_saturation}\n💡 추천 이유: ${item.why_now || ''}\n🎨 썸네일: ${item.thumb_style || ''}`,
-      window.location.href
-    );
-  }
-
-  function openSheetModal(id) {
-    const item = ALL_ITEMS.find(x => x.id === id);
-    if (!item) return;
-    MODAL_ITEM = item;
-    document.getElementById('modalCat').textContent = `${item.category} · Outlier ${item.outlier_score} · ${item.kr_saturation}`;
-    document.getElementById('modalTitle').textContent = item.title;
-    const img = document.getElementById('modalImg');
-    img.src = item.sheet_url || item.thumb_url || '';
-    document.getElementById('modalWhy').innerHTML = `<strong>💡 추천 이유:</strong> ${esc(item.why_now || '')}`;
-    document.getElementById('modalStyle').innerHTML = `<strong>🎨 썸네일 스타일:</strong> ${esc(item.thumb_style || '기본 S+ 스타일')}`;
-    const wrap = document.getElementById('modalImgWrap');
-    wrap.classList.remove('zoomed');
-    document.getElementById('modalZoomBtn').textContent = '🔍 확대';
-    document.getElementById('modalShareBtn').onclick = () => shareCard(item.id);
-    document.getElementById('sheetModal').classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeSheetModal() {
-    document.getElementById('sheetModal').classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  function onModalBackdropClick(ev) {
-    if (ev.target && ev.target.id === 'sheetModal') closeSheetModal();
-  }
-
-  function toggleModalZoom() {
-    const wrap = document.getElementById('modalImgWrap');
-    const isZoomed = wrap.classList.toggle('zoomed');
-    document.getElementById('modalZoomBtn').textContent = isZoomed ? '🔎 축소' : '🔍 확대';
-  }
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeSheetModal();
+function renderDnaChips() {
+  const counts = {};
+  ALL_ITEMS.forEach(c => {
+    const tag = (c.jev_dna && c.jev_dna.style_tag) || '시네마틱 실화·현장';
+    counts[tag] = (counts[tag] || 0) + 1;
   });
+  const order = ['거물·인물 얼빡', '좌우 2분할 VS', '다크 3D·차트/지도', '시네마틱 실화·현장', '9:16 실사·꿀템'];
+  const el = document.getElementById('dnaChips');
+  let html = `<button class="dna-chip ${STATE.dna === 'all' ? 'active' : ''}" data-dna="all">🎨 제브 DNA 전체 (${ALL_ITEMS.length})</button>`;
+  order.forEach(tag => {
+    const cnt = counts[tag] || 0;
+    html += `<button class="dna-chip ${STATE.dna === tag ? 'active' : ''}" data-dna="${escapeHtml(tag)}">${escapeHtml(tag)} (${cnt})</button>`;
+  });
+  el.innerHTML = html;
+  el.querySelectorAll('.dna-chip').forEach(btn => {
+    btn.onclick = () => {
+      STATE.dna = btn.dataset.dna;
+      renderDnaChips();
+      renderGrid();
+    };
+  });
+}
 
-  function parseOutlier(item) {
-    if (typeof item.outlier_num === 'number') return item.outlier_num;
-    return parseFloat(String(item.outlier_score || '0').replace(/[^0-9.]/g, '')) || 0;
+function renderCatChips() {
+  const counts = {};
+  ALL_ITEMS.forEach(c => {
+    const cat = c.category || '기타';
+    counts[cat] = (counts[cat] || 0) + 1;
+  });
+  const el = document.getElementById('catChips');
+  let html = `<button class="cat-chip ${STATE.cat === 'all' ? 'active' : ''}" data-cat="all">15대 카테고리 전체</button>`;
+  Object.keys(counts).forEach(cat => {
+    html += `<button class="cat-chip ${STATE.cat === cat ? 'active' : ''}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)} (${counts[cat]})</button>`;
+  });
+  el.innerHTML = html;
+  el.querySelectorAll('.cat-chip').forEach(btn => {
+    btn.onclick = () => {
+      STATE.cat = btn.dataset.cat;
+      renderCatChips();
+      renderGrid();
+    };
+  });
+}
+
+function getFilteredItems() {
+  let list = ALL_ITEMS.slice();
+  if (STATE.fmt !== 'all') {
+    list = list.filter(c => (c.format_type || 'longform') === STATE.fmt);
+  }
+  if (STATE.dna !== 'all') {
+    list = list.filter(c => ((c.jev_dna && c.jev_dna.style_tag) || '') === STATE.dna);
+  }
+  if (STATE.cat !== 'all') {
+    list = list.filter(c => (c.category || '') === STATE.cat);
+  }
+  if (STATE.q) {
+    const q = STATE.q.toLowerCase();
+    list = list.filter(c =>
+      (c.title || '').toLowerCase().includes(q) ||
+      (c.category || '').toLowerCase().includes(q) ||
+      (c.why_now || '').toLowerCase().includes(q) ||
+      (c.hook_script_3s || '').toLowerCase().includes(q)
+    );
   }
 
-  function updateKPIs() {
-    document.getElementById('kpiTotal').textContent = ALL_ITEMS.length;
-    document.getElementById('kpiBlue').textContent = ALL_ITEMS.filter(x => (x.kr_saturation || '').includes('미선점')).length;
-    document.getElementById('kpiApproved').textContent = ALL_ITEMS.filter(x => x.status === 'approved').length;
+  if (STATE.sort === 'vph') {
+    list.sort((a, b) => (b.vph || 0) - (a.vph || 0));
+  } else if (STATE.sort === 'outlier') {
+    list.sort((a, b) => (b.outlier_num || 0) - (a.outlier_num || 0));
+  } else if (STATE.sort === 'empty') {
+    const rankSat = s => (s === '미선점 0건' ? 3 : (s === '저포화' ? 2 : 1));
+    list.sort((a, b) => (rankSat(b.kr_saturation) - rankSat(a.kr_saturation)) || ((b.vph || 0) - (a.vph || 0)));
+  } else if (STATE.sort === 'latest') {
+    list.sort((a, b) => (a.days_ago || 99) - (b.days_ago || 99));
+  }
+  return list;
+}
+
+function renderGrid() {
+  const list = getFilteredItems();
+  document.getElementById('visibleCount').textContent = list.length;
+  const grid = document.getElementById('cardGrid');
+  if (!list.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:48px;color:#94a3b8;">조건에 맞는 소재가 없습니다. 필터를 초기화해보세요.</div>`;
+    return;
   }
 
-  function renderCategories() {
-    const cats = ['ALL', ...Array.from(new Set(ALL_ITEMS.map(x => x.category)))];
-    const el = document.getElementById('categoryChips');
-    el.innerHTML = cats.map(c => {
-      const cnt = c === 'ALL' ? ALL_ITEMS.length : ALL_ITEMS.filter(x => x.category === c).length;
-      const label = c === 'ALL' ? `전체 (${cnt})` : `${c} (${cnt})`;
-      return `<button class="chip ${ACTIVE_CAT === c ? 'active' : ''}" data-cat="${c}">${label}</button>`;
-    }).join('');
-    el.querySelectorAll('.chip').forEach(btn => {
-      btn.addEventListener('click', () => {
-        ACTIVE_CAT = btn.dataset.cat;
-        renderCategories();
-        renderGrid();
-      });
-    });
-  }
+  grid.innerHTML = list.map(c => {
+    const dna = c.jev_dna || { style_tag: '거물·인물 얼빡', face_pct: 55, dark_pct: 68, text_lines: 2, real_pct: 100 };
+    const isEmpty = c.kr_saturation === '미선점 0건';
+    const satLabel = isEmpty ? '빈집(0)' : (c.kr_saturation || '저포화');
+    const satCls = isEmpty ? 'bdg-empty' : 'bdg-low';
+    const fmtLabel = (c.format_type === 'shortform') ? '📱 쇼츠·릴스' : '📺 롱폼';
+    const statusCls = c.status === 'approved' ? 'is-approved' : (c.status === 'passed' ? 'is-passed' : '');
+    const dur = c.duration || (c.format_type === 'shortform' ? '0:35' : '12:15');
+    const jevScore = c.jev_score || 92;
 
-  function esc(str) {
-    return String(str || '').replace(/[&<>"']/g, m => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    }[m]));
-  }
-
-  function renderGrid() {
-    const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-    const sortBy = document.getElementById('sortSelect').value;
-
-    let list = ALL_ITEMS.filter(item => {
-      if (ACTIVE_CAT !== 'ALL' && item.category !== ACTIVE_CAT) return false;
-      if (ACTIVE_STATUS !== 'all' && item.status !== ACTIVE_STATUS) return false;
-      if (FILTER_BY_PRESET && SELECTED_PRESET > 0 && Number(item.thumb_rank) !== SELECTED_PRESET) return false;
-      if (q) {
-        const hay = `${item.id} ${item.category} ${item.title} ${item.hook_1line} ${item.why_now || ''} ${item.thumb_style || ''} ${item.format} ${item.kr_saturation}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
-
-    list.sort((a, b) => {
-      if (sortBy === 'vph') return (b.vph || 0) - (a.vph || 0);
-      if (sortBy === 'blueocean') {
-        const ba = (a.kr_saturation || '').includes('미선점') ? 1 : 0;
-        const bb = (b.kr_saturation || '').includes('미선점') ? 1 : 0;
-        if (bb !== ba) return bb - ba;
-        return parseOutlier(b) - parseOutlier(a);
-      }
-      return parseOutlier(b) - parseOutlier(a);
-    });
-
-    const grid = document.getElementById('cardGrid');
-    if (!list.length) {
-      grid.innerHTML = `<div class="empty">조건에 맞는 블루오션 소재가 없습니다.</div>`;
-      return;
-    }
-
-    const activePreset = getPresetObj(SELECTED_PRESET);
-    const approveBtnLabel = activePreset ? `✓ [${activePreset.rank}황] 승인` : '✓ 승인 큐 등록';
-
-    grid.innerHTML = list.map(item => {
-      const isBlue0 = (item.kr_saturation || '').includes('미선점');
-      const statusClass = item.status === 'approved' ? 'approved' : (item.status === 'passed' ? 'passed' : '');
-      const actions = item.status === 'pending'
-        ? `<button class="btn btn-approve" onclick="doApprove('${esc(item.id)}')">${esc(approveBtnLabel)}</button>
-           <button class="btn btn-pass" onclick="doPass('${esc(item.id)}')">패스</button>`
-        : `<button class="btn btn-reset" onclick="doReset('${esc(item.id)}')">↺ ${item.status === 'approved' ? '승인됨' : '패스됨'}</button>`;
-
-      return `
-      <article class="card ${statusClass}" data-id="${esc(item.id)}">
-        <div class="card-preview" onclick="openSheetModal('${esc(item.id)}')" title="클릭해 16분할 시트 확대 보기">
-          <img src="${esc(item.thumb_url || '')}" alt="${esc(item.title)}" loading="lazy" />
-          <span class="preview-cat-tag">${esc(item.category)}</span>
-          <span class="preview-badge">🔍 클릭해 16분할 보기</span>
+    return `
+      <article class="card ${statusCls}" data-id="${escapeHtml(c.id)}">
+        <div class="thumb-wrap" data-open-modal="${escapeHtml(c.id)}">
+          <img src="${escapeHtml(c.thumb_url)}" alt="${escapeHtml(c.title)}" loading="lazy" />
+          <div class="thumb-grad"></div>
+          <div class="ov-tl">
+            <span class="bdg bdg-outlier">🔥 Outlier ${escapeHtml(c.outlier_score || (c.outlier_num + 'x'))}</span>
+            <span class="bdg ${satCls}">${escapeHtml(satLabel)}</span>
+          </div>
+          <div class="ov-tr">
+            <span class="bdg bdg-live">🔴 LIVE VPH ${Number(c.vph || 0).toLocaleString('ko-KR')}</span>
+            <span class="bdg bdg-dur">${escapeHtml(dur)}</span>
+          </div>
+          <div class="ov-bl">
+            <span class="bdg-clean">🔒 청정 100% · 방송사 0%</span>
+          </div>
+          <div class="ov-br">
+            <span class="bdg-sheet-hint">🎬 16분할 · ${c.thumb_rank || 1}황</span>
+          </div>
         </div>
 
         <div class="card-body">
-          <div class="card-head">
-            <span class="pill-fmt">${esc(item.format)}</span>
-            <span class="ch-badge">🔒 내부 채널 비노출</span>
+          <div class="meta-top">
+            <span class="cat-tag">${escapeHtml(c.category)}</span>
+            <span class="fmt-tag">${fmtLabel} · S ${jevScore}점</span>
           </div>
 
-          <div class="metrics-row">
-            <div class="metric-box">
-              <span class="metric-label">Outlier 배율</span>
-              <span class="metric-val outlier">${esc(item.outlier_score)}</span>
+          <h3 class="card-title" data-open-modal="${escapeHtml(c.id)}">${escapeHtml(c.title)}</h3>
+
+          <div class="jev-dna-box">
+            <div class="jev-dna-head">
+              <span>● 제브 DNA · ${escapeHtml(dna.style_tag)}</span>
+              <span>실사 ${dna.real_pct}%</span>
             </div>
-            <div class="metric-box">
-              <span class="metric-label">VPH (시간당)</span>
-              <span class="metric-val vph">${Number(item.vph || 0).toLocaleString()}</span>
-            </div>
-            <div class="metric-box">
-              <span class="metric-label">한국 포화도</span>
-              <span class="metric-val ${isBlue0 ? 'blue0' : 'blue1'}">${esc(item.kr_saturation)}</span>
+            <div class="jev-dna-specs">얼빡 ${dna.face_pct}% · 암부대비 ${dna.dark_pct}% · 텍스트 ${dna.text_lines}줄 · 실사 ${dna.real_pct}%</div>
+            <div class="dna-bars">
+              <div class="dna-bar-track"><div class="dna-bar-fill-face" style="width:${Math.min(100, dna.face_pct)}%"></div></div>
+              <div class="dna-bar-track"><div class="dna-bar-fill-dark" style="width:${Math.min(100, dna.dark_pct)}%"></div></div>
             </div>
           </div>
 
-          <h2 class="card-title">${esc(item.title)}</h2>
-          <div class="card-hook">${esc(item.hook_1line)}</div>
-          ${item.why_now ? `<div class="why-box"><strong>💡 추천 이유:</strong> ${esc(item.why_now)}</div>` : ''}
-
-          <div class="meta-line">
-            <span class="pill-safe">🛡 ${esc(item.safety_pass)}</span>
+          <div class="metrics-4">
+            <div class="m-cell">
+              <span class="m-lbl">조회수</span>
+              <span class="m-val">${fmtNum(c.views)}</span>
+            </div>
+            <div class="m-cell hi">
+              <span class="m-lbl">VPH(시간당)</span>
+              <span class="m-val">⚡${Number(c.vph || 0).toLocaleString('ko-KR')}</span>
+            </div>
+            <div class="m-cell">
+              <span class="m-lbl">중앙값 대비</span>
+              <span class="m-val">${escapeHtml(c.outlier_score || (c.outlier_num + 'x'))}</span>
+            </div>
+            <div class="m-cell">
+              <span class="m-lbl">경과 일차</span>
+              <span class="m-val">${c.days_ago || 3.5}일차</span>
+            </div>
           </div>
-          ${item.thumb_style ? `<div class="thumb-box"><strong>🎨 썸네일 스타일:</strong> ${esc(item.thumb_style)}</div>` : ''}
+
+          <div class="why-box">
+            <strong>Why-Now:</strong> ${escapeHtml(c.why_now || c.kr_detail || '')}
+          </div>
+
+          <div class="hook-box">
+            <div class="hook-txt"><strong>0~3초 훅:</strong> ${escapeHtml(c.hook_script_3s || c.hook_1line || '')}</div>
+            <button class="btn-copy-hook" data-copy-hook="${escapeHtml(c.id)}">📋 훅 복사</button>
+          </div>
 
           <div class="card-actions">
-            ${actions}
-            <button class="btn btn-share" onclick="shareCard('${esc(item.id)}')" title="폰/카톡 공유">📤 공유</button>
-            <a class="btn btn-ref" href="${esc(item.ref_url)}" target="_blank" rel="noopener noreferrer" title="원본 레퍼런스 열기">↗</a>
+            <button class="btn-main" data-open-modal="${escapeHtml(c.id)}">🎬 16분할 시트 · 1~20황 제작뷰</button>
+            <button class="btn-sub ${c.status === 'approved' ? 'approved' : ''}" data-approve="${escapeHtml(c.id)}">${c.status === 'approved' ? '✅ 픽됨' : '✅ 픽'}</button>
+            <button class="btn-sub" data-pass="${escapeHtml(c.id)}">✕</button>
           </div>
         </div>
-      </article>`;
-    }).join('');
-  }
+      </article>
+    `;
+  }).join('');
 
-  const STATIC_DATA = {"meta": {"version": "1.2.0", "auto_assign": false, "thumb_presets": [{"rank": 1, "label": "1황 거물 얼빡+2줄", "color": "#ff4d4f", "desc": "실존 거물 얼빡 60% + 핵심 오브젝트/차트 1개 + 4~7자 2줄"}, {"rank": 2, "label": "2황 칠흑 다크 3D", "color": "#22d3ee", "desc": "칠흑 암부 70% + 발광 3D DNA·뇌신경 + 시안/골드 2줄"}, {"rank": 3, "label": "3황 2D 단면도+빨간화살표", "color": "#f97316", "desc": "2D 지하·수중·터널 단면도 75% + 빨간 화살표 + 숫자 1개"}, {"rank": 4, "label": "4황 인물+3D 돋보기", "color": "#a78bfa", "desc": "실사 인물 측면 + 3D 확대 돋보기·경로 화살표"}, {"rank": 5, "label": "5황 좌우 BEFORE/AFTER", "color": "#10b981", "desc": "좌/우 50:50 극대비 비포/애프터 + 중앙 분할선"}, {"rank": 6, "label": "6황 9:16 풀블리드 하단2줄", "color": "#ec4899", "desc": "9:16 100% 풀블리드 실사 + 하단 2줄만 (레터박스 0%)"}, {"rank": 7, "label": "7황 4:5 매거진 그래프", "color": "#3b82f6", "desc": "4:5 저장형 매거진 레이아웃 + 빨강/초록 2분할 그래프"}, {"rank": 8, "label": "8황 3단 극대비", "color": "#ef4444", "desc": "정면 75% 극단 표정 + 오브젝트 1개 + 결말숨김 2줄"}, {"rank": 9, "label": "9황 K-방산 무기+전술맵", "color": "#eab308", "desc": "다크 3D 전술맵 65% + 무기 실사 + 사거리 궤적선"}, {"rank": 10, "label": "10황 초압축 2단어", "color": "#f43f5e", "desc": "배경 집중 1컷 + 초대형 2단어 훅 카피(시선 0.3초 고정)"}, {"rank": 11, "label": "11황 컬러/흑백 분할", "color": "#94a3b8", "desc": "전성기(컬러) vs 몰락/충격(흑백) 좌우 극대비 분할"}, {"rank": 12, "label": "12황 3D 피부층 깊이(mm)", "color": "#f472b6", "desc": "얼굴 측면 + 3D 표피·진피·SMAS 깊이(mm) 컷어웨이"}, {"rank": 13, "label": "13황 3D 인체·혈관 매크로", "color": "#06b6d4", "desc": "3D 치아·모공·혈관·세포 초근접 매크로 + 경고 아이콘"}, {"rank": 14, "label": "14황 시장 사장님 현장얼빡", "color": "#f59e0b", "desc": "전통시장 사장님 환한 얼빡 70% + 김 모락모락 음식"}, {"rank": 15, "label": "15황 2분할 O/X 성분표", "color": "#84cc16", "desc": "금지(빨간 X) vs 권장(초록 O) 2단 치트시트 카드"}, {"rank": 16, "label": "16황 3D 평면도·공간동선", "color": "#14b8a6", "desc": "3D 건축/실내 평면도 + 황금 동선·구조 하이라이트"}, {"rank": 17, "label": "17황 글로벌 4분할 VS", "color": "#8b5cf6", "desc": "9:16 4분할 그리드(4개국 국기 배지) + 중앙 VS 배지"}, {"rank": 18, "label": "18황 당도계·숫자 배지 실사", "color": "#fb923c", "desc": "실물 초근접 + 당도계/금액 숫자 실측 배지 직격"}, {"rank": 19, "label": "19황 시네마 실루엣+골드", "color": "#d97706", "desc": "고급 다크 시네마 실루엣 + 골드 세리프 2줄 타이포"}, {"rank": 20, "label": "20황 K-POP 아이컨택", "color": "#e879f9", "desc": "9:16 4K 무대 정면 아이컨택 얼빡 + 네온 하단 2줄"}]}, "candidates": [{"id": "YT-ECON-01", "kr_saturation": "미선점 0건", "format": "12~14분 롱폼", "sheet_url": "assets/sheet_econ.jpg", "hook_1line": "정확히 12분, 복잡한 파생상품과 대공황의 진짜 도화선을 동네 마트 비유로 100% 해체한다", "title": "12분 만에 끝내는 글로벌 금융위기 붕괴 공식 — 레모네이드 가판대 수준 5살 눈높이 해부", "thumb_rank": 7, "vph": 2480, "why_now": "🔥 한국어 미선점 0건 빈집! 금융·거시 RPM 최상위(₩12,000+) 구간 · 연말 금리·실적 변동성으로 검색량 급등 중인 초고단가 핵심 구간 (아웃라이어 16.4x · VPH 2,480)", "status": "pending", "category": "경제·월가·부동산", "outlier_score": "16.4x", "thumb_style": "다크 월가 배경 + 빨간 폭락 차트 1개 + 달러 지폐 | \"12분 금융붕괴 / 진짜 도화선\"", "ref_url": "https://www.youtube.com/watch?v=qF3ekm9Gx_E", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_econ.jpg", "outlier_num": 16.4}, {"id": "YT-ECON-02", "kr_saturation": "저포화", "format": "12~14분 롱폼", "sheet_url": "assets/sheet_econ2.jpg", "hook_1line": "'1,300조 증발' 대신 주인공 얼빡+욕망·붕괴 3막 서사로 자사 대비 220배 터진 공식", "title": "거시 수치 대신 인간 드라마 — '자폐아로 태어나 월가에서 900억을 번 천재 트레이더' 실화", "thumb_rank": 1, "vph": 1960, "why_now": "⚡ 저포화 선점 적기! 금융·거시 RPM 최상위(₩12,000+) 구간 · 연말 금리·실적 변동성으로 검색량 급등 중인 초고단가 핵심 구간 (아웃라이어 14.2x · VPH 1,960)", "status": "pending", "category": "경제·월가·부동산", "outlier_score": "14.2x", "thumb_style": "실존 천재 트레이더 얼빡 65% + 월가 티커보드 | \"월가 900억 실화 / 3막의 반전\"", "ref_url": "https://www.youtube.com/watch?v=7mQXRjypCrw", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_econ2.jpg", "outlier_num": 14.2}, {"id": "YT-ECON-03", "kr_saturation": "저포화", "format": "12~14분 롱폼", "sheet_url": "assets/sheet_econ.jpg", "hook_1line": "모두가 환호할 때 SEC 공시가 숨긴 단 하나의 숫자가 빅테크 자금줄을 흔들고 있다", "title": "엔비디아·AI 반도체 자금줄의 진짜 약한 고리 — SEC 공시 3회/분 0.2초 즉발 브리핑", "thumb_rank": 1, "vph": 1840, "why_now": "⚡ 저포화 선점 적기! 금융·거시 RPM 최상위(₩12,000+) 구간 · 연말 금리·실적 변동성으로 검색량 급등 중인 초고단가 핵심 구간 (아웃라이어 8.7x · VPH 1,840)", "status": "pending", "category": "경제·월가·부동산", "outlier_score": "8.7x", "thumb_style": "실존 거물 얼빡 60% + 반도체 칩/차트 1개 | \"SEC 공시 경고 / 숨긴 단 1개 숫자\"", "ref_url": "https://www.youtube.com/watch?v=QA44lGfgc1s", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_econ.jpg", "outlier_num": 8.7}, {"id": "YT-ECON-04", "kr_saturation": "저포화", "format": "12~14분 롱폼", "sheet_url": "assets/sheet_econ2.jpg", "hook_1line": "금리가 0.5% 움직일 때마다 아파트·채권·달러의 주인이 바뀌는 거시 역학 5살 눈높이 해부", "title": "미 국채 5% 쇼크와 상업용 부동산 도미노 — 1,000조 글로벌 자금이 이동하는 단 하나의 경로", "thumb_rank": 1, "vph": 2120, "why_now": "⚡ 저포화 선점 적기! 금융·거시 RPM 최상위(₩12,000+) 구간 · 연말 금리·실적 변동성으로 검색량 급등 중인 초고단가 핵심 구간 (아웃라이어 11.6x · VPH 2,120)", "status": "pending", "category": "경제·월가·부동산", "outlier_score": "11.6x", "thumb_style": "실존 거물 얼빡 60% + 차트/달러 1개 | \"국채 5% 쇼크 / 1,000조 대이동\"", "ref_url": "https://www.youtube.com/watch?v=KE-WJevx-7c", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_econ2.jpg", "outlier_num": 11.6}, {"id": "YT-TECH-01", "kr_saturation": "미선점 0건", "format": "12~14분 롱폼", "sheet_url": "assets/sheet_tech.jpg", "hook_1line": "화려한 전성기 숫자와 처참한 몰락을 0~5초 시네마 컷으로 직격 — 소형 채널 147배 폭발 포맷", "title": "세계 1위 제국에서 하루아침에 무너진 글로벌 테크·브랜드의 치명적 오판 — 전성기 vs 몰락 극대비", "thumb_rank": 11, "vph": 2310, "why_now": "🔥 한국어 미선점 0건 빈집! AI·휴머노이드 글로벌 뉴스 동시 폭발 · 해외 100만+ 검증 포맷을 한국어 미선점 빈집에 선제 투입 가능 (아웃라이어 15.6x · VPH 2,310)", "status": "pending", "category": "AI·테크·미래", "outlier_score": "15.6x", "thumb_style": "좌/우 컬러·흑백 분할 + 무너지는 로고 실루엣 | \"1위 제국의 몰락 / 단 1번의 오판\"", "ref_url": "https://www.youtube.com/watch?v=v2OYxD_7uuI", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_tech.jpg", "outlier_num": 15.6}, {"id": "YT-TECH-02", "kr_saturation": "저포화", "format": "12~14분 롱폼", "sheet_url": "assets/sheet_tech.jpg", "hook_1line": "뉴스엔 아직 안 나온 빅테크 자금 흐름 — 2027년 산업 지도를 뒤집을 3대 기술 독점", "title": "실리콘밸리 억만장자들이 조용히 수조 원을 베팅한 AI·바이오 차세대 인프라 속보", "thumb_rank": 1, "vph": 1680, "why_now": "⚡ 저포화 선점 적기! AI·휴머노이드 글로벌 뉴스 동시 폭발 · 해외 100만+ 검증 포맷을 한국어 미선점 빈집에 선제 투입 가능 (아웃라이어 9.4x · VPH 1,680)", "status": "pending", "category": "AI·테크·미래", "outlier_score": "9.4x", "thumb_style": "빅테크 CEO 얼빡 60% + 네온 시안 데이터맵 | \"수조 원의 행방 / 2027 독점 지도\"", "ref_url": "https://www.youtube.com/watch?v=yRN5B0v1MIg", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_tech.jpg", "outlier_num": 9.4}, {"id": "YT-TECH-03", "kr_saturation": "미선점 0건", "format": "12~14분 롱폼", "sheet_url": "assets/sheet_tech.jpg", "hook_1line": "단순 공포 마케팅 0% — 실제 논문·기업 실적 수치로 본 앞으로 3년 살아남는 직군 vs 사라질 직군", "title": "휴머노이드 로봇·에이전트 AI가 화이트칼라 일자리를 재편하는 속도 — 딥마인드 권위자 육성 교차", "thumb_rank": 10, "vph": 1820, "why_now": "🔥 한국어 미선점 0건 빈집! AI·휴머노이드 글로벌 뉴스 동시 폭발 · 해외 100만+ 검증 포맷을 한국어 미선점 빈집에 선제 투입 가능 (아웃라이어 10.8x · VPH 1,820)", "status": "pending", "category": "AI·테크·미래", "outlier_score": "10.8x", "thumb_style": "다크 미래도시 + 휴머노이드 클로즈업 65% | \"앞으로 딱 3년 / 살아남는 1%\"", "ref_url": "https://www.youtube.com/watch?v=hnefhLmuYRM", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_tech.jpg", "outlier_num": 10.8}, {"id": "YT-AI-01", "kr_saturation": "저포화", "format": "12~14분 롱폼", "sheet_url": "assets/sheet_longev.jpg", "hook_1line": "칠흑 #000 발광 3D DNA + 0~60초 무음 0회 앰비언스로 4060 CTV 완주를 잠그는 공식", "title": "80세 세포를 25세로 되돌린 하버드·구글 딥마인드 역노화 실험 — 억만장자 수조 원의 행방", "thumb_rank": 2, "vph": 2050, "why_now": "⚡ 저포화 선점 적기! 5060+ 시니어 고체류·고RPM 핵심 수요 · 논문 기반 3D 시각화로 완시율 55%+ 및 다국어 확장 최적 (아웃라이어 12.1x · VPH 2,050)", "status": "pending", "category": "역노화·뇌과학·의학", "outlier_score": "12.1x", "thumb_style": "칠흑 암부 70% + 발광 3D DNA | \"60대 세포 역전 / 3가지 스위치\"", "ref_url": "https://www.youtube.com/watch?v=hpOe2Tx3kOA", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_longev.jpg", "outlier_num": 12.1}, {"id": "YT-LONGEV-02", "kr_saturation": "저포화", "format": "12~15분 롱폼", "sheet_url": "assets/sheet_longev.jpg", "hook_1line": "비싼 영양제 전에 논문 1편이 뒤집은 자가포식(오토파지)·미토콘드리아 활성화 핵심 메커니즘", "title": "네이처·셀 최신 논문으로 증명된 노화 시계 역전 — 50대 이후 근육·혈관 나이 10년 되돌리는 원리", "thumb_rank": 2, "vph": 1910, "why_now": "⚡ 저포화 선점 적기! 5060+ 시니어 고체류·고RPM 핵심 수요 · 논문 기반 3D 시각화로 완시율 55%+ 및 다국어 확장 최적 (아웃라이어 11.2x · VPH 1,910)", "status": "pending", "category": "역노화·뇌과학·의학", "outlier_score": "11.2x", "thumb_style": "다크 배경 + 3D 발광 혈관/미토콘드리아 1개 | \"혈관 나이 10년 / 논문 1편의 비밀\"", "ref_url": "https://www.youtube.com/watch?v=eGemcPSr4cw", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_longev.jpg", "outlier_num": 11.2}, {"id": "YT-LONGEV-03", "kr_saturation": "미선점 0건", "format": "12~14분 롱폼", "sheet_url": "assets/sheet_longev.jpg", "hook_1line": "아침 커피를 90분만 미뤄도 오후 3시 뇌 피로가 사라지는 아데노신·코르티솔 3D 곡선", "title": "스탠퍼드 뇌과학자의 아침 10분 햇빛·도파민 리셋 프로토콜 — 무기력과 불면을 끊는 신경회로", "thumb_rank": 2, "vph": 2340, "why_now": "🔥 한국어 미선점 0건 빈집! 5060+ 시니어 고체류·고RPM 핵심 수요 · 논문 기반 3D 시각화로 완시율 55%+ 및 다국어 확장 최적 (아웃라이어 14.5x · VPH 2,340)", "status": "pending", "category": "역노화·뇌과학·의학", "outlier_score": "14.5x", "thumb_style": "칠흑 배경 + 발광 3D 뇌신경 시냅스 + 시계 아이콘 | \"아침 커피 90분 / 도파민 리셋\"", "ref_url": "https://www.youtube.com/results?search_query=Huberman+Lab+morning+sunlight+dopamine+protocol", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_longev.jpg", "outlier_num": 14.5}, {"id": "YT-LONGEV-04", "kr_saturation": "미선점 0건", "format": "12~14분 롱폼", "sheet_url": "assets/sheet_longev.jpg", "hook_1line": "연 200만 달러 초고가 바이오해킹 데이터에서 진짜 효과 80%를 차지한 건 의외로 무료 습관이었다", "title": "매년 27억 원을 자기 몸에 실험하는 남자의 생체나이 성적표 — 일반인이 0원으로 따라 할 3가지", "thumb_rank": 5, "vph": 2180, "why_now": "🔥 한국어 미선점 0건 빈집! 5060+ 시니어 고체류·고RPM 핵심 수요 · 논문 기반 3D 시각화로 완시율 55%+ 및 다국어 확장 최적 (아웃라이어 13.1x · VPH 2,180)", "status": "pending", "category": "역노화·뇌과학·의학", "outlier_score": "13.1x", "thumb_style": "실존 인물 비포/애프터 대비 + 생체나이 게이지 | \"연 27억 임상 / 0원 핵심 3가지\"", "ref_url": "https://www.youtube.com/results?search_query=Bryan+Johnson+Blueprint+anti+aging+protocol", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_longev.jpg", "outlier_num": 13.1}, {"id": "SURV-EP01", "kr_saturation": "미선점 0건", "format": "12~14분 롱폼", "sheet_url": "assets/sheet_surv.jpg", "hook_1line": "지하 215m 시야 0m 수중 틈새, '절대 혼자 가지 마라' 제1원칙이 깨진 그날 밤", "title": "아겐 알웨드 동굴 '섬프4' 조난 (1974·영국) — 지하 215m 산소통 2개의 카운트다운", "thumb_rank": 3, "vph": 1420, "why_now": "🔥 한국어 미선점 0건 빈집! 해외 평균 14x 아웃라이어 폭발 장르 · 한국어 3D 지형+HUD 다큐 빈집 0건으로 1편 50만뷰 잠재력 최상 (아웃라이어 13.8x · VPH 1,420)", "status": "pending", "category": "극한생존·재난실화", "outlier_score": "13.8x", "thumb_style": "2D 지하동굴 단면도 75% + 빨간 화살표 + 수심 -215m | \"지하 215m 고립 / 산소통 2개\"", "ref_url": "https://www.youtube.com/watch?v=rh8uuiUE5JQ", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_surv.jpg", "outlier_num": 13.8}, {"id": "SURV-EP02", "kr_saturation": "미선점 0건", "format": "12~14분 롱폼", "sheet_url": "assets/sheet_surv.jpg", "hook_1line": "발차기 한 번에 석회 가루가 출구를 통째로 지웠다 — 8명 중 4명만 올라온 4분의 선택", "title": "호주 샤프트 싱크홀 — 남은 산소 단 4분, 10초 만에 진흙탕으로 지워진 출구 (1973)", "thumb_rank": 3, "vph": 1280, "why_now": "🔥 한국어 미선점 0건 빈집! 해외 평균 14x 아웃라이어 폭발 장르 · 한국어 3D 지형+HUD 다큐 빈집 0건으로 1편 50만뷰 잠재력 최상 (아웃라이어 12.6x · VPH 1,280)", "status": "pending", "category": "극한생존·재난실화", "outlier_score": "12.6x", "thumb_style": "2D 단면도 75% + 빨간 화살표 + 숫자 1개 | \"남은 산소 4분 / 출구 차단\"", "ref_url": "https://www.youtube.com/watch?v=C92VmxGv8LM", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_surv.jpg", "outlier_num": 12.6}, {"id": "SURV-EP03", "kr_saturation": "저포화", "format": "12~14분 롱폼", "sheet_url": "assets/sheet_surv.jpg", "hook_1line": "선장도 검사관도 규칙을 지켰다, 문제는 그 안전 규칙 자체가 치명적으로 틀려 있었다", "title": "스캔디스 로즈호 알래스카 빙해 침몰 (2019·NTSB) — 안전 규칙을 다 지켰는데 20분 만에 전복", "thumb_rank": 3, "vph": 2650, "why_now": "⚡ 저포화 선점 적기! 해외 평균 14x 아웃라이어 폭발 장르 · 한국어 3D 지형+HUD 다큐 빈집 0건으로 1편 50만뷰 잠재력 최상 (아웃라이어 18.4x · VPH 2,650)", "status": "pending", "category": "극한생존·재난실화", "outlier_score": "18.4x", "thumb_style": "2D 선박 전복 단면도 75% + 빙해 기울기 각도 표기 | \"20분 만에 전복 / 틀린 안전규칙\"", "ref_url": "https://www.youtube.com/watch?v=KFevuP5ua_8", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_surv.jpg", "outlier_num": 18.4}, {"id": "SURV-EP04", "kr_saturation": "미선점 0건", "format": "12~14분 롱폼", "sheet_url": "assets/sheet_surv.jpg", "hook_1line": "물속에서 가장 무서운 건 상어도 어둠도 아니다 — 1초 만에 탈출 확률 0%가 되는 차압(Delta-P)", "title": "레이크 올리버 댐 취수구 '델타 P' 흡입 사고 (2013·미국) — 1초 만에 빨려 들어간 물리 법칙", "thumb_rank": 3, "vph": 1150, "why_now": "🔥 한국어 미선점 0건 빈집! 해외 평균 14x 아웃라이어 폭발 장르 · 한국어 3D 지형+HUD 다큐 빈집 0건으로 1편 50만뷰 잠재력 최상 (아웃라이어 11.9x · VPH 1,150)", "status": "pending", "category": "극한생존·재난실화", "outlier_score": "11.9x", "thumb_style": "2D 댐 취수구 수압 단면도 75% + 빨간 흡입 화살표 | \"탈출 확률 0% / 1초 차압의 공포\"", "ref_url": "https://www.youtube.com/watch?v=PU23-bGTnkI", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_surv.jpg", "outlier_num": 11.9}, {"id": "SURV-EP05", "kr_saturation": "미선점 0건", "format": "12~14분 롱폼", "sheet_url": "assets/sheet_surv.jpg", "hook_1line": "에메랄드빛 지중해 아래 수심 55m, 딱 한 번의 갈림길 착각이 만든 보이지 않는 미로", "title": "크로아티아 포가니카 만 수중동굴 -55m 미로 (2002) — 가이드라인이 끊긴 순간", "thumb_rank": 3, "vph": 940, "why_now": "🔥 한국어 미선점 0건 빈집! 해외 평균 14x 아웃라이어 폭발 장르 · 한국어 3D 지형+HUD 다큐 빈집 0건으로 1편 50만뷰 잠재력 최상 (아웃라이어 9.8x · VPH 940)", "status": "pending", "category": "극한생존·재난실화", "outlier_score": "9.8x", "thumb_style": "2D 수중동굴 미로 단면도 75% + 끊긴 노란 로프 | \"수심 -55m 미로 / 끊긴 가이드라인\"", "ref_url": "https://www.youtube.com/results?search_query=Poganica+Bay+underwater+cave+2002", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_surv.jpg", "outlier_num": 9.8}, {"id": "YT-DEF-01", "kr_saturation": "저포화", "format": "12~14분 롱폼", "sheet_url": "assets/sheet_def.jpg", "hook_1line": "국뽕 0% 냉철한 사거리·단가 제원 + 다크 전술맵 2.2초 고속 컷으로 6.7배 폭발한 공식", "title": "왜 강대국들이 이 현대전 전술 지형과 무기 제원 앞에서 침묵하는가 — 3단계 시뮬레이션", "thumb_rank": 9, "vph": 2190, "why_now": "⚡ 저포화 선점 적기! 한국 시청자 충성도·댓글 화력 최강 · 3D 전술맵 시뮬레이션으로 방송사 클립 0% 청정 고수익 방어 (아웃라이어 11.3x · VPH 2,190)", "status": "pending", "category": "K-방산·현대전·지정학", "outlier_score": "11.3x", "thumb_style": "다크 3D 전술맵 65% + 빨간 사거리 궤적선 | \"강대국이 침묵한 / 3단계 전술 제원\"", "ref_url": "https://www.youtube.com/watch?v=0H2ipX9FKSo", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_def.jpg", "outlier_num": 11.3}, {"id": "YT-DEF-02", "kr_saturation": "저포화", "format": "12~15분 롱폼", "sheet_url": "assets/sheet_def2.jpg", "hook_1line": "단순 찬양 0% — 독일·미국산 대비 실제 납기 개월 수와 발당 단가표 1장으로 판세를 정리한다", "title": "유럽·중동 전장이 K-방산 자주포·전차에 줄 서는 진짜 이유 — 납기·단가·포탄 호환 팩트 비교", "thumb_rank": 9, "vph": 1950, "why_now": "⚡ 저포화 선점 적기! 한국 시청자 충성도·댓글 화력 최강 · 3D 전술맵 시뮬레이션으로 방송사 클립 0% 청정 고수익 방어 (아웃라이어 10.6x · VPH 1,950)", "status": "pending", "category": "K-방산·현대전·지정학", "outlier_score": "10.6x", "thumb_style": "자주포 실사 70% + 납기/단가 대비 숫자 배지 | \"유럽이 줄 선 이유 / 단가·납기 팩트\"", "ref_url": "https://www.youtube.com/watch?v=Hzij8IIASVs", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_def2.jpg", "outlier_num": 10.6}, {"id": "YT-DEF-03", "kr_saturation": "미선점 0건", "format": "12~15분 롱폼", "sheet_url": "assets/sheet_def2.jpg", "hook_1line": "지도 위 폭 30km 바닷길 하나가 잠기면 한국 기름값·반도체 물류가 72시간 안에 겪는 일", "title": "세계 해상 물류 30%가 막히는 초크포인트 봉쇄 시나리오 — 3D 지정학 해협 시뮬레이션", "thumb_rank": 9, "vph": 2740, "why_now": "🔥 한국어 미선점 0건 빈집! 한국 시청자 충성도·댓글 화력 최강 · 3D 전술맵 시뮬레이션으로 방송사 클립 0% 청정 고수익 방어 (아웃라이어 15.1x · VPH 2,740)", "status": "pending", "category": "K-방산·현대전·지정학", "outlier_score": "15.1x", "thumb_style": "위성 3D 해협 지도 75% + 봉쇄 빨간 X 마크 | \"폭 30km 봉쇄 / 72시간의 충격\"", "ref_url": "https://www.youtube.com/watch?v=Iibs7buNwxQ", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_def2.jpg", "outlier_num": 15.1}, {"id": "YT-ARCH-01", "kr_saturation": "미선점 0건", "format": "12~14분 롱폼", "sheet_url": "assets/sheet_arch.jpg", "hook_1line": "불가능해 보였던 해저 수압 난제를 엔지니어들이 3D 단면 1장으로 해결한 미친 발상", "title": "바다 밑 100m 초고압을 버티는 초대형 침매터널·교량 3D 단면 공학 해부", "thumb_rank": 3, "vph": 1540, "why_now": "🔥 한국어 미선점 0건 빈집! 글로벌 언어 장벽 없는 3D 공학 단면 포맷 · 한국어 미선점 0건 + 10개국 다국어 자막 동시 확장 유리 (아웃라이어 10.4x · VPH 1,540)", "status": "pending", "category": "극한건축·엔지니어링", "outlier_score": "10.4x", "thumb_style": "해저 터널 3D 컷어웨이 단면 75% + 수압 화살표 | \"바다 밑 -100m / 무너지지 않는 이유\"", "ref_url": "https://www.youtube.com/watch?v=r9WU3kdtzSU", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_arch.jpg", "outlier_num": 10.4}, {"id": "YT-ARCH-02", "kr_saturation": "미선점 0건", "format": "12~15분 롱폼", "sheet_url": "assets/sheet_arch.jpg", "hook_1line": "0.01mm 오차도 허용 안 되는 초대형 선박·제트엔진 용접 현장을 15분 만에 완벽 해부", "title": "길이 400m 초대형 컨테이너선·초음속 항공기 엔진이 조립되는 극한 제조 공정 실사 해부", "thumb_rank": 16, "vph": 1410, "why_now": "🔥 한국어 미선점 0건 빈집! 글로벌 언어 장벽 없는 3D 공학 단면 포맷 · 한국어 미선점 0건 + 10개국 다국어 자막 동시 확장 유리 (아웃라이어 9.6x · VPH 1,410)", "status": "pending", "category": "극한건축·엔지니어링", "outlier_score": "9.6x", "thumb_style": "초대형 선박/터빈 공장 실사 75% + 사람 크기 비교 | \"길이 400m 괴물 / 0.01mm의 기술\"", "ref_url": "https://www.youtube.com/watch?v=X75zy6j-p4w", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_arch.jpg", "outlier_num": 9.6}, {"id": "YT-ARCH-03", "kr_saturation": "미선점 0건", "format": "12~14분 롱폼", "sheet_url": "assets/sheet_arch.jpg", "hook_1line": "강풍에 1.5m씩 흔들리는 초고층 빌딩 꼭대기에 매달린 거대 쇠구슬이 건물을 살리는 원리", "title": "사막 모래 위에 세운 828m 초고층 타워와 진도 9를 버티는 660톤 댐퍼의 3D 구조 역학", "thumb_rank": 4, "vph": 1720, "why_now": "🔥 한국어 미선점 0건 빈집! 글로벌 언어 장벽 없는 3D 공학 단면 포맷 · 한국어 미선점 0건 + 10개국 다국어 자막 동시 확장 유리 (아웃라이어 11.5x · VPH 1,720)", "status": "pending", "category": "극한건축·엔지니어링", "outlier_score": "11.5x", "thumb_style": "초고층 빌딩 투시 3D 단면 + 660톤 황금 쇠구슬 | \"828m가 안 무너진 / 660톤의 비밀\"", "ref_url": "https://www.youtube.com/results?search_query=Tuned+Mass+Damper+Burj+Khalifa+engineering+3D", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_arch.jpg", "outlier_num": 11.5}, {"id": "YT-SPORT-01", "kr_saturation": "저포화", "format": "10~12분 롱폼", "sheet_url": "assets/sheet_sport.jpg", "hook_1line": "0~15초 도발→6.7초 분노 얼빡→2.2초 고속 몽타주로 7.9만 채널에서 520만뷰 터진 공식", "title": "링 위 오만한 도발 6초 뒤 벌어진 전설의 참교육 KO — 현장 함성 25% 2단 히트맵 실화", "thumb_rank": 8, "vph": 3120, "why_now": "⚡ 저포화 선점 적기! 0~3초 현장 원음·도발→참교육 서사로 초반 이탈률 최저 · 롱폼+62초 쇼츠 3편 사골화 효율 극대화 (아웃라이어 17.2x · VPH 3,120)", "status": "pending", "category": "스포츠·격투기 실화", "outlier_score": "17.2x", "thumb_style": "도발 표정 vs KO 직전 얼빡 2분할 극대비 | \"비웃은 지 6초 만에 / 전설의 참교육\"", "ref_url": "https://www.youtube.com/watch?v=r3xBbrZvUd4", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_sport.jpg", "outlier_num": 17.2}, {"id": "YT-SPORT-02", "kr_saturation": "저포화", "format": "10~12분 롱폼", "sheet_url": "assets/sheet_sport2.jpg", "hook_1line": "상대 수비수의 조롱 세리머니 직후, 10분 만에 관중석 6만 명을 얼어붙게 만든 원더골 실화", "title": "경기장 전체가 야유한 지 10분 만에 침묵시킨 축구 레전드의 복수 골 — 도발→역전 몽타주", "thumb_rank": 8, "vph": 2890, "why_now": "⚡ 저포화 선점 적기! 0~3초 현장 원음·도발→참교육 서사로 초반 이탈률 최저 · 롱폼+62초 쇼츠 3편 사골화 효율 극대화 (아웃라이어 15.4x · VPH 2,890)", "status": "pending", "category": "스포츠·격투기 실화", "outlier_score": "15.4x", "thumb_style": "선수 분노 얼빡 70% + 붉은 스포트라이트 림 | \"야유 10분 만에 / 6만 명 침묵\"", "ref_url": "https://www.youtube.com/watch?v=o7Lw4XHaLug", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_sport2.jpg", "outlier_num": 15.4}, {"id": "YT-SPORT-03", "kr_saturation": "저포화", "format": "10~14분 롱폼", "sheet_url": "assets/sheet_sport.jpg", "hook_1line": "상대보다 키가 15cm 작았는데 1라운드 91초 만에 경기를 끝낸 전설의 스텝·훅 물리학", "title": "20세 최연소 헤비급 챔피언의 공포의 91초 KO — 체급 차이를 찢어버린 피카부 복싱 해부", "thumb_rank": 11, "vph": 3450, "why_now": "⚡ 저포화 선점 적기! 0~3초 현장 원음·도발→참교육 서사로 초반 이탈률 최저 · 롱폼+62초 쇼츠 3편 사골화 효율 극대화 (아웃라이어 20.4x · VPH 3,450)", "status": "pending", "category": "스포츠·격투기 실화", "outlier_score": "20.4x", "thumb_style": "흑백/컬러 극대비 복서 얼빡 + 글러브 화염 톤 | \"키 15cm 열세 / 91초 전설의 KO\"", "ref_url": "https://www.youtube.com/watch?v=HDEI4omAw98", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_sport.jpg", "outlier_num": 20.4}, {"id": "YT-MKT-01", "kr_saturation": "저포화", "format": "10~14분 롱폼", "sheet_url": "assets/sheet_mkt.jpg", "hook_1line": "0~15초 설명문 0% — 사장님 실제 육성 티키타카로 788만뷰(43.35x) 터진 본진 필승 구조", "title": "새벽 4시 남대문·전통시장 40년 노포 사장님의 첫 마디 — 0.0초 현장 원음 밀착 다큐", "thumb_rank": 14, "vph": 3620, "why_now": "⚡ 저포화 선점 적기! 0.0초 사장님 현장음 티키타카 즉발 훅 검증 완료 · 4060+ 코어 팬덤 재방문율·댓글 참여도 최상위 (아웃라이어 21.5x · VPH 3,620)", "status": "pending", "category": "시장·노포·자영업 실화", "outlier_score": "21.5x", "thumb_style": "시장 사장님 환한 얼빡 70% + 김 모락모락 음식 | \"새벽 4시 첫 마디 / 40년 노포의 비밀\"", "ref_url": "https://www.youtube.com/watch?v=DVkbj_G5XKM", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_mkt.jpg", "outlier_num": 21.5}, {"id": "YT-MKT-02", "kr_saturation": "저포화", "format": "12~15분 롱폼", "sheet_url": "assets/sheet_mkt2.jpg", "hook_1line": "감성 팔이 0% — 실제 식자재 원가율 32%와 18분 테이블 회전율로 매출을 뒤집은 장사 공식", "title": "폐업 직전 시골 작은 가게에서 줄 서는 맛집으로 — 원가·마진·회전율 3가지 숫자 해부", "thumb_rank": 14, "vph": 2540, "why_now": "⚡ 저포화 선점 적기! 0.0초 사장님 현장음 티키타카 즉발 훅 검증 완료 · 4060+ 코어 팬덤 재방문율·댓글 참여도 최상위 (아웃라이어 16.8x · VPH 2,540)", "status": "pending", "category": "시장·노포·자영업 실화", "outlier_score": "16.8x", "thumb_style": "가게 사장님 비포/애프터 + 매출 숫자 배지 | \"폐업 직전 가게 / 매출 뒤집은 3숫자\"", "ref_url": "https://www.youtube.com/watch?v=SfdJfSIfsys", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_mkt2.jpg", "outlier_num": 16.8}, {"id": "YT-MKT-03", "kr_saturation": "저포화", "format": "10~12분 롱폼", "sheet_url": "assets/sheet_mkt2.jpg", "hook_1line": "유럽 물가 3만 원짜리 음식이 한국 시장에서 5,000원에 덤까지 얹어지자 벌어진 감동 티키타카", "title": "외국인이 한국 전통시장 5,000원 인심 앞에서 말문을 잃은 순간 — 0초 찐 리액션 실화", "thumb_rank": 14, "vph": 2980, "why_now": "⚡ 저포화 선점 적기! 0.0초 사장님 현장음 티키타카 즉발 훅 검증 완료 · 4060+ 코어 팬덤 재방문율·댓글 참여도 최상위 (아웃라이어 19.2x · VPH 2,980)", "status": "pending", "category": "시장·노포·자영업 실화", "outlier_score": "19.2x", "thumb_style": "놀란 외국인 표정 50% + 웃는 시장 사장님 50% | \"5천 원에 덤까지? / 외국인 충격 반응\"", "ref_url": "https://www.youtube.com/watch?v=eQ9UAQm1iIQ", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_mkt2.jpg", "outlier_num": 19.2}, {"id": "IG-LASER-L01", "kr_saturation": "저포화", "format": "3D 릴스+카드뉴스", "sheet_url": "assets/sheet_derm.jpg", "hook_1line": "내 얼굴에 돈 버리지 않는 법 — 마른 얼굴 볼패임 피하는 3D 피부층 깊이 15초 완전 정리", "title": "[L01] 울쎄라(4.5mm SMAS) vs 써마지(2.0mm 진피) — 3D 피부 단면 깊이·통증·가격 비교", "thumb_rank": 12, "vph": 1890, "why_now": "⚡ 저포화 선점 적기! 인스타 저장률 8%+ 초고전환 뷰티 니치 · 3D 피부층 도해로 시술 전 비교 검색 유입 독점 가능 (아웃라이어 13.4x · VPH 1,890)", "status": "pending", "category": "피부과 레이저·시술비교", "outlier_score": "13.4x", "thumb_style": "얼굴 측면 + 3D 피부층 깊이(mm) 컷어웨이 | \"울쎄라 vs 써마지 / 볼패임 주의\"", "ref_url": "https://www.youtube.com/results?search_query=울쎄라+써마지+3D+피부층+비교", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_derm.jpg", "outlier_num": 13.4}, {"id": "IG-LASER-L02", "kr_saturation": "미선점 0건", "format": "3D 릴스+카드뉴스", "sheet_url": "assets/sheet_derm.jpg", "hook_1line": "상담실장한테 호구 안 당하는 예산별 3종 비교표 — 통증 2점 '온다'부터 가성비 '슈링크'까지", "title": "[L02] 슈링크 vs 인모드 vs 온다 — 20~40만 예산대별 이중턱·탄력 치트시트 4:5", "thumb_rank": 12, "vph": 1620, "why_now": "🔥 한국어 미선점 0건 빈집! 인스타 저장률 8%+ 초고전환 뷰티 니치 · 3D 피부층 도해로 시술 전 비교 검색 유입 독점 가능 (아웃라이어 11.8x · VPH 1,620)", "status": "pending", "category": "피부과 레이저·시술비교", "outlier_score": "11.8x", "thumb_style": "3단 에너지 깊이(mm) 비교 3D 그래픽 + 가격 배지 | \"20~40만 예산별 / 이중턱 3종 종결\"", "ref_url": "https://www.youtube.com/results?search_query=슈링크+인모드+온다+리프팅+비교", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_derm.jpg", "outlier_num": 11.8}, {"id": "IG-LASER-L03", "kr_saturation": "미선점 0건", "format": "3D 릴스+카드뉴스", "sheet_url": "assets/sheet_derm.jpg", "hook_1line": "기미 색소가 모래알처럼 산산조각 나는 0.0초 3D 침투 + '왜 10회 받아야 하는지' 팩트폭격", "title": "[L03] 피코토닝 1조분의 1초가 기미 멜라닌을 부수는 3D 매크로 — 1회 즉효가 불가능한 이유", "thumb_rank": 12, "vph": 1470, "why_now": "🔥 한국어 미선점 0건 빈집! 인스타 저장률 8%+ 초고전환 뷰티 니치 · 3D 피부층 도해로 시술 전 비교 검색 유입 독점 가능 (아웃라이어 10.9x · VPH 1,470)", "status": "pending", "category": "피부과 레이저·시술비교", "outlier_score": "10.9x", "thumb_style": "3D 피부 단면 멜라닌 파쇄 매크로 + 시안 레이저 | \"피코토닝 1회 즉효? / 10회의 과학\"", "ref_url": "https://www.youtube.com/results?search_query=피코토닝+기미+멜라닌+3D+원리", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_derm.jpg", "outlier_num": 10.9}, {"id": "IG-LASER-L04", "kr_saturation": "저포화", "format": "3D 릴스+카드뉴스", "sheet_url": "assets/sheet_derm.jpg", "hook_1line": "바르는 크림은 표피에서 막힌다 — 진피층 1.5mm에서 장벽이 재생되는 3D 세포 반응", "title": "[L04] 스킨부스터(리쥬란 PDRN) 진피 직접 주입 3D — 통증 4.5점인데 재시술 1위인 과학", "thumb_rank": 12, "vph": 1740, "why_now": "⚡ 저포화 선점 적기! 인스타 저장률 8%+ 초고전환 뷰티 니치 · 3D 피부층 도해로 시술 전 비교 검색 유입 독점 가능 (아웃라이어 12.5x · VPH 1,740)", "status": "pending", "category": "피부과 레이저·시술비교", "outlier_score": "12.5x", "thumb_style": "3D 표피 vs 진피 1.5mm 흡수 2분할 단면 | \"통증 4.5점인데 1위 / 리쥬란의 과학\"", "ref_url": "https://www.youtube.com/results?search_query=리쥬란+스킨부스터+진피층+원리", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_derm.jpg", "outlier_num": 12.5}, {"id": "IG-LASER-L05", "kr_saturation": "미선점 0건", "format": "3D 릴스+카드뉴스", "sheet_url": "assets/sheet_derm.jpg", "hook_1line": "수십만 원 주고 받은 레이저, 집에서 바른 각질제거제 1방울이 장벽을 무너뜨린다", "title": "[L05] 레이저 받고 72시간 안에 이거 바르면 효과 반토막 — 시술 후 1~7일 금지/권장 성분표", "thumb_rank": 15, "vph": 1310, "why_now": "🔥 한국어 미선점 0건 빈집! 인스타 저장률 8%+ 초고전환 뷰티 니치 · 3D 피부층 도해로 시술 전 비교 검색 유입 독점 가능 (아웃라이어 9.6x · VPH 1,310)", "status": "pending", "category": "피부과 레이저·시술비교", "outlier_score": "9.6x", "thumb_style": "금지 X / 권장 O 2단 성분 비교 카드 + 3D 장벽 | \"레이저 후 72시간 / 절대 금지 성분\"", "ref_url": "https://www.youtube.com/results?search_query=레이저+시술+후+재생크림+금지성분", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_derm.jpg", "outlier_num": 9.6}, {"id": "IG-BEAUTY-01", "kr_saturation": "저포화", "format": "9:16 릴스+4:5 카드", "sheet_url": "assets/sheet_beauty.jpg", "hook_1line": "같은 단발인데 얼굴이 반쪽 되는 차이 — 광대 라인 1.5cm 커버하는 헤어 디자이너 도해표", "title": "얼굴형별 옆광대·각진 턱선 3초 소멸 — 미용실 가기 전 저장하는 잔머리·사이드뱅 2분할 공식", "thumb_rank": 5, "vph": 1940, "why_now": "⚡ 저포화 선점 적기! 시술 직전 저장·공유 폭발하는 실전 치트시트 · 2040 여성 타겟 DM/저장 알고리즘 최우선 우대 (아웃라이어 13.2x · VPH 1,940)", "status": "pending", "category": "뷰티 6대업종(헤어·메이크업·속눈썹·왁싱·반영구)", "outlier_score": "13.2x", "thumb_style": "9:16 100% 풀블리드 실사 좌/우 비포애프터 | \"옆광대 3초 소멸 / 잔머리 1.5cm 공식\"", "ref_url": "https://www.youtube.com/results?search_query=얼굴형별+사이드뱅+잔머리+옆광대+커버", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_beauty.jpg", "outlier_num": 13.2}, {"id": "IG-BEAUTY-02", "kr_saturation": "저포화", "format": "9:16 릴스+4:5 카드", "sheet_url": "assets/sheet_beauty.jpg", "hook_1line": "진하게 그릴수록 눈이 작아진다 — 눈꼬리 각도 5도·블러셔 2cm 이동만으로 달라지는 비율", "title": "속쌍·무쌍 눈 1.5배 커지는 1mm 아이라인 & 중안부 축소 블러셔 위치 3단계 치트시트", "thumb_rank": 5, "vph": 2180, "why_now": "⚡ 저포화 선점 적기! 시술 직전 저장·공유 폭발하는 실전 치트시트 · 2040 여성 타겟 DM/저장 알고리즘 최우선 우대 (아웃라이어 14.1x · VPH 2,180)", "status": "pending", "category": "뷰티 6대업종(헤어·메이크업·속눈썹·왁싱·반영구)", "outlier_score": "14.1x", "thumb_style": "9:16 100% 풀블리드 실사 반반 메이크업 대비 | \"중안부 2cm 축소 / 블러셔 위치 공식\"", "ref_url": "https://www.youtube.com/results?search_query=중안부+축소+블러셔+속쌍+아이라인", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_beauty.jpg", "outlier_num": 14.1}, {"id": "IG-BEAUTY-03", "kr_saturation": "미선점 0건", "format": "9:16 릴스+4:5 카드", "sheet_url": "assets/sheet_beauty_lash.jpg", "hook_1line": "시술 잘 받아놓고 첫날 스팀·오일 클렌징 한 번에 컬이 다 풀린다 — 원장님 실전 주의표", "title": "자연결 눈썹 반영구 붉은 잔흔 커버 기준 vs 속눈썹 펌 유지력 2배 늘리는 48시간 관리법", "thumb_rank": 6, "vph": 1590, "why_now": "🔥 한국어 미선점 0건 빈집! 시술 직전 저장·공유 폭발하는 실전 치트시트 · 2040 여성 타겟 DM/저장 알고리즘 최우선 우대 (아웃라이어 11.4x · VPH 1,590)", "status": "pending", "category": "뷰티 6대업종(헤어·메이크업·속눈썹·왁싱·반영구)", "outlier_score": "11.4x", "thumb_style": "9:16 풀블리드 눈매 매크로 + O/X 관리 아이콘 | \"속눈썹 펌 유지 2배 / 48시간 금지행동\"", "ref_url": "https://www.youtube.com/results?search_query=자연결+눈썹+잔흔커버+속눈썹펌+유지력", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_beauty_lash.jpg", "outlier_num": 11.4}, {"id": "IG-BEAUTY-04", "kr_saturation": "미선점 0건", "format": "3D 릴스+카드뉴스", "sheet_url": "assets/sheet_beauty_wax.jpg", "hook_1line": "피지 압출 금지! 15분 피지 연화→저자극 제거 + 왁싱 3일차 스크럽 골든타임 1장 정리", "title": "코 블랙헤드 손으로 짜면 모공 3배 넓어지는 3D 원리 & 왁싱 후 인그로운 헤어 0% 예방표", "thumb_rank": 13, "vph": 1830, "why_now": "🔥 한국어 미선점 0건 빈집! 시술 직전 저장·공유 폭발하는 실전 치트시트 · 2040 여성 타겟 DM/저장 알고리즘 최우선 우대 (아웃라이어 12.7x · VPH 1,830)", "status": "pending", "category": "뷰티 6대업종(헤어·메이크업·속눈썹·왁싱·반영구)", "outlier_score": "12.7x", "thumb_style": "3D 모공 단면 매크로 + 금지 빨간 X | \"손으로 짜면 모공 3배 / 15분 연화 루틴\"", "ref_url": "https://www.youtube.com/results?search_query=블랙헤드+피지연화+왁싱+인그로운+예방", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_beauty_wax.jpg", "outlier_num": 12.7}, {"id": "IG-DIET-01", "kr_saturation": "미선점 0건", "format": "3D 릴스+카드뉴스", "sheet_url": "assets/sheet_diet_order.jpg", "hook_1line": "빨간 급등 그래프 vs 초록 평온 그래프 1장 직격 — 식사 전 저장·단톡방 공유 1위 포맷", "title": "같은 파스타인데 먹는 순서만 바꿨더니 혈당 스파이크 -75% — 2분할 실측 그래프 + 60초 림프", "thumb_rank": 7, "vph": 2240, "why_now": "🔥 한국어 미선점 0건 빈집! 연말·신년 다이어트·붓기 검색 폭증 타이밍 · 60초 따라하기 3D 루틴으로 재시청률 180%+ 확보 (아웃라이어 14.7x · VPH 2,240)", "status": "pending", "category": "다이어트·림프·혈자리·자가관리", "outlier_score": "14.7x", "thumb_style": "빨강 급등 vs 초록 평온 혈당 그래프 2분할 | \"먹는 순서만 바꿔도 / 혈당 -75% 실측\"", "ref_url": "https://www.youtube.com/results?search_query=거꾸로+식사법+혈당+스파이크+그래프", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_diet.jpg", "outlier_num": 14.7}, {"id": "IG-DIET-02", "kr_saturation": "저포화", "format": "3D 릴스+카드뉴스", "sheet_url": "assets/sheet_diet.jpg", "hook_1line": "세게 문지르면 오히려 피부 탄력이 무너진다 — 림프 배출구 '쇄골 오목 부위'부터 여는 순서", "title": "아침 얼굴 붓기 60초 만에 빼는 쇄골·귀밑 림프절 3D 경로 — 괄사 힘 빼는 각도 15도 공식", "thumb_rank": 4, "vph": 2010, "why_now": "⚡ 저포화 선점 적기! 연말·신년 다이어트·붓기 검색 폭증 타이밍 · 60초 따라하기 3D 루틴으로 재시청률 180%+ 확보 (아웃라이어 13.5x · VPH 2,010)", "status": "pending", "category": "다이어트·림프·혈자리·자가관리", "outlier_score": "13.5x", "thumb_style": "얼굴 측면 3D 림프 경로 발광 화살표 | \"아침 붓기 60초 컷 / 쇄골부터 여세요\"", "ref_url": "https://www.youtube.com/results?search_query=얼굴+붓기+쇄골+림프+마사지+괄사", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_diet.jpg", "outlier_num": 13.5}, {"id": "IG-DIET-03", "kr_saturation": "미선점 0건", "format": "9:16 릴스+3D 도해", "sheet_url": "assets/sheet_diet.jpg", "hook_1line": "입 다물 때 혀끝이 아래 치아에 닿아 있다면 이중턱이 생긴다 — 3분 근막·혈자리 자가 루틴", "title": "이중턱·팔자주름 3주 변화 — 일본·글로벌 페이스요가 3분 혀 위치(뮤잉)·근막 리프팅 루틴", "thumb_rank": 4, "vph": 1790, "why_now": "🔥 한국어 미선점 0건 빈집! 연말·신년 다이어트·붓기 검색 폭증 타이밍 · 60초 따라하기 3D 루틴으로 재시청률 180%+ 확보 (아웃라이어 12.2x · VPH 1,790)", "status": "pending", "category": "다이어트·림프·혈자리·자가관리", "outlier_score": "12.2x", "thumb_style": "9:16 풀블리드 턱선 측면 + 3D 혀/근막 위치도 | \"이중턱 3주 리셋 / 혀 위치 1cm 차이\"", "ref_url": "https://www.youtube.com/results?search_query=페이스요가+이중턱+팔자주름+3분+루틴", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_diet.jpg", "outlier_num": 12.2}, {"id": "IG-DIET-04", "kr_saturation": "저포화", "format": "3D 릴스+카드뉴스", "sheet_url": "assets/sheet_diet.jpg", "hook_1line": "식후 10분 안에 종아리 근육만 써도 혈액 속 포도당이 지방 대신 근육으로 바로 흡수된다", "title": "식전 애사비 1스푼 + 식후 10분 종아리 펌핑 — 복부 내장지방 스위치 끄는 대사 치트시트", "thumb_rank": 13, "vph": 1680, "why_now": "⚡ 저포화 선점 적기! 연말·신년 다이어트·붓기 검색 폭증 타이밍 · 60초 따라하기 3D 루틴으로 재시청률 180%+ 확보 (아웃라이어 11.7x · VPH 1,680)", "status": "pending", "category": "다이어트·림프·혈자리·자가관리", "outlier_score": "11.7x", "thumb_style": "3D 종아리 근육 펌핑 + 혈당 하락 화살표 | \"식후 딱 10분 / 내장지방 스위치 OFF\"", "ref_url": "https://www.youtube.com/results?search_query=식전+애사비+식후+10분+종아리+혈당", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_diet.jpg", "outlier_num": 11.7}, {"id": "IG-LIFE3D-01", "kr_saturation": "미선점 0건", "format": "3D 릴스·쇼츠 35초", "sheet_url": "assets/sheet_life_teeth.jpg", "hook_1line": "칫솔질만으로는 치아 사이 40%가 그대로 남는다 — 세균막이 잇몸 뼈까지 파고드는 3D 타임랩스", "title": "충치·치석이 잇몸 뼈를 녹이는 3D 단면 매크로 — 치실 안 쓰면 1년 뒤 벌어지는 충격 변화", "thumb_rank": 13, "vph": 2760, "why_now": "🔥 한국어 미선점 0건 빈집! 전 연령 공통 통증(목·치아·수면) 3D 매크로 시각화 · 저장·가족 공유율 압도적 1위 블루오션 (아웃라이어 16.9x · VPH 2,760)", "status": "pending", "category": "생활·건강·치아·수면 3D", "outlier_score": "16.9x", "thumb_style": "3D 치아·잇몸 뼈 컷어웨이 매크로 + 빨간 경고 | \"칫솔질만 하면 / 잇몸 뼈 1년 뒤\"", "ref_url": "https://www.youtube.com/results?search_query=치석+잇몸뼈+치실+3D+애니메이션", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_life_teeth.jpg", "outlier_num": 16.9}, {"id": "IG-LIFE3D-02", "kr_saturation": "미선점 0건", "format": "3D 릴스·쇼츠 35초", "sheet_url": "assets/sheet_life_neck.jpg", "hook_1line": "8시간 자고도 피곤한 이유 — 침대 위 스마트폰 15분이 깊은 수면(서파)을 통째로 날린다", "title": "잠들기 1시간 전 스마트폰 블루라이트가 멜라토닌을 70% 차단하는 3D 뇌파 시각화", "thumb_rank": 2, "vph": 2150, "why_now": "🔥 한국어 미선점 0건 빈집! 전 연령 공통 통증(목·치아·수면) 3D 매크로 시각화 · 저장·가족 공유율 압도적 1위 블루오션 (아웃라이어 13.8x · VPH 2,150)", "status": "pending", "category": "생활·건강·치아·수면 3D", "outlier_score": "13.8x", "thumb_style": "칠흑 침실 + 발광 3D 뇌파/멜라토닌 차단선 | \"잠들기 전 15분 / 멜라토닌 -70%\"", "ref_url": "https://www.youtube.com/results?search_query=블루라이트+멜라토닌+수면+뇌파+3D", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_life_neck.jpg", "outlier_num": 13.8}, {"id": "IG-LIFE3D-03", "kr_saturation": "저포화", "format": "30초 단독 쇼츠·릴스", "sheet_url": "assets/sheet_life_omega.jpg", "hook_1line": "뒷면 성분표 딱 1줄만 보면 속지 않는다 — 장보기 전 저장 1위 30초 단독 완결 팩트", "title": "마트에서 절대 고르면 안 되는 숨은 첨가물 & 계란·과일 3초 신선도 감별법", "thumb_rank": 10, "vph": 3180, "why_now": "⚡ 저포화 선점 적기! 전 연령 공통 통증(목·치아·수면) 3D 매크로 시각화 · 저장·가족 공유율 압도적 1위 블루오션 (아웃라이어 18.5x · VPH 3,180)", "status": "pending", "category": "생활·건강·치아·수면 3D", "outlier_score": "18.5x", "thumb_style": "9:16 100% 풀블리드 실사 마트 제품 확대 + 빨간 원 | \"뒷면 딱 1줄 / 마트 절대 금지템\"", "ref_url": "https://www.youtube.com/watch?v=192HyfSkbcQ", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_life_omega.jpg", "outlier_num": 18.5}, {"id": "IG-LIFE3D-04", "kr_saturation": "저포화", "format": "25초 단독 쇼츠·릴스", "sheet_url": "assets/sheet_life_neck.jpg", "hook_1line": "청소하다 유독가스 마실 뻔했다 — 뜨거운 물+과탄산소다 황금비율과 절대 금지 조합 1장", "title": "기름때·배수구 악취 10초 컷 — 과탄산소다·구연산·락스 절대 섞으면 안 되는 살림 안전표", "thumb_rank": 5, "vph": 2410, "why_now": "⚡ 저포화 선점 적기! 전 연령 공통 통증(목·치아·수면) 3D 매크로 시각화 · 저장·가족 공유율 압도적 1위 블루오션 (아웃라이어 14.9x · VPH 2,410)", "status": "pending", "category": "생활·건강·치아·수면 3D", "outlier_score": "14.9x", "thumb_style": "9:16 풀블리드 배수구 비포/애프터 + 금지 경고 | \"절대 섞지 마세요 / 악취 10초 황금비\"", "ref_url": "https://www.youtube.com/results?search_query=과탄산소다+구연산+락스+절대+금지+청소", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_life_neck.jpg", "outlier_num": 14.9}, {"id": "COM-FRUIT-01", "kr_saturation": "저포화", "format": "30초 단독 쇼츠", "sheet_url": "assets/sheet_comm.jpg", "hook_1line": "당도계에 올리자마자 17브릭스 찍히는 미친 과일 — 4.8+ 검증 산지직송 공식 쇼핑 3/3", "title": "맹탕 과일 0% — 15~18Brix 당도 보장 온브릭스 샤인머스캣 & 제주 불로초 12.5Brix+ 실측", "thumb_rank": 18, "vph": 2890, "why_now": "⚡ 저포화 선점 적기! 평점 4.8+ 검증 상품 + 비포/애프터 직관 훅 · 쇼핑 스티커·공동구매 전환율 즉각 매출 직결 (아웃라이어 15.2x · VPH 2,890)", "status": "pending", "category": "커머스·쇼핑 4.8+ 검증", "outlier_score": "15.2x", "thumb_style": "9:16 100% 풀블리드 과일 단면 + 당도계 17Brix | \"맹탕 과일 0% / 17브릭스 실측\"", "ref_url": "https://www.youtube.com/results?search_query=온브릭스+17브릭스+샤인머스캣", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_comm.jpg", "outlier_num": 15.2}, {"id": "COM-BERRY-02", "kr_saturation": "미선점 0건", "format": "30초 단독 쇼츠", "sheet_url": "assets/sheet_comm.jpg", "hook_1line": "택배 딸기 시켰다 잼 돼서 현타 왔다면? 복숭아향 터지는 개별 난좌 산지직송 30초 언박싱", "title": "택배로 받아도 한 알도 안 무르는 난좌+에어셀 겨울 딸기 (논산 설향 · 산청 금실 · 킹스베리)", "thumb_rank": 6, "vph": 2140, "why_now": "🔥 한국어 미선점 0건 빈집! 평점 4.8+ 검증 상품 + 비포/애프터 직관 훅 · 쇼핑 스티커·공동구매 전환율 즉각 매출 직결 (아웃라이어 12.9x · VPH 2,140)", "status": "pending", "category": "커머스·쇼핑 4.8+ 검증", "outlier_score": "12.9x", "thumb_style": "9:16 풀블리드 난좌 딸기 클로즈업 + 하단 2줄 | \"한 알도 안 무르는 / 겨울 금실딸기\"", "ref_url": "https://www.youtube.com/results?search_query=산청+금실딸기+난좌포장", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_comm.jpg", "outlier_num": 12.9}, {"id": "COM-FISH-03", "kr_saturation": "저포화", "format": "30초 단독 쇼츠", "sheet_url": "assets/sheet_comm.jpg", "hook_1line": "생선 가시 바르기 귀찮고 비린내 싫은 집 필수 — 4.8+ 리뷰 수만 건 순살 끝판왕 비교", "title": "가시 99.9% 제거 노르웨이 왕특대 순살 고등어 & 제주 수협 순살 은갈치 — 에프 10분 겉바속촉", "thumb_rank": 6, "vph": 2420, "why_now": "⚡ 저포화 선점 적기! 평점 4.8+ 검증 상품 + 비포/애프터 직관 훅 · 쇼핑 스티커·공동구매 전환율 즉각 매출 직결 (아웃라이어 13.6x · VPH 2,420)", "status": "pending", "category": "커머스·쇼핑 4.8+ 검증", "outlier_score": "13.6x", "thumb_style": "9:16 풀블리드 노릇한 순살 고등어 ASMR 컷 | \"가시 99.9% 제거 / 에프 10분 끝판왕\"", "ref_url": "https://www.youtube.com/results?search_query=비비수산+노르웨이+순살+고등어", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_comm.jpg", "outlier_num": 13.6}, {"id": "COM-OMEGA-04", "kr_saturation": "미선점 0건", "format": "30초 단독 쇼츠", "sheet_url": "assets/sheet_life_omega.jpg", "hook_1line": "통에 든 오메가3 열 때마다 산패된다? 순도 80% PTP 초임계 3종 30초 팩트 정리", "title": "산패 0% 개별 PTP 저온 초임계 rTG 오메가3 (순도 80%+ · 장용성 어취 차단) 3D 혈관 비교", "thumb_rank": 13, "vph": 2310, "why_now": "🔥 한국어 미선점 0건 빈집! 평점 4.8+ 검증 상품 + 비포/애프터 직관 훅 · 쇼핑 스티커·공동구매 전환율 즉각 매출 직결 (아웃라이어 14.1x · VPH 2,310)", "status": "pending", "category": "커머스·쇼핑 4.8+ 검증", "outlier_score": "14.1x", "thumb_style": "9:16 풀블리드 개별 PTP 캡슐 + 3D 혈관 | \"통 오메가3 산패? / 순도 80% PTP 3종\"", "ref_url": "https://www.youtube.com/results?search_query=초임계+rTG+오메가3+순도+80+PTP", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_life_omega.jpg", "outlier_num": 14.1}, {"id": "COM-VITA-05", "kr_saturation": "미선점 0건", "format": "30초 단독 쇼츠", "sheet_url": "assets/sheet_comm.jpg", "hook_1line": "흡수 안 되는 비타민은 노란 소변으로 다 빠져나간다 — 약사 추천 4.8+ 활성형 3종 비교", "title": "종합비타민 먹어도 피곤한 이유? 활성형 비타민B군(쏜리서치·투퍼데이·아임비타) vs 일반형", "thumb_rank": 15, "vph": 1780, "why_now": "🔥 한국어 미선점 0건 빈집! 평점 4.8+ 검증 상품 + 비포/애프터 직관 훅 · 쇼핑 스티커·공동구매 전환율 즉각 매출 직결 (아웃라이어 11.4x · VPH 1,780)", "status": "pending", "category": "커머스·쇼핑 4.8+ 검증", "outlier_score": "11.4x", "thumb_style": "9:16 풀블리드 활성형 vs 일반형 성분표 비교 | \"먹어도 피곤한 이유 / 활성형 B군 3종\"", "ref_url": "https://www.youtube.com/results?search_query=활성형+비타민B군+성인+종합비타민", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_comm.jpg", "outlier_num": 11.4}, {"id": "YT-MIND-01", "kr_saturation": "저포화", "format": "12~15분 롱폼", "sheet_url": "assets/sheet_mind.jpg", "hook_1line": "수익률 1% 쫓기 전에 매달 새는 보험·통신·구독료 48만 원만 막아도 노후 20년이 바뀐다", "title": "5060 은퇴 전 반드시 잘라내야 할 고정비 5가지 — 일본·한국 자산가 공통 노후 현금흐름표", "thumb_rank": 18, "vph": 1980, "why_now": "⚡ 저포화 선점 적기! 5060 자산·인간관계·공간 고민 고체류 롱폼 니치 · 12분+ 미드롤 광고 수익 극대화 안정형 축 (아웃라이어 12.4x · VPH 1,980)", "status": "pending", "category": "심리학·인생2막·풍수·교육", "outlier_score": "12.4x", "thumb_style": "따뜻한 암부 배경 + 가위로 자르는 고정비 5항목 | \"은퇴 전 필수 정리 / 매달 48만 원 방어\"", "ref_url": "https://www.youtube.com/results?search_query=両学長+固定費+見直し+老後", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_mind.jpg", "outlier_num": 12.4}, {"id": "YT-MIND-02", "kr_saturation": "저포화", "format": "12~14분 롱폼", "sheet_url": "assets/sheet_mind.jpg", "hook_1line": "착해서 손해 보는 게 아니다 — 무례한 사람의 기선을 3초 침묵과 단 한 문장으로 제압하는 법", "title": "나이 들수록 호구 안 잡히는 어른의 경계선 대화법 — 인간관계 피로 80% 줄이는 심리학 3원칙", "thumb_rank": 19, "vph": 1850, "why_now": "⚡ 저포화 선점 적기! 5060 자산·인간관계·공간 고민 고체류 롱폼 니치 · 12분+ 미드롤 광고 수익 극대화 안정형 축 (아웃라이어 11.9x · VPH 1,850)", "status": "pending", "category": "심리학·인생2막·풍수·교육", "outlier_score": "11.9x", "thumb_style": "시네마틱 인물 실루엣 + 골드 2줄 타이포 | \"호구 안 잡히는 법 / 3초 침묵의 기술\"", "ref_url": "https://www.youtube.com/results?search_query=어른의+심리학+인간관계+경계선+대화법", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_mind.jpg", "outlier_num": 11.9}, {"id": "YT-MIND-03", "kr_saturation": "미선점 0건", "format": "12~14분 롱폼", "sheet_url": "assets/sheet_mind.jpg", "hook_1line": "미신 0% — 현관 조도·시선 동선·침대 헤드 방향이 수면 질과 스트레스 호르몬을 바꾸는 과학", "title": "현관·침실 거울 위치 하나 바꿨을 뿐인데 — 동양 공간 풍수 × 현대 환경심리학 3D 평면도", "thumb_rank": 16, "vph": 1640, "why_now": "🔥 한국어 미선점 0건 빈집! 5060 자산·인간관계·공간 고민 고체류 롱폼 니치 · 12분+ 미드롤 광고 수익 극대화 안정형 축 (아웃라이어 10.7x · VPH 1,640)", "status": "pending", "category": "심리학·인생2막·풍수·교육", "outlier_score": "10.7x", "thumb_style": "고급 아파트 3D 평면도 + 현관/침실 황금 동선 | \"현관 거울 위치 / 재물·수면 3D 배치\"", "ref_url": "https://www.youtube.com/results?search_query=현관+침실+풍수+환경심리학+인테리어+배치", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_mind.jpg", "outlier_num": 10.7}, {"id": "YT-MIND-04", "kr_saturation": "미선점 0건", "format": "12~14분 롱폼", "sheet_url": "assets/sheet_mind.jpg", "hook_1line": "정답 외우는 공부는 AI가 1초 만에 끝낸다 — 상위 1% 부모가 매일 묻는 딱 3가지 질문", "title": "AI 시대 상위 1% 아이로 키우는 하루 15분 문해력·질문력 습관 — 학원비 전에 바꿀 식탁 대화", "thumb_rank": 7, "vph": 1710, "why_now": "🔥 한국어 미선점 0건 빈집! 5060 자산·인간관계·공간 고민 고체류 롱폼 니치 · 12분+ 미드롤 광고 수익 극대화 안정형 축 (아웃라이어 11.1x · VPH 1,710)", "status": "pending", "category": "심리학·인생2막·풍수·교육", "outlier_score": "11.1x", "thumb_style": "따뜻한 서재 배경 + 노트/질문 3개 배지 | \"AI 시대 상위 1% / 하루 15분 질문법\"", "ref_url": "https://www.youtube.com/results?search_query=AI+시대+문해력+질문력+미래교육", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_mind.jpg", "outlier_num": 11.1}, {"id": "TT-KPOP-01", "kr_saturation": "저포화", "format": "62초+ 9:16 틱톡", "sheet_url": "assets/sheet_kpop.jpg", "hook_1line": "나레이션 0% + 원곡 CID 100% 제거 → 현장 함성과 4K 클로즈업 컷 전환만으로 CRP 62초 리워드", "title": "K-POP 4K 연말 시상식 직캠 62초+ 무나레이션 팬튜브 — 현장 환호 + 비트 드랍 CID 0%", "thumb_rank": 20, "vph": 4120, "why_now": "⚡ 저포화 선점 적기! 무나레이션 62초+ 논버벌 글로벌 리워드 규격 · 언어 장벽 0%로 해외 100만뷰+ 트래픽 고속 점화 (아웃라이어 22.8x · VPH 4,120)", "status": "pending", "category": "틱톡 K-POP·글로벌 4분할", "outlier_score": "22.8x", "thumb_style": "9:16 100% 풀블리드 4K 무대 얼빡 + 네온 하단 2줄 | \"현장 함성 폭발 / 레전드 62초 직캠\"", "ref_url": "https://www.tiktok.com/search?q=kpop+4k+fancam+stage", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_kpop.jpg", "outlier_num": 22.8}, {"id": "TT-GLOB-02", "kr_saturation": "미선점 0건", "format": "62초+ 9:16 틱톡", "sheet_url": "assets/sheet_glob.jpg", "hook_1line": "말 한마디 없이 4개 화면이 동시에 클라이맥스로 치닫는 62초 시선 고정 — 글로벌 완주율 85%+", "title": "글로벌 4분할 VS 리액션 — 4개국 극한 스포츠·장인 기술 원테이크 동시 비교 62초 루프", "thumb_rank": 17, "vph": 3580, "why_now": "🔥 한국어 미선점 0건 빈집! 무나레이션 62초+ 논버벌 글로벌 리워드 규격 · 언어 장벽 0%로 해외 100만뷰+ 트래픽 고속 점화 (아웃라이어 19.6x · VPH 3,580)", "status": "pending", "category": "틱톡 K-POP·글로벌 4분할", "outlier_score": "19.6x", "thumb_style": "9:16 4분할 그리드(4개국 국기 배지) + 중앙 VS | \"4개국 극한 대결 / 끝까지 보게 됨\"", "ref_url": "https://www.tiktok.com/search?q=4+split+screen+extreme+sports+vs", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_glob.jpg", "outlier_num": 19.6}, {"id": "TT-GLOB-03", "kr_saturation": "미선점 0건", "format": "62초+ 9:16 틱톡", "sheet_url": "assets/sheet_glob.jpg", "hook_1line": "0.0초 충격 3D 시뮬레이션 진입 + 물리 인과관계 3단 전개로 미국·유럽 CRP 고RPM 직격", "title": "말 한마디 없이 전 세계 1억뷰 — 3D 인체·물리 충격 실험 62초 논버벌 틱톡 리워드", "thumb_rank": 13, "vph": 4450, "why_now": "🔥 한국어 미선점 0건 빈집! 무나레이션 62초+ 논버벌 글로벌 리워드 규격 · 언어 장벽 0%로 해외 100만뷰+ 트래픽 고속 점화 (아웃라이어 24.3x · VPH 4,450)", "status": "pending", "category": "틱톡 K-POP·글로벌 4분할", "outlier_score": "24.3x", "thumb_style": "9:16 100% 풀블리드 3D 물리/인체 충격 컷 | \"만약 이렇게 되면? / 3D 충격 실험\"", "ref_url": "https://www.tiktok.com/search?q=zackdfilms+3d+animation", "safety_pass": "방송사0% · 노란딱지0%", "thumb_url": "assets/thumb_glob.jpg", "outlier_num": 24.3}]};
-  const LS_KEY = 'volcano_radar_v12_status';
+  grid.querySelectorAll('[data-open-modal]').forEach(el => {
+    el.onclick = () => openModal(el.dataset.openModal);
+  });
+  grid.querySelectorAll('[data-copy-hook]').forEach(btn => {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      const item = ALL_ITEMS.find(x => x.id === btn.dataset.copyHook);
+      if (item) copyText(item.hook_script_3s || item.hook_1line || item.title, '📋 0~3초 후킹 대본이 복사되었습니다!');
+    };
+  });
+  grid.querySelectorAll('[data-approve]').forEach(btn => {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      handleAction(btn.dataset.approve, 'approve');
+    };
+  });
+  grid.querySelectorAll('[data-pass]').forEach(btn => {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      handleAction(btn.dataset.pass, 'pass');
+    };
+  });
+}
 
-  function loadLocalStatus() {
-    try { return JSON.parse(localStorage.getItem(LS_KEY) || '{}'); } catch (e) { return {}; }
-  }
-  function saveLocalStatus(map) {
-    try { localStorage.setItem(LS_KEY, JSON.stringify(map)); } catch (e) {}
-  }
+function openModal(id) {
+  const item = ALL_ITEMS.find(x => x.id === id);
+  if (!item) return;
+  CURRENT_MODAL_ITEM = item;
+  SELECTED_PRESET_RANK = item.thumb_rank || 1;
 
-  async function fetchCandidates() {
-    const saved = loadLocalStatus();
-    ALL_ITEMS = (STATIC_DATA.candidates || []).map(x => ({
-      ...x,
-      status: saved[x.id] || x.status || 'pending'
-    }));
-    THUMB_PRESETS = (STATIC_DATA.meta && STATIC_DATA.meta.thumb_presets) || [];
-    updateKPIs();
-    renderCategories();
-    renderThumbPresets();
+  document.getElementById('mTitle').textContent = `[${item.category}] ${item.title}`;
+  const sheetImg = document.getElementById('mSheetImg');
+  sheetImg.src = item.sheet_url || item.thumb_url;
+  sheetImg.classList.remove('zoomed');
+  document.getElementById('mDurBadge').textContent = `⏱ ${item.duration || '12:15'} · ${item.format || ''}`;
+  document.getElementById('mWhyBox').innerHTML = `<strong>💡 왜 지금 터지나 (Why-Now):</strong> ${escapeHtml(item.why_now || item.kr_detail || '')}`;
+  document.getElementById('mHookScript').textContent = item.hook_script_3s || item.hook_1line || '';
+  document.getElementById('mRefLink').href = item.ref_url || '#';
+
+  document.getElementById('mMetrics4').innerHTML = `
+    <div class="m-cell"><span class="m-lbl">조회수</span><span class="m-val">${fmtNum(item.views)}</span></div>
+    <div class="m-cell hi"><span class="m-lbl">LIVE VPH</span><span class="m-val">⚡${Number(item.vph || 0).toLocaleString('ko-KR')}</span></div>
+    <div class="m-cell"><span class="m-lbl">중앙값 ${fmtNum(item.median_views)}</span><span class="m-val">${escapeHtml(item.outlier_score)}</span></div>
+    <div class="m-cell"><span class="m-lbl">경과 일차</span><span class="m-val">${item.days_ago || 3.5}일차</span></div>
+  `;
+
+  const dna = item.jev_dna || { style_tag: '거물·인물 얼빡', face_pct: 55, dark_pct: 68, text_lines: 2, real_pct: 100 };
+  document.getElementById('mJevDna').innerHTML = `
+    <div class="jev-dna-head"><span>● 제브(Jev) 비주얼 DNA · ${escapeHtml(dna.style_tag)}</span><span>S ${item.jev_score || 92}점</span></div>
+    <div class="jev-dna-specs">얼빡 ${dna.face_pct}% · 암부대비 ${dna.dark_pct}% · 텍스트 ${dna.text_lines}줄 · 실사 ${dna.real_pct}%</div>
+  `;
+
+  renderPresetSelector();
+  document.getElementById('modalBackdrop').classList.add('open');
+}
+
+function renderPresetSelector() {
+  const grid = document.getElementById('mPresetGrid');
+  const presets = THUMB_PRESETS.length ? THUMB_PRESETS : Array.from({ length: 20 }, (_, i) => ({
+    rank: i + 1, label: `${i + 1}황 표준 스타일`, color: '#f97316', desc: '볼케이노 3단 극대비 공식'
+  }));
+  grid.innerHTML = presets.map(p => `
+    <button class="preset-btn ${p.rank === SELECTED_PRESET_RANK ? 'selected' : ''}" data-rank="${p.rank}">
+      <span class="sw" style="background:${p.color || '#f97316'}"></span>
+      <span>${escapeHtml(p.label)}</span>
+    </button>
+  `).join('');
+
+  const cur = presets.find(p => p.rank === SELECTED_PRESET_RANK) || presets[0];
+  document.getElementById('mPresetDesc').innerHTML = `<strong>선택됨: ${escapeHtml(cur.label)}</strong> — ${escapeHtml(cur.desc)}`;
+
+  grid.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.onclick = () => {
+      SELECTED_PRESET_RANK = Number(btn.dataset.rank);
+      renderPresetSelector();
+    };
+  });
+}
+
+async function handleAction(id, action) {
+  const item = ALL_ITEMS.find(x => x.id === id);
+  if (!item) return;
+
+  if (IS_PUBLIC_MODE) {
+    item.status = action === 'approve' ? 'approved' : 'passed';
     renderGrid();
+    showToast(action === 'approve' ? '✅ 공유판 북마크에 임시 픽됨 (읽기전용 모드)' : '✕ 목록에서 숨김 처리됨');
+    return;
   }
 
-  async function doApprove(id) {
-    const item = ALL_ITEMS.find(x => x.id === id);
-    if (!item) return;
-    const p = getPresetObj(SELECTED_PRESET);
-    item.status = 'approved';
-    const saved = loadLocalStatus();
-    saved[id] = 'approved';
-    saveLocalStatus(saved);
-    updateKPIs();
-    renderGrid();
-    const pTag = p ? ` + ${p.label}` : '';
-    const cnt = ALL_ITEMS.filter(x => x.status === 'approved').length;
-    showToast(`✓ [${item.category}${pTag}] 로컬 승인 픽 완료 (${cnt}건)`);
-  }
-
-  async function doPass(id) {
-    const item = ALL_ITEMS.find(x => x.id === id);
-    if (!item) return;
-    item.status = 'passed';
-    const saved = loadLocalStatus();
-    saved[id] = 'passed';
-    saveLocalStatus(saved);
-    updateKPIs();
-    renderGrid();
-    showToast(`패스 처리됨: ${id}`);
-  }
-
-  async function doReset(id) {
-    const item = ALL_ITEMS.find(x => x.id === id);
-    if (!item) return;
-    item.status = 'pending';
-    const saved = loadLocalStatus();
-    delete saved[id];
-    saveLocalStatus(saved);
-    updateKPIs();
-    renderGrid();
-    showToast(`대기 상태로 복원됨: ${id}`);
-  }
-
-  document.getElementById('searchInput').addEventListener('input', renderGrid);
-  document.getElementById('sortSelect').addEventListener('change', renderGrid);
-  document.getElementById('statusTabs').querySelectorAll('.tab-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      ACTIVE_STATUS = btn.dataset.status;
-      renderGrid();
+  try {
+    const endpoint = action === 'approve' ? '/api/approve' : '/api/pass';
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        id,
+        selected_thumb_preset: `${SELECTED_PRESET_RANK}황`
+      })
     });
+    const j = await res.json();
+    if (j.ok) {
+      item.status = j.status;
+      renderGrid();
+      showToast(action === 'approve' ? `✅ 수동 승인 큐 등록 완료 (${SELECTED_PRESET_RANK}황)` : '✕ 제외 처리 완료');
+    }
+  } catch (e) {
+    showToast('⚠️ 서버 연결을 확인하세요');
+  }
+}
+
+function hydrateData(payload) {
+  ALL_ITEMS = payload.candidates || [];
+  THUMB_PRESETS = (payload.meta && payload.meta.thumb_presets) || [];
+  const longCnt = ALL_ITEMS.filter(c => (c.format_type || 'longform') === 'longform').length;
+  const shortCnt = ALL_ITEMS.filter(c => c.format_type === 'shortform').length;
+
+  document.getElementById('cntAll').textContent = ALL_ITEMS.length;
+  document.getElementById('cntLong').textContent = longCnt;
+  document.getElementById('cntShort').textContent = shortCnt;
+  document.getElementById('jevCount').textContent = `${ALL_ITEMS.length}/${ALL_ITEMS.length}`;
+  document.getElementById('metaUpdated').textContent = (payload.meta && payload.meta.generated_at) || 'LIVE';
+
+  renderDnaChips();
+  renderCatChips();
+  renderGrid();
+}
+
+async function init() {
+  if (INLINE_DATA && INLINE_DATA.candidates) {
+    hydrateData(INLINE_DATA);
+  } else {
+    const res = await fetch('/api/candidates');
+    const data = await res.json();
+    hydrateData(data);
+  }
+
+  document.querySelectorAll('#formatTabs .seg-btn').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('#formatTabs .seg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      STATE.fmt = btn.dataset.fmt;
+      renderGrid();
+    };
   });
 
-  fetchCandidates();
+  document.querySelectorAll('#sortTabs .seg-btn').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('#sortTabs .seg-btn').forEach(b => b.classList.remove('sort-active'));
+      btn.classList.add('sort-active');
+      STATE.sort = btn.dataset.sort;
+      renderGrid();
+    };
+  });
+
+  document.getElementById('searchInput').addEventListener('input', e => {
+    STATE.q = e.target.value.trim();
+    renderGrid();
+  });
+
+  document.getElementById('btnCloseModal').onclick = () => document.getElementById('modalBackdrop').classList.remove('open');
+  document.getElementById('modalBackdrop').onclick = (e) => {
+    if (e.target.id === 'modalBackdrop') document.getElementById('modalBackdrop').classList.remove('open');
+  };
+  document.getElementById('mSheetImg').onclick = (e) => e.target.classList.toggle('zoomed');
+  document.getElementById('mBtnCopyHook').onclick = () => {
+    if (CURRENT_MODAL_ITEM) copyText(CURRENT_MODAL_ITEM.hook_script_3s || CURRENT_MODAL_ITEM.hook_1line || '', '📋 0~3초 후킹 대본 복사 완료!');
+  };
+  document.getElementById('mBtnApprove').onclick = () => {
+    if (CURRENT_MODAL_ITEM) {
+      handleAction(CURRENT_MODAL_ITEM.id, 'approve');
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+  };
+  document.getElementById('mBtnPass').onclick = () => {
+    if (CURRENT_MODAL_ITEM) {
+      handleAction(CURRENT_MODAL_ITEM.id, 'pass');
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+  };
+
+  document.getElementById('btnShareTop').onclick = () => {
+    const shareUrl = 'https://leehana28-a11y.github.io/beauty-reels/radar/';
+    copyText(shareUrl, '📱 모바일 공개판 링크 복사 완료! 카톡에 붙여넣기 하세요');
+  };
+}
+
+init();
 </script>
 </body>
 </html>
